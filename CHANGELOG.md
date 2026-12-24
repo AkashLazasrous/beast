@@ -12,6 +12,7 @@ Two other AI models reviewed and repaired 3.0.0 separately. This version keeps t
 - The lesson filter refuses look-alike letters, hidden characters, more kinds of secret and a loose second sentence. It accepts more harmless rules
 - `gate` rejects links, hidden files, hidden characters and unreadable folders, and works under `python -O`. `vet` finds more hidden characters
 - `find` also looks in the skill folders of Cursor, GitHub and Gemini tools
+- On Windows, saving a lesson no longer blocks the next save for up to 30 seconds. The lock file was left behind
 - Adds `evidence/`: the result of every trial run and all calls used to measure the guard, with a script to count them again
 - New README with animated pictures and plain explanations, and a beast that puts on a piece of armour with each of the six steps
 - `SKILL.md` is the same as in 3.0.0. A rewrite was tried and scored no better
