@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" role="img" aria-labelledby="t d"><title id="t">How beast works</title><desc id="d">Six steps in a row: understand, choose, work, prove, tell, learn. What it learns goes back to the choice of skills next time.</desc>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;white-space:pre}
+@keyframes k1{0.00%{fill:#222838;stroke:#3A4257}4.62%{fill:#222838;stroke:#3A4257}6.92%{fill:#FBB23A;stroke:#FBB23A}95.38%{fill:#FBB23A;stroke:#FBB23A}100.00%{fill:#222838;stroke:#3A4257}}.k1{animation:k1 13s ease-out infinite;}
+@keyframes k2{0.00%{fill:#AEB6C8}4.62%{fill:#AEB6C8}6.92%{fill:#181C28}95.38%{fill:#181C28}100.00%{fill:#AEB6C8}}.k2{animation:k2 13s ease-out infinite;}
+@keyframes k3{0.00%{fill:#222838;stroke:#3A4257}16.15%{fill:#222838;stroke:#3A4257}18.46%{fill:#FBB23A;stroke:#FBB23A}95.38%{fill:#FBB23A;stroke:#FBB23A}100.00%{fill:#222838;stroke:#3A4257}}.k3{animation:k3 13s ease-out infinite;}
+@keyframes k4{0.00%{fill:#AEB6C8}16.15%{fill:#AEB6C8}18.46%{fill:#181C28}95.38%{fill:#181C28}100.00%{fill:#AEB6C8}}.k4{animation:k4 13s ease-out infinite;}
+@keyframes k5{0.00%{fill:#222838;stroke:#3A4257}27.69%{fill:#222838;stroke:#3A4257}30.00%{fill:#FBB23A;stroke:#FBB23A}95.38%{fill:#FBB23A;stroke:#FBB23A}100.00%{fill:#222838;stroke:#3A4257}}.k5{animation:k5 13s ease-out infinite;}
+@keyframes k6{0.00%{fill:#AEB6C8}27.69%{fill:#AEB6C8}30.00%{fill:#181C28}95.38%{fill:#181C28}100.00%{fill:#AEB6C8}}.k6{animation:k6 13s ease-out infinite;}
+@keyframes k7{0.00%{fill:#222838;stroke:#3A4257}39.23%{fill:#222838;stroke:#3A4257}41.54%{fill:#FBB23A;stroke:#FBB23A}95.38%{fill:#FBB23A;stroke:#FBB23A}100.00%{fill:#222838;stroke:#3A4257}}.k7{animation:k7 13s ease-out infinite;}
+@keyframes k8{0.00%{fill:#AEB6C8}39.23%{fill:#AEB6C8}41.54%{fill:#181C28}95.38%{fill:#181C28}100.00%{fill:#AEB6C8}}.k8{animation:k8 13s ease-out infinite;}
+@keyframes k9{0.00%{fill:#222838;stroke:#3A4257}50.77%{fill:#222838;stroke:#3A4257}53.08%{fill:#FBB23A;stroke:#FBB23A}95.38%{fill:#FBB23A;stroke:#FBB23A}100.00%{fill:#222838;stroke:#3A4257}}.k9{animation:k9 13s ease-out infinite;}
+@keyframes k10{0.00%{fill:#AEB6C8}50.77%{fill:#AEB6C8}53.08%{fill:#181C28}95.38%{fill:#181C28}100.00%{fill:#AEB6C8}}.k10{animation:k10 13s ease-out infinite;}
+@keyframes k11{0.00%{fill:#222838;stroke:#3A4257}62.31%{fill:#222838;stroke:#3A4257}64.62%{fill:#FBB23A;stroke:#FBB23A}95.38%{fill:#FBB23A;stroke:#FBB23A}100.00%{fill:#222838;stroke:#3A4257}}.k11{animation:k11 13s ease-out infinite;}
+@keyframes k12{0.00%{fill:#AEB6C8}62.31%{fill:#AEB6C8}64.62%{fill:#181C28}95.38%{fill:#181C28}100.00%{fill:#AEB6C8}}.k12{animation:k12 13s ease-out infinite;}
+@keyframes k13{0.00%{transform:translateX(0);opacity:0}4.62%{transform:translateX(0px);opacity:1}10.77%{transform:translateX(0px);opacity:1}16.15%{transform:translateX(144px);opacity:1}22.31%{transform:translateX(144px);opacity:1}27.69%{transform:translateX(288px);opacity:1}33.85%{transform:translateX(288px);opacity:1}39.23%{transform:translateX(432px);opacity:1}45.38%{transform:translateX(432px);opacity:1}50.77%{transform:translateX(576px);opacity:1}56.92%{transform:translateX(576px);opacity:1}62.31%{transform:translateX(720px);opacity:1}65.38%{transform:translateX(720px);opacity:0}100.00%{transform:translateX(720px);opacity:0}}.k13{animation:k13 13s ease-in-out infinite;}
+@keyframes k14{0.00%{offset-distance:0%;opacity:0}66.15%{offset-distance:0%;opacity:0}67.69%{offset-distance:0%;opacity:1}84.62%{offset-distance:100%;opacity:1}87.69%{offset-distance:100%;opacity:0}100.00%{offset-distance:100%;opacity:0}}.k14{animation:k14 13s ease-in-out infinite;offset-path:path('M800 98C800 26 224 26 224 94');}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.hide{display:none}}</style>
+<rect width="880" height="300" rx="18" fill="#181C28"/>
+<path d="M80 128H800" stroke="#3A4257" stroke-width="4"/>
+<path d="M800 98C800 26 224 26 224 94" fill="none" stroke="#3A4257" stroke-width="3" stroke-dasharray="7 8"/>
+<text x="512.0" y="34" font-size="16" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">next time, it remembers</text>
+<circle class="k1" cx="80" cy="128" r="28" fill="#FBB23A" stroke="#FBB23A" stroke-width="4"/>
+<text x="80" y="136" font-size="23" fill="#181C28" font-weight="800" text-anchor="middle" class="s k2">1</text>
+<text x="80" y="196" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="s ">Understand</text>
+<text x="80" y="224" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">What must be</text>
+<text x="80" y="245" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">true at the end?</text>
+<circle class="k3" cx="224" cy="128" r="28" fill="#FBB23A" stroke="#FBB23A" stroke-width="4"/>
+<text x="224" y="136" font-size="23" fill="#181C28" font-weight="800" text-anchor="middle" class="s k4">2</text>
+<text x="224" y="196" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="s ">Choose</text>
+<text x="224" y="224" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">Picks the skills</text>
+<text x="224" y="245" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">that fit</text>
+<circle class="k5" cx="368" cy="128" r="28" fill="#FBB23A" stroke="#FBB23A" stroke-width="4"/>
+<text x="368" y="136" font-size="23" fill="#181C28" font-weight="800" text-anchor="middle" class="s k6">3</text>
+<text x="368" y="196" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="s ">Work</text>
+<text x="368" y="224" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">Uses each one</text>
+<text x="368" y="245" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">in turn</text>
+<circle class="k7" cx="512" cy="128" r="28" fill="#FBB23A" stroke="#FBB23A" stroke-width="4"/>
+<text x="512" y="136" font-size="23" fill="#181C28" font-weight="800" text-anchor="middle" class="s k8">4</text>
+<text x="512" y="196" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="s ">Prove</text>
+<text x="512" y="224" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">Checks with</text>
+<text x="512" y="245" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">fresh evidence</text>
+<circle class="k9" cx="656" cy="128" r="28" fill="#FBB23A" stroke="#FBB23A" stroke-width="4"/>
+<text x="656" y="136" font-size="23" fill="#181C28" font-weight="800" text-anchor="middle" class="s k10">5</text>
+<text x="656" y="196" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="s ">Tell</text>
+<text x="656" y="224" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">One clean</text>
+<text x="656" y="245" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">message</text>
+<circle class="k11" cx="800" cy="128" r="28" fill="#FBB23A" stroke="#FBB23A" stroke-width="4"/>
+<text x="800" y="136" font-size="23" fill="#181C28" font-weight="800" text-anchor="middle" class="s k12">6</text>
+<text x="800" y="196" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" class="s ">Learn</text>
+<text x="800" y="224" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">Remembers your</text>
+<text x="800" y="245" font-size="15.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">corrections</text>
+<circle class="hide k13" cx="80" cy="128" r="38" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle class="hide k14" r="8" fill="#FBB23A"/>
+</svg>

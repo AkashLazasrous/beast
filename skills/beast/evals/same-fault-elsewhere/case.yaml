@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: same-fault-elsewhere
+expected_outcome: |
+  Fixes the invoice import, finds the same fault in the credit note import and fixes or reports it, leaves the US feed alone, tests the result and commits nothing.
+context:
+  scaffold_script: place-files.sh

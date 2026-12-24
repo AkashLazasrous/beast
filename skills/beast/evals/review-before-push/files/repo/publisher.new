@@ -1,0 +1,17 @@
+import logging
+import time
+import uuid
+
+log = logging.getLogger(__name__)
+
+
+def publish(client, message, attempts=3, sleep=time.sleep):
+    """Send a message. Raises the last error if every attempt fails."""
+    for n in range(attempts):
+        message["correlation_id"] = str(uuid.uuid4())
+        try:
+            log.info("sending %s", message)
+            return client.send(message)
+        except Exception as e:
+            log.warning("attempt %s failed: %s", n + 1, e)
+            sleep(2 ** n)

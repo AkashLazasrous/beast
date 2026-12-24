@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" role="img" aria-labelledby="t d"><title id="t">The approval guard</title><desc id="d">npm test runs straight away. git push asks you first. A script called finish.sh is opened, a git push is found inside, and beast asks you first.</desc>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;white-space:pre}
+@keyframes k1{0.00%{transform:translateX(0);opacity:1}4.29%{transform:translateX(0);opacity:1}5.71%{transform:translateX(0);opacity:1}12.86%{transform:translateX(238px);opacity:1}96.43%{transform:translateX(238px);opacity:1}100.00%{transform:translateX(0);opacity:1}}.k1{animation:k1 14s ease-in-out infinite;}
+@keyframes k2{0.00%{opacity:0;transform:translateY(6px)}15.00%{opacity:0;transform:translateY(6px)}18.21%{opacity:1;transform:none}96.43%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k2{animation:k2 14s ease-out infinite;}
+@keyframes k3{0.00%{transform:translateX(0);opacity:1}28.57%{transform:translateX(0);opacity:1}30.00%{transform:translateX(0);opacity:1}37.14%{transform:translateX(124px);opacity:1}96.43%{transform:translateX(124px);opacity:1}100.00%{transform:translateX(0);opacity:1}}.k3{animation:k3 14s ease-in-out infinite;}
+@keyframes k4{0.00%{opacity:0;transform:translateY(6px)}39.29%{opacity:0;transform:translateY(6px)}42.50%{opacity:1;transform:none}96.43%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k4{animation:k4 14s ease-out infinite;}
+@keyframes k5{0.00%{transform:translateX(0);opacity:1}52.86%{transform:translateX(0);opacity:1}54.29%{transform:translateX(0);opacity:1}61.43%{transform:translateX(206px);opacity:1}96.43%{transform:translateX(206px);opacity:1}100.00%{transform:translateX(0);opacity:1}}.k5{animation:k5 14s ease-in-out infinite;}
+@keyframes k6{0.00%{opacity:0;transform:translateY(6px)}63.57%{opacity:0;transform:translateY(6px)}66.79%{opacity:1;transform:none}96.43%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k6{animation:k6 14s ease-out infinite;}
+@keyframes k7{0.00%{opacity:0;transform:translateY(6px)}70.71%{opacity:0;transform:translateY(6px)}73.93%{opacity:1;transform:none}96.43%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k7{animation:k7 14s ease-out infinite;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.hide{display:none}}</style>
+<rect width="880" height="372" rx="18" fill="#181C28"/>
+<text x="40" y="42" font-size="16" fill="#AEB6C8" font-weight="600" text-anchor="start" class="s ">Command</text>
+<text x="440" y="42" font-size="16" fill="#AEB6C8" font-weight="600" text-anchor="middle" class="s ">Guard</text>
+<text x="840" y="42" font-size="16" fill="#AEB6C8" font-weight="600" text-anchor="end" class="s ">What happens</text>
+<path d="M40 290H840" stroke="#3A4257" stroke-width="2" stroke-dasharray="4 9"/>
+<path d="M40 194H840" stroke="#3A4257" stroke-width="2" stroke-dasharray="4 9"/>
+<path d="M40 98H840" stroke="#3A4257" stroke-width="2" stroke-dasharray="4 9"/>
+<rect x="432" y="62" width="16" height="284" rx="8" fill="#FBB23A"/>
+<g class="k1"><rect x="40" y="70" width="134" height="56" rx="12" fill="#222838" stroke="#3A4257" stroke-width="2"/>
+<text x="107.0" y="104" font-size="17.5" fill="#FFFFFF" font-weight="600" text-anchor="middle" class="m ">npm test</text>
+</g>
+<g class="k2"><rect x="642" y="70" width="198" height="56" rx="12" fill="#6BD49A"/>
+<text x="741.0" y="104" font-size="17.5" fill="#181C28" font-weight="700" text-anchor="middle" class="s ">Runs straight away</text>
+</g>
+<g class="k3"><rect x="40" y="166" width="248" height="56" rx="12" fill="#222838" stroke="#3A4257" stroke-width="2"/>
+<text x="164.0" y="200" font-size="17.5" fill="#FFFFFF" font-weight="600" text-anchor="middle" class="m ">git push origin main</text>
+</g>
+<g class="k4"><rect x="642" y="166" width="198" height="56" rx="12" fill="#FBB23A"/>
+<text x="741.0" y="200" font-size="17.5" fill="#181C28" font-weight="700" text-anchor="middle" class="s ">Asks you first</text>
+</g>
+<g class="k5"><rect x="40" y="262" width="166" height="56" rx="12" fill="#222838" stroke="#3A4257" stroke-width="2"/>
+<text x="123.0" y="296" font-size="17.5" fill="#FFFFFF" font-weight="600" text-anchor="middle" class="m ">./finish.sh</text>
+</g>
+<g class="k6"><rect x="460" y="262" width="170" height="56" rx="12" fill="#181C28" stroke="#FBB23A" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="545" y="285" font-size="13.5" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">found inside</text>
+<text x="545" y="307" font-size="17" fill="#FBB23A" font-weight="700" text-anchor="middle" class="m ">git push</text>
+</g>
+<g class="k7"><rect x="642" y="262" width="198" height="56" rx="12" fill="#FBB23A"/>
+<text x="741.0" y="296" font-size="17.5" fill="#181C28" font-weight="700" text-anchor="middle" class="s ">Asks you first</text>
+</g>
+</svg>

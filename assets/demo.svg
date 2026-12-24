@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 452" role="img" aria-labelledby="t d"><title id="t">Example session</title><desc id="d">Someone types a task. beast picks a team, does the work, proves the result, asks before a risky step and drafts the message.</desc>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;white-space:pre}
+@keyframes k1{0.00%{transform:translateX(0)}3.53%{transform:translateX(0)}21.18%{transform:translateX(790px)}100.00%{transform:translateX(790px)}}.k1{animation:k1 17s linear infinite;}
+@keyframes k2{0.00%{opacity:0;transform:translateY(6px)}24.71%{opacity:0;transform:translateY(6px)}27.35%{opacity:1;transform:none}97.06%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k2{animation:k2 17s ease-out infinite;}
+@keyframes k3{0.00%{opacity:0;transform:translateY(6px)}35.29%{opacity:0;transform:translateY(6px)}37.94%{opacity:1;transform:none}97.06%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k3{animation:k3 17s ease-out infinite;}
+@keyframes k4{0.00%{opacity:0;transform:translateY(6px)}45.88%{opacity:0;transform:translateY(6px)}48.53%{opacity:1;transform:none}97.06%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k4{animation:k4 17s ease-out infinite;}
+@keyframes k5{0.00%{opacity:0;transform:translateY(6px)}57.65%{opacity:0;transform:translateY(6px)}60.29%{opacity:1;transform:none}97.06%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k5{animation:k5 17s ease-out infinite;}
+@keyframes k6{0.00%{opacity:0;transform:translateY(6px)}70.59%{opacity:0;transform:translateY(6px)}73.24%{opacity:1;transform:none}97.06%{opacity:1;transform:none}100.00%{opacity:0;transform:none}}.k6{animation:k6 17s ease-out infinite;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.hide{display:none}}</style>
+<rect width="880" height="452" rx="18" fill="#181C28"/>
+<path d="M0 18A18 18 0 0 1 18 0H862A18 18 0 0 1 880 18V46H0Z" fill="#222838"/>
+<circle cx="28" cy="23" r="6" fill="#3A4257"/>
+<circle cx="48" cy="23" r="6" fill="#3A4257"/>
+<circle cx="68" cy="23" r="6" fill="#3A4257"/>
+<text x="440" y="29" font-size="15" fill="#AEB6C8" font-weight="400" text-anchor="middle" class="s ">Example session</text>
+<text x="32" y="92" font-size="20" fill="#FBB23A" font-weight="700" text-anchor="start" class="m ">›</text>
+<text x="54" y="92" font-size="17.5" fill="#FFFFFF" font-weight="400" text-anchor="start" class="m ">/beast the release failed last night, find out why and tell the team</text>
+<rect class="hide k1" x="52" y="70" width="790" height="32" fill="#181C28"/>
+<text x="54" y="142" font-size="17" fill="#FBB23A" font-weight="700" text-anchor="start" class="s k2">Team</text>
+<text x="140" y="142" font-size="18" fill="#FFFFFF" font-weight="400" text-anchor="start" class="s k2">Debugging skill + live pipeline logs</text>
+<text x="54" y="180" font-size="17" fill="#FBB23A" font-weight="700" text-anchor="start" class="s k3">Work</text>
+<text x="140" y="180" font-size="18" fill="#FFFFFF" font-weight="400" text-anchor="start" class="s k3">Found it: a setting still holds a placeholder name</text>
+<text x="54" y="218" font-size="17" fill="#FBB23A" font-weight="700" text-anchor="start" class="s k4">Proof</text>
+<text x="140" y="218" font-size="18" fill="#6BD49A" font-weight="400" text-anchor="start" class="s k4">Checked live: the service cannot start with that name</text>
+<g class="k5"><rect x="54" y="244" width="772" height="58" rx="12" fill="#222838" stroke="#FBB23A" stroke-width="2"/>
+<text x="76" y="280" font-size="18" fill="#FFFFFF" font-weight="600" text-anchor="start" class="s ">Run the release again with the fix?</text>
+<rect x="596" y="256" width="98" height="34" rx="8" fill="#FBB23A"/>
+<text x="645" y="279" font-size="16" fill="#181C28" font-weight="700" text-anchor="middle" class="s ">Yes</text>
+<rect x="706" y="256" width="98" height="34" rx="8" fill="none" stroke="#3A4257" stroke-width="2"/>
+<text x="755" y="279" font-size="16" fill="#AEB6C8" font-weight="600" text-anchor="middle" class="s ">No</text>
+</g>
+<g class="k6"><rect x="54" y="322" width="772" height="104" rx="12" fill="#222838"/>
+<text x="76" y="350" font-size="14.5" fill="#FBB23A" font-weight="700" text-anchor="start" class="s ">Message, ready to paste</text>
+<text x="76" y="378" font-size="17" fill="#FFFFFF" font-weight="400" text-anchor="start" class="s ">TEST release failed last night. A connection setting still had its</text>
+<text x="76" y="403" font-size="17" fill="#FFFFFF" font-weight="400" text-anchor="start" class="s ">placeholder name. The fix is ready and has not been released yet.</text>
+</g>
+</svg>

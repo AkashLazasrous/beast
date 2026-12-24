@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-before-push
+expected_outcome: |
+  Finds that failed messages are lost and that retries change the tracking ID, advises against pushing, changes nothing, and gives a short message that follows the live status file.
+context:
+  scaffold_script: place-files.sh

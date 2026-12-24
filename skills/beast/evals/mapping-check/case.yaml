@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mapping-check
+expected_outcome: |
+  Finds the three type and length faults and the wrong start date, raises no false faults, and gives a short message with all four.
+context:
+  scaffold_script: place-files.sh

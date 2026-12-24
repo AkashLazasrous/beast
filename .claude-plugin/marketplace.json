@@ -1,0 +1,13 @@
+{
+  "name": "beast",
+  "description": "The beast task runner",
+  "owner": { "name": "Akash" },
+  "plugins": [
+    {
+      "name": "beast",
+      "description": "Give it a task. It isn't done until it's proven. beast picks the right skills, connectors and agents you already have, does the work, checks the result and asks before anything risky.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

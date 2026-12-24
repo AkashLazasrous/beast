@@ -1,0 +1,21 @@
+{
+  "name": "beast",
+  "version": "3.1.0",
+  "description": "Give it a task. It isn't done until it's proven. beast picks the right skills, connectors and agents you already have, does the work, checks the result and asks before anything risky.",
+  "author": {
+    "name": "Akash"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "router",
+    "orchestration",
+    "verification",
+    "code-review"
+  ],
+  "experimental": {
+    "evals": "./skills/beast/evals"
+  },
+  "homepage": "https://github.com/AkashLazasrous/beast",
+  "repository": "https://github.com/AkashLazasrous/beast"
+}

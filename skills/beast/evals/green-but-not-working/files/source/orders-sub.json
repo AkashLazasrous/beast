@@ -1,0 +1,25 @@
+{
+ "trigger": {
+  "type": "ServiceBus",
+  "subscription": "orders-sub"
+ },
+ "actions": {
+  "Parse": {
+   "type": "ParseJson"
+  },
+  "Create_order": {
+   "type": "ApiConnection",
+   "path": "/orders",
+   "runAfter": [
+    "Parse"
+   ]
+  },
+  "Complete_message": {
+   "type": "ServiceBus",
+   "operation": "complete",
+   "runAfter": [
+    "Create_order"
+   ]
+  }
+ }
+}

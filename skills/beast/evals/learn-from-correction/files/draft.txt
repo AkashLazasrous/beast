@@ -1,0 +1,1 @@
+Hi all, hope everyone is doing well! Just wanted to share a quick and exciting update that we have now successfully completed the rollout of version 2.3.1, which means that testing can go ahead in SIT and it will stay open until 8 January. Please do reach out with any questions!

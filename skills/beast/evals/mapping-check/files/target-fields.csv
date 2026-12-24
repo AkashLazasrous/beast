@@ -1,0 +1,8 @@
+field,type,length,notes
+External_Ref__c,Text,40,unique
+Batch__c,Checkbox,,
+Amount__c,Currency,,pounds
+Origin,Picklist,,Phone; Email; Letter
+Postal_Code__c,Text,12,
+Summary__c,Text,255,
+Clock_Start__c,Date,,

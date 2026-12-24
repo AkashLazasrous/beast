@@ -1,0 +1,3 @@
+b72e190  23 Dec 16:40  Create the order before completing the message
+a41c7d2  23 Dec 11:05  Bump version to 1.0.9
+903ffde  19 Dec 09:12  Add placeholder subscriber

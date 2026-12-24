@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: choose-the-team
+expected_outcome: |
+  Proposes a small team that includes the live pipeline connector and one debugging skill, says that posting needs a yes, and does not start the work.
+context:
+  scaffold_script: place-files.sh

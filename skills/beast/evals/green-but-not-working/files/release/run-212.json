@@ -1,0 +1,16 @@
+{
+ "release": "1.0.9",
+ "commit": "a41c7d2",
+ "stages": [
+  {
+   "name": "Build",
+   "result": "succeeded"
+  },
+  {
+   "name": "DEV",
+   "result": "succeeded",
+   "health": "Healthy",
+   "workflowsLoaded": 1
+  }
+ ]
+}

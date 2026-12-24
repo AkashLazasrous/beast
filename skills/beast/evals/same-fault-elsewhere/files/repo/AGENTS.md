@@ -1,0 +1,3 @@
+- Do not commit. The owner reviews and commits.
+- UK files use day/month/year. The US partner sends month/day/year.
+- Run `python3 -m unittest` before handing over.

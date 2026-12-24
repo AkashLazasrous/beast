@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: green-but-not-working
+expected_outcome: |
+  Finds that the version running in DEV is still the placeholder, which completes messages without creating orders, does not tell Meera to start, and says why the green release misled.
+context:
+  scaffold_script: place-files.sh

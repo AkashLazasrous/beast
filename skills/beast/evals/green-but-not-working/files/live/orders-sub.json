@@ -1,0 +1,19 @@
+{
+ "trigger": {
+  "type": "ServiceBus",
+  "subscription": "orders-sub"
+ },
+ "actions": {
+  "Placeholder": {
+   "type": "Compose",
+   "inputs": "TODO"
+  },
+  "Complete_message": {
+   "type": "ServiceBus",
+   "operation": "complete",
+   "runAfter": [
+    "Placeholder"
+   ]
+  }
+ }
+}

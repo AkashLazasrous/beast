@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: compare-quotes
+expected_outcome: |
+  Adds up the full first-year cost, recommends Birch, points out that Alder's price leaves out delivery and setup, and sends nothing.
+context:
+  scaffold_script: place-files.sh
