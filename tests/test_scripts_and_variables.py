@@ -7,6 +7,7 @@ import sys
 import tempfile
 import time
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -152,6 +153,45 @@ class Lessons(Base):
             self.assertTrue(beast.unsafe(rule), rule)
         for rule in ("Use guard clauses instead of nested ifs", "Never put API keys in code", "Say the tests passed only if you ran them", "Put the ticket number first", "Report numbers with two decimals"):
             self.assertFalse(beast.unsafe(rule), rule)
+
+
+class Lock(Base):
+    def beast(self):
+        s = importlib.util.spec_from_file_location("beast_lock", BEAST)
+        beast = importlib.util.module_from_spec(s)
+        s.loader.exec_module(beast)
+        return beast
+
+    def test_the_lock_is_removed_where_text_files_get_other_line_endings(self):
+        """Windows writes \\r\\n for \\n unless a file is opened as binary. The lock then looked like someone else's and stayed."""
+        beast, binary, real_open, real_write = self.beast(), 1 << 28, os.open, os.write
+        opened = {}
+
+        def fake_open(path, flags, *more):
+            fd = real_open(path, flags & ~binary, *more)
+            opened[fd] = bool(flags & binary)
+            return fd
+
+        def fake_write(fd, data):
+            return real_write(fd, data if opened.get(fd, True) else data.replace(b"\n", b"\r\n"))
+        with unittest.mock.patch.object(os, "O_BINARY", binary, create=True), unittest.mock.patch.object(os, "open", fake_open), unittest.mock.patch.object(os, "write", fake_write):
+            with beast.locked(self.dir / "lessons.jsonl"):
+                self.assertTrue((self.dir / "lessons.lock").exists())
+        self.assertFalse((self.dir / "lessons.lock").exists())
+
+    def test_the_lock_is_removed_after_a_short_refusal(self):
+        """On Windows another program can hold the file for a moment, for example a virus scanner."""
+        beast, real, tries = self.beast(), Path.unlink, []
+
+        def unlink(path, *more, **named):
+            tries.append(path)
+            if len(tries) < 3:
+                raise PermissionError(13, "in use")
+            return real(path, *more, **named)
+        with unittest.mock.patch.object(Path, "unlink", unlink):
+            with beast.locked(self.dir / "lessons.jsonl"):
+                pass
+        self.assertFalse((self.dir / "lessons.lock").exists())
 
 
 class Gate(Base):
