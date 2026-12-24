@@ -335,7 +335,8 @@ def locked(path):
     win_perm_retries = 0
     for _ in range(200):
         try:
-            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            # Binary, or Windows changes the line ending and the lock below is not recognised as ours
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0))
             try:
                 os.write(fd, token)
             finally:
@@ -387,11 +388,15 @@ def locked(path):
     try:
         yield
     finally:
-        try:
-            if lock.read_bytes() == token:
-                lock.unlink()
-        except OSError:
-            pass
+        for _ in range(20):
+            try:
+                if lock.read_bytes() == token:
+                    lock.unlink()
+                break
+            except PermissionError:  # On Windows another program may hold the file for a moment
+                time.sleep(.05)
+            except OSError:
+                break
 
 
 def append(path, row):
