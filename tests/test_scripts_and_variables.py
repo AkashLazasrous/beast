@@ -164,11 +164,11 @@ class Lock(Base):
 
     def test_the_lock_is_removed_where_text_files_get_other_line_endings(self):
         """Windows writes \\r\\n for \\n unless a file is opened as binary. The lock then looked like someone else's and stayed."""
-        beast, binary, real_open, real_write = self.beast(), 1 << 28, os.open, os.write
+        beast, binary, real_open, real_write, true_binary = self.beast(), 1 << 28, os.open, os.write, getattr(os, "O_BINARY", 0)
         opened = {}
 
         def fake_open(path, flags, *more):
-            fd = real_open(path, flags & ~binary, *more)
+            fd = real_open(path, flags & ~binary | (true_binary if flags & binary else 0), *more)  # Also right on Windows itself
             opened[fd] = bool(flags & binary)
             return fd
 
