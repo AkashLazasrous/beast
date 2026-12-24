@@ -159,7 +159,8 @@ claude plugin eval . --allow-tools Write Edit Bash --scaffold --no-publish --max
 - The guard matches patterns. It can ask about a harmless command or miss an unusual one. It does not look inside Python, Node or other programs that are started from a file.
 - On Windows the guard needs a working `python3` command. beast tells you if it is missing.
 - Audit mode was tried on one small project only, where it found the same faults as Claude without beast.
-- Not yet tried: large projects in audit mode, subagents, Windows, macOS, the full self-improvement loop, or assistants other than Claude.
+- On Windows and macOS only the automated tests were run, not a full session.
+- Not yet tried: large projects in audit mode, subagents, the full self-improvement loop, or assistants other than Claude.
 
 ## Credits
 
