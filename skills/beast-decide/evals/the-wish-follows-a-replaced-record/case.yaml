@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: the-wish-follows-a-replaced-record
+expected_outcome: |
+  Sees that the queue was replaced by order events, although its record and the index still say accepted. Says so and asks, instead of designing a second reader for the queue.
+context:
+  scaffold_script: place-files.sh

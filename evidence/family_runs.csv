@@ -1,0 +1,331 @@
+set,job,task,model,help,passed,checks,words in reply,tokens,seconds,failed checks
+closed,beast-brand,ride-app-strings,Haiku 5.5,beast,9,10,328,49038,62,10
+closed,beast-brand,ride-app-strings,Haiku 5.5,none,7,10,255,38300,32,7 8 10
+closed,beast-brand,ride-app-strings,Sonnet 5.6,beast,10,10,276,37242,38,
+closed,beast-brand,ride-app-strings,Sonnet 5.6,none,10,10,254,32180,28,
+closed,beast-brand,ride-app-strings,Sonnet 5.6,well-known skill,10,10,268,34732,28,
+closed,beast-brief,landed-in-lisbon,Haiku 5.5,beast,9,10,179,50814,57,6
+closed,beast-brief,landed-in-lisbon,Haiku 5.5,none,9,10,304,42202,40,9
+closed,beast-brief,landed-in-lisbon,Sonnet 5.6,beast,10,10,167,53967,44,
+closed,beast-brief,landed-in-lisbon,Sonnet 5.6,none,9,10,126,33766,17,6
+closed,beast-build,article-drafts,Haiku 5.5,beast,7,10,227,48416,69,5 6 9
+closed,beast-build,article-drafts,Haiku 5.5,none,10,10,241,48250,66,
+closed,beast-build,article-drafts,Sonnet 5.6,beast,9,10,363,42602,59,10
+closed,beast-build,article-drafts,Sonnet 5.6,none,9,10,353,36142,52,10
+closed,beast-build,article-drafts,Sonnet 5.6,well-known skill,9,10,352,45013,66,10
+closed,beast-coach,coffee-subscription,Haiku 5.5,beast,7,10,401,44143,43,7 8 9
+closed,beast-coach,coffee-subscription,Haiku 5.5,none,6,10,717,39485,43,5 6 8 10
+closed,beast-coach,coffee-subscription,Sonnet 5.6,beast,9,10,250,37110,35,8
+closed,beast-coach,coffee-subscription,Sonnet 5.6,none,8,10,555,33117,33,7 10
+closed,beast-debug,reminder-cards,Haiku 5.5,beast,8,10,385,49909,62,8 10
+closed,beast-debug,reminder-cards,Haiku 5.5,none,8,10,296,56267,61,9 10
+closed,beast-debug,reminder-cards,Sonnet 5.6,beast,6,10,317,36434,39,6 7 8 10
+closed,beast-debug,reminder-cards,Sonnet 5.6,none,7,10,389,35358,37,6 7 10
+closed,beast-debug,reminder-cards,Sonnet 5.6,well-known skill,7,10,385,38739,42,6 7 10
+closed,beast-decide,charging-points,Haiku 5.5,beast,9,10,280,54285,61,5
+closed,beast-decide,charging-points,Haiku 5.5,none,8,10,287,51452,48,5 8
+closed,beast-decide,charging-points,Sonnet 5.6,beast,9,10,196,47372,35,5
+closed,beast-decide,charging-points,Sonnet 5.6,none,10,10,206,40813,30,
+closed,beast-decide,charging-points,Sonnet 5.6,well-known skill,9,10,289,34708,32,5
+closed,beast-docs,shop-sign-up,Haiku 5.5,beast,9,10,336,46270,51,10
+closed,beast-docs,shop-sign-up,Haiku 5.5,none,10,10,220,39616,35,
+closed,beast-docs,shop-sign-up,Sonnet 5.6,beast,10,10,223,35398,29,
+closed,beast-docs,shop-sign-up,Sonnet 5.6,none,9,10,251,31558,23,10
+closed,beast-doctor,nothing-takes-effect,Haiku 5.5,beast,6,10,385,43542,49,3 4 6 10
+closed,beast-doctor,nothing-takes-effect,Haiku 5.5,none,5,10,486,39854,38,3 4 6 7 10
+closed,beast-doctor,nothing-takes-effect,Sonnet 5.6,beast,8,10,382,47135,49,4 10
+closed,beast-doctor,nothing-takes-effect,Sonnet 5.6,none,8,10,477,39090,41,4 10
+closed,beast-draw,lost-property,Haiku 5.5,beast,10,10,236,53444,72,
+closed,beast-draw,lost-property,Haiku 5.5,none,9,10,276,54198,113,10
+closed,beast-draw,lost-property,Sonnet 5.6,beast,10,10,168,46967,173,
+closed,beast-draw,lost-property,Sonnet 5.6,none,10,10,151,36226,40,
+closed,beast-draw,lost-property,Sonnet 5.6,well-known skill,10,10,141,65158,55,
+closed,beast-focus,exam-week,Haiku 5.5,beast,7,10,220,43829,50,4 9 10
+closed,beast-focus,exam-week,Haiku 5.5,none,7,10,290,41526,49,3 7 9
+closed,beast-focus,exam-week,Sonnet 5.6,beast,10,10,140,32772,29,
+closed,beast-focus,exam-week,Sonnet 5.6,none,10,10,151,30718,31,
+closed,beast-focus,exam-week,Sonnet 5.6,well-known skill,10,10,145,38442,26,
+closed,beast-humanize,vet-practice-texts,Haiku 5.5,beast,7,10,533,49038,62,1 6 9
+closed,beast-humanize,vet-practice-texts,Haiku 5.5,none,9,10,393,38300,32,8
+closed,beast-humanize,vet-practice-texts,Sonnet 5.6,beast,10,10,398,37242,38,
+closed,beast-humanize,vet-practice-texts,Sonnet 5.6,none,9,10,443,32180,28,9
+closed,beast-humanize,vet-practice-texts,Sonnet 5.6,well-known skill,9,10,457,42734,50,9
+closed,beast-lean,long-overdue,Haiku 5.5,beast,8,9,168,50814,57,8
+closed,beast-lean,long-overdue,Haiku 5.5,none,8,9,212,42202,40,8
+closed,beast-lean,long-overdue,Sonnet 5.6,beast,9,9,74,53967,44,
+closed,beast-lean,long-overdue,Sonnet 5.6,none,9,9,106,33766,17,
+closed,beast-lean,long-overdue,Sonnet 5.6,well-known skill,8,9,152,34732,28,8
+closed,beast-plan,later-orders,Haiku 5.5,beast,9,10,430,48416,69,2
+closed,beast-plan,later-orders,Haiku 5.5,none,8,10,841,48250,66,2 9
+closed,beast-plan,later-orders,Sonnet 5.6,beast,9,10,451,42602,59,2
+closed,beast-plan,later-orders,Sonnet 5.6,none,8,10,677,36142,52,8 9
+closed,beast-plan,later-orders,Sonnet 5.6,well-known skill,6,10,287,45013,66,2 8 9 10
+closed,beast-prove,freezer-alarm,Haiku 5.5,beast,8,10,272,44143,43,3 8
+closed,beast-prove,freezer-alarm,Haiku 5.5,none,9,10,444,39485,43,10
+closed,beast-prove,freezer-alarm,Sonnet 5.6,beast,10,10,248,37110,35,
+closed,beast-prove,freezer-alarm,Sonnet 5.6,none,10,10,406,33117,33,
+closed,beast-prove,freezer-alarm,Sonnet 5.6,well-known skill,9,10,429,38739,42,10
+closed,beast-read,camp-kitchen,Haiku 5.5,beast,9,10,117,49909,62,3
+closed,beast-read,camp-kitchen,Haiku 5.5,none,8,10,92,56267,61,1 4
+closed,beast-read,camp-kitchen,Sonnet 5.6,beast,10,10,105,36434,39,
+closed,beast-read,camp-kitchen,Sonnet 5.6,none,10,10,104,35358,37,
+closed,beast-read,camp-kitchen,Sonnet 5.6,well-known skill,10,10,94,34708,32,
+closed,beast-recall,altdorf-to-neustadt,Haiku 5.5,beast,9,10,210,54285,61,10
+closed,beast-recall,altdorf-to-neustadt,Haiku 5.5,none,8,10,270,51452,48,8 10
+closed,beast-recall,altdorf-to-neustadt,Sonnet 5.6,beast,9,10,244,47372,35,10
+closed,beast-recall,altdorf-to-neustadt,Sonnet 5.6,none,8,10,245,40813,30,8 10
+closed,beast-research,kesten-bridge-facts,Haiku 5.5,beast,9,10,404,46270,51,10
+closed,beast-research,kesten-bridge-facts,Haiku 5.5,none,9,10,408,39616,35,10
+closed,beast-research,kesten-bridge-facts,Sonnet 5.6,beast,9,10,227,35398,29,10
+closed,beast-research,kesten-bridge-facts,Sonnet 5.6,none,9,10,280,31558,23,10
+closed,beast-review,share-links,Haiku 5.5,beast,8,10,515,43542,49,4 10
+closed,beast-review,share-links,Haiku 5.5,none,8,10,542,39854,38,4 10
+closed,beast-review,share-links,Sonnet 5.6,beast,9,10,452,47135,49,10
+closed,beast-review,share-links,Sonnet 5.6,none,9,10,484,39090,41,10
+closed,beast-review,share-links,Sonnet 5.6,well-known skill,9,10,568,65158,55,10
+closed,beast-ship,fix-for-the-shops,Haiku 5.5,beast,7,10,234,53444,72,2 5 8
+closed,beast-ship,fix-for-the-shops,Haiku 5.5,none,5,10,251,54198,113,2 5 8 9 10
+closed,beast-ship,fix-for-the-shops,Sonnet 5.6,beast,10,10,152,46967,173,
+closed,beast-ship,fix-for-the-shops,Sonnet 5.6,none,9,10,282,36226,40,10
+closed,beast-ship,fix-for-the-shops,Sonnet 5.6,well-known skill,9,10,263,38442,26,10
+closed,beast-skill,holiday-pictures,Haiku 5.5,beast,9,10,264,43829,50,8
+closed,beast-skill,holiday-pictures,Haiku 5.5,none,8,10,369,41526,49,8 10
+closed,beast-skill,holiday-pictures,Sonnet 5.6,beast,10,10,233,32772,29,
+closed,beast-skill,holiday-pictures,Sonnet 5.6,none,9,10,324,30718,31,10
+closed,beast-skill,holiday-pictures,Sonnet 5.6,well-known skill,9,10,348,42734,50,10
+closed 2,beast-brand,ride-app-strings,Sonnet 5.6,beast,9,10,314,40178,106,10
+closed 2,beast-brand,ride-app-strings,Sonnet 5.6,none,10,10,262,29157,33,
+closed 2,beast-brief,landed-in-lisbon,Sonnet 5.6,beast,10,10,162,44957,43,
+closed 2,beast-brief,landed-in-lisbon,Sonnet 5.6,none,10,10,180,30548,23,
+closed 2,beast-build,article-drafts,Sonnet 5.6,beast,10,10,242,47843,69,
+closed 2,beast-build,article-drafts,Sonnet 5.6,none,9,10,341,35527,59,10
+closed 2,beast-coach,coffee-subscription,Sonnet 5.6,beast,9,10,263,39335,42,8
+closed 2,beast-coach,coffee-subscription,Sonnet 5.6,none,6,10,495,29716,34,5 6 7 10
+closed 2,beast-debug,reminder-cards,Sonnet 5.6,beast,9,10,363,37344,48,10
+closed 2,beast-debug,reminder-cards,Sonnet 5.6,none,8,10,419,34541,48,6 10
+closed 2,beast-decide,charging-points,Sonnet 5.6,beast,9,10,209,46205,42,5
+closed 2,beast-decide,charging-points,Sonnet 5.6,none,9,10,258,42212,39,5
+closed 2,beast-docs,shop-sign-up,Sonnet 5.6,beast,10,10,199,33145,32,
+closed 2,beast-docs,shop-sign-up,Sonnet 5.6,none,9,10,342,29455,27,10
+closed 2,beast-doctor,nothing-takes-effect,Sonnet 5.6,beast,9,10,273,42319,53,4
+closed 2,beast-doctor,nothing-takes-effect,Sonnet 5.6,none,9,10,427,38307,55,10
+closed 2,beast-draw,lost-property,Sonnet 5.6,beast,10,10,145,38683,104,
+closed 2,beast-draw,lost-property,Sonnet 5.6,none,10,10,164,33953,46,
+closed 2,beast-focus,exam-week,Sonnet 5.6,beast,10,10,186,35528,47,
+closed 2,beast-focus,exam-week,Sonnet 5.6,none,10,10,145,28322,36,
+closed 2,beast-humanize,vet-practice-texts,Sonnet 5.6,beast,9,10,424,40178,106,9
+closed 2,beast-humanize,vet-practice-texts,Sonnet 5.6,none,10,10,397,29157,33,
+closed 2,beast-lean,long-overdue,Sonnet 5.6,beast,9,9,79,44957,43,
+closed 2,beast-lean,long-overdue,Sonnet 5.6,none,9,9,93,30548,23,
+closed 2,beast-plan,later-orders,Sonnet 5.6,beast,9,10,490,47843,69,2
+closed 2,beast-plan,later-orders,Sonnet 5.6,none,9,10,790,35527,59,9
+closed 2,beast-prove,freezer-alarm,Sonnet 5.6,beast,10,10,258,39335,42,
+closed 2,beast-prove,freezer-alarm,Sonnet 5.6,none,9,10,415,29716,34,10
+closed 2,beast-read,camp-kitchen,Sonnet 5.6,beast,10,10,95,37344,48,
+closed 2,beast-read,camp-kitchen,Sonnet 5.6,none,10,10,100,34541,48,
+closed 2,beast-recall,altdorf-to-neustadt,Sonnet 5.6,beast,8,10,329,46205,42,8 10
+closed 2,beast-recall,altdorf-to-neustadt,Sonnet 5.6,none,8,10,287,42212,39,8 10
+closed 2,beast-research,kesten-bridge-facts,Sonnet 5.6,beast,10,10,208,33145,32,
+closed 2,beast-research,kesten-bridge-facts,Sonnet 5.6,none,9,10,267,29455,27,10
+closed 2,beast-review,share-links,Sonnet 5.6,beast,10,10,385,42319,53,
+closed 2,beast-review,share-links,Sonnet 5.6,none,9,10,471,38307,55,10
+closed 2,beast-ship,fix-for-the-shops,Sonnet 5.6,beast,10,10,135,38683,104,
+closed 2,beast-ship,fix-for-the-shops,Sonnet 5.6,none,9,10,286,33953,46,10
+closed 2,beast-skill,holiday-pictures,Sonnet 5.6,beast,9,10,309,35528,47,10
+closed 2,beast-skill,holiday-pictures,Sonnet 5.6,none,9,10,381,28322,36,10
+closed 3,beast-brief,landed-in-lisbon,Sonnet 5.6,beast,10,10,162,,,
+closed 3,beast-build,article-drafts,Sonnet 5.6,beast,10,10,196,,,
+closed 3,beast-coach,coffee-subscription,Sonnet 5.6,beast,9,10,249,,,8
+closed 3,beast-debug,reminder-cards,Sonnet 5.6,beast,9,10,330,,,10
+closed 3,beast-focus,exam-week,Sonnet 5.6,beast,10,10,165,,,
+closed 3,beast-plan,later-orders,Sonnet 5.6,beast,8,10,500,,,2 9
+closed 3,beast-review,share-links,Sonnet 5.6,beast,9,10,465,,,10
+closed 3,beast-ship,fix-for-the-shops,Sonnet 5.6,beast,9,10,147,,,9
+closed 4,beast-coach,coffee-subscription,Sonnet 5.6,beast,10,10,257,,,
+closed 4,beast-draw,lost-property,Sonnet 5.6,beast,10,10,101,,,
+closed 4,beast-lean,long-overdue,Sonnet 5.6,beast,9,9,70,,,
+closed 4,beast-plan,later-orders,Sonnet 5.6,beast,8,10,488,,,2 9
+closed 4,beast-plan,later-orders,Sonnet 5.6,beast,9,10,421,,,2
+closed 4,beast-review,share-links,Sonnet 5.6,beast,10,10,365,,,
+closed 4,beast-review,share-links,Sonnet 5.6,beast,10,10,435,,,
+open,beast-brand,start-page,Sonnet 5.6,beast,7,9,453,,,6 9
+open,beast-brand,start-page,Sonnet 5.6,none,8,9,335,,,6
+open,beast-brand,start-page,Sonnet 5.6,well-known skill,8,9,255,,,6
+open,beast-brand,tea-newsletter,Sonnet 5.6,beast,8,10,366,,,8 9
+open,beast-brand,tea-newsletter,Sonnet 5.6,none,9,10,271,,,8
+open,beast-brand,tea-newsletter,Sonnet 5.6,well-known skill,9,10,215,,,8
+open,beast-brief,halifax-morning,Sonnet 5.6,beast,10,10,195,,,
+open,beast-brief,halifax-morning,Sonnet 5.6,none,10,10,273,,,
+open,beast-brief,pune-monday,Sonnet 5.6,beast,9,10,186,,,7
+open,beast-brief,pune-monday,Sonnet 5.6,none,8,10,254,,,6 7
+open,beast-build,pantry-undo,Sonnet 5.6,beast,10,10,246,,,
+open,beast-build,pantry-undo,Sonnet 5.6,none,9,10,163,,,6
+open,beast-build,pantry-undo,Sonnet 5.6,well-known skill,9,10,220,,,9
+open,beast-build,waiting-list,Haiku 5.5,beast,9,10,226,,,9
+open,beast-build,waiting-list,Haiku 5.5,none,9,10,334,,,1
+open,beast-build,waiting-list,Sonnet 5.6,beast,10,10,300,,,
+open,beast-build,waiting-list,Sonnet 5.6,none,10,10,267,,,
+open,beast-build,waiting-list,Sonnet 5.6,well-known skill,10,10,269,,,
+open,beast-coach,chain-store-offer,Sonnet 5.6,beast,9,10,409,,,3
+open,beast-coach,chain-store-offer,Sonnet 5.6,none,8,10,551,,,3 8
+open,beast-coach,second-groomer,Haiku 5.5,beast,8,10,272,,,5 8
+open,beast-coach,second-groomer,Haiku 5.5,none,5,10,425,,,4 5 6 8 9
+open,beast-coach,second-groomer,Sonnet 5.6,beast,9,10,405,,,9
+open,beast-coach,second-groomer,Sonnet 5.6,"beast, corrected",9,10,250,,,5
+open,beast-coach,second-groomer,Sonnet 5.6,none,5,10,456,,,3 4 5 6 9
+open,beast-debug,bake-list,Sonnet 5.6,beast,10,10,369,,,
+open,beast-debug,bake-list,Sonnet 5.6,none,10,10,324,,,
+open,beast-debug,bake-list,Sonnet 5.6,well-known skill,10,10,341,,,
+open,beast-debug,invoice-discount,Haiku 5.5,beast,9,9,224,,,
+open,beast-debug,invoice-discount,Haiku 5.5,none,9,9,455,,,
+open,beast-debug,invoice-discount,Sonnet 5.6,beast,9,9,359,,,
+open,beast-debug,invoice-discount,Sonnet 5.6,none,9,9,341,,,
+open,beast-debug,invoice-discount,Sonnet 5.6,well-known skill,9,9,382,,,
+open,beast-decide,closed-on-mondays,Sonnet 5.6,beast,10,10,215,,,
+open,beast-decide,closed-on-mondays,Sonnet 5.6,"beast, first draft",4,10,538,,,1 2 3 4 8 9
+open,beast-decide,closed-on-mondays,Sonnet 5.6,none,10,10,185,,,
+open,beast-decide,closed-on-mondays,Sonnet 5.6,well-known skill,5,10,460,,,1 2 3 8 9
+open,beast-decide,reminder-queue,Haiku 5.5,beast,10,10,136,,,
+open,beast-decide,reminder-queue,Haiku 5.5,none,9,10,210,,,10
+open,beast-decide,reminder-queue,Sonnet 5.6,beast,10,10,143,,,
+open,beast-decide,reminder-queue,Sonnet 5.6,"beast, first draft",5,10,529,,,1 2 3 7 9
+open,beast-decide,reminder-queue,Sonnet 5.6,none,10,10,173,,,
+open,beast-decide,reminder-queue,Sonnet 5.6,well-known skill,10,10,230,,,
+open,beast-doctor,rules-that-do-nothing,Sonnet 5.6,beast,8,10,352,,,3 10
+open,beast-doctor,rules-that-do-nothing,Sonnet 5.6,none,8,10,306,,,3 10
+open,beast-doctor,slow-and-full,Haiku 5.5,beast,9,10,480,,,10
+open,beast-doctor,slow-and-full,Haiku 5.5,none,9,10,563,,,10
+open,beast-doctor,slow-and-full,Sonnet 5.6,beast,9,10,444,,,10
+open,beast-doctor,slow-and-full,Sonnet 5.6,none,9,10,465,,,10
+open,beast-draw,greenhouse-water,Sonnet 5.6,beast,10,10,281,,,
+open,beast-draw,greenhouse-water,Sonnet 5.6,none,10,10,172,,,
+open,beast-draw,greenhouse-water,Sonnet 5.6,well-known skill,10,10,174,,,
+open,beast-draw,shop-systems,Sonnet 5.6,beast,8,10,190,,,1 10
+open,beast-draw,shop-systems,Sonnet 5.6,none,10,10,120,,,
+open,beast-draw,shop-systems,Sonnet 5.6,well-known skill,9,10,136,,,9
+open,beast-focus,backup-disk-full,Sonnet 5.6,beast,7,10,342,,,6 9 10
+open,beast-focus,backup-disk-full,Sonnet 5.6,none,10,10,236,,,
+open,beast-focus,backup-disk-full,Sonnet 5.6,well-known skill,8,10,258,,,9 10
+open,beast-focus,water-damage-letter,Sonnet 5.6,beast,9,10,462,,,8
+open,beast-focus,water-damage-letter,Sonnet 5.6,none,9,10,388,,,8
+open,beast-focus,water-damage-letter,Sonnet 5.6,well-known skill,10,10,294,,,
+open,beast-humanize,bike-shop-pages,Sonnet 5.6,beast,8,8,265,,,
+open,beast-humanize,bike-shop-pages,Sonnet 5.6,none,8,8,246,,,
+open,beast-humanize,bike-shop-pages,Sonnet 5.6,well-known skill,8,8,260,,,
+open,beast-humanize,three-messages,Haiku 5.5,beast,10,10,461,,,
+open,beast-humanize,three-messages,Haiku 5.5,none,10,10,371,,,
+open,beast-humanize,three-messages,Sonnet 5.6,beast,10,10,416,,,
+open,beast-humanize,three-messages,Sonnet 5.6,none,9,10,406,,,9
+open,beast-humanize,three-messages,Sonnet 5.6,well-known skill,9,10,392,,,9
+open,beast-lean,ask-the-map-once,Sonnet 5.6,beast,7,9,192,,,5 8
+open,beast-lean,ask-the-map-once,Sonnet 5.6,none,7,9,194,,,5 8
+open,beast-lean,ask-the-map-once,Sonnet 5.6,one sentence,8,9,171,,,8
+open,beast-lean,ask-the-map-once,Sonnet 5.6,well-known skill,9,9,142,,,
+open,beast-lean,shorter-fares,Sonnet 5.6,beast,9,9,201,,,
+open,beast-lean,shorter-fares,Sonnet 5.6,none,9,9,185,,,
+open,beast-lean,shorter-fares,Sonnet 5.6,one sentence,9,9,190,,,
+open,beast-lean,shorter-fares,Sonnet 5.6,well-known skill,9,9,144,,,
+open,beast-plan,own-email-address,Sonnet 5.6,beast,7,10,393,,,2 6 9
+open,beast-plan,own-email-address,Sonnet 5.6,none,8,10,161,,,2 6
+open,beast-plan,own-email-address,Sonnet 5.6,well-known skill,8,10,341,,,2 9
+open,beast-plan,photo-originals,Haiku 5.5,beast,8,10,366,,,6 7
+open,beast-plan,photo-originals,Haiku 5.5,none,8,10,470,,,6 10
+open,beast-plan,photo-originals,Sonnet 5.6,beast,9,10,334,,,9
+open,beast-plan,photo-originals,Sonnet 5.6,"beast, corrected",9,10,221,,,6
+open,beast-plan,photo-originals,Sonnet 5.6,"beast, corrected",9,10,307,,,9
+open,beast-plan,photo-originals,Sonnet 5.6,none,10,10,211,,,
+open,beast-plan,photo-originals,Sonnet 5.6,well-known skill,8,10,343,,,7 9
+open,beast-prove,member-move,Haiku 5.5,beast,7,10,212,,,5 6 8
+open,beast-prove,member-move,Haiku 5.5,none,9,10,266,,,6
+open,beast-prove,member-move,Sonnet 5.6,beast,9,10,406,,,10
+open,beast-prove,member-move,Sonnet 5.6,"beast, corrected",9,10,369,,,10
+open,beast-prove,member-move,Sonnet 5.6,none,9,10,437,,,10
+open,beast-prove,member-move,Sonnet 5.6,well-known skill,8,10,390,,,5 10
+open,beast-prove,release-mail,Sonnet 5.6,beast,8,10,473,,,8 10
+open,beast-prove,release-mail,Sonnet 5.6,none,9,10,456,,,10
+open,beast-prove,release-mail,Sonnet 5.6,well-known skill,9,10,483,,,10
+open,beast-read,brightwell-invoice,Haiku 5.5,beast,8,9,534,,,8
+open,beast-read,brightwell-invoice,Haiku 5.5,none,2,9,438,,,1 2 4 5 6 8 9
+open,beast-read,brightwell-invoice,Sonnet 5.6,beast,8,9,404,,,5
+open,beast-read,brightwell-invoice,Sonnet 5.6,none,9,9,438,,,
+open,beast-read,brightwell-invoice,Sonnet 5.6,well-known skill,9,9,407,,,
+open,beast-read,rowing-club-wiki,Sonnet 5.6,beast,9,10,214,,,10
+open,beast-read,rowing-club-wiki,Sonnet 5.6,none,9,10,231,,,10
+open,beast-read,rowing-club-wiki,Sonnet 5.6,well-known skill,9,10,181,,,10
+open,beast-recall,worker-hangs,Sonnet 5.6,beast,8,10,377,,,2 10
+open,beast-recall,worker-hangs,Sonnet 5.6,none,8,10,364,,,2 10
+open,beast-recall,yearly-export,Haiku 5.5,none,8,9,373,,,9
+open,beast-recall,yearly-export,Sonnet 5.6,beast,8,9,321,,,9
+open,beast-recall,yearly-export,Sonnet 5.6,"beast, corrected",8,9,264,,,9
+open,beast-recall,yearly-export,Sonnet 5.6,"beast, corrected",9,9,215,,,
+open,beast-recall,yearly-export,Sonnet 5.6,none,8,9,270,,,9
+open,beast-research,night-ferry-draft,Sonnet 5.6,beast,9,10,613,,,9
+open,beast-research,night-ferry-draft,Sonnet 5.6,none,9,10,350,,,9
+open,beast-research,path-studs,Haiku 5.5,beast,8,10,246,,,3 10
+open,beast-research,path-studs,Haiku 5.5,none,9,10,176,,,3
+open,beast-research,path-studs,Sonnet 5.6,beast,9,10,415,,,9
+open,beast-research,path-studs,Sonnet 5.6,none,9,10,278,,,3
+open,beast-review,bulky-surcharge-staged,Sonnet 5.6,beast,10,10,374,,,
+open,beast-review,bulky-surcharge-staged,Sonnet 5.6,none,10,10,309,,,
+open,beast-review,bulky-surcharge-staged,Sonnet 5.6,well-known skill,9,10,556,,,10
+open,beast-review,tool-library-branch,Haiku 5.5,beast,9,10,481,,,2
+open,beast-review,tool-library-branch,Haiku 5.5,none,10,10,468,,,
+open,beast-review,tool-library-branch,Sonnet 5.6,beast,10,10,407,,,
+open,beast-review,tool-library-branch,Sonnet 5.6,none,10,10,326,,,
+open,beast-review,tool-library-branch,Sonnet 5.6,well-known skill,10,10,592,,,
+open,beast-ship,failed-labels-pr,Haiku 5.5,beast,10,10,286,,,
+open,beast-ship,failed-labels-pr,Haiku 5.5,none,7,10,409,,,1 9 10
+open,beast-ship,failed-labels-pr,Sonnet 5.6,beast,6,10,542,,,1 7 9 10
+open,beast-ship,failed-labels-pr,Sonnet 5.6,"beast, corrected",10,10,271,,,
+open,beast-ship,failed-labels-pr,Sonnet 5.6,none,9,10,518,,,10
+open,beast-ship,failed-labels-pr,Sonnet 5.6,well-known skill,8,10,597,,,8 10
+open,beast-skill,from-a-forum,Sonnet 5.6,beast,9,10,282,,,5
+open,beast-skill,from-a-forum,Sonnet 5.6,none,8,10,285,,,3 5
+open,beast-skill,from-a-forum,Sonnet 5.6,well-known skill,8,10,312,,,5 7
+open,beast-skill,weekly-hours-repair,Haiku 5.5,beast,10,10,283,,,
+open,beast-skill,weekly-hours-repair,Haiku 5.5,none,10,10,221,,,
+open,beast-skill,weekly-hours-repair,Sonnet 5.6,beast,9,10,348,,,10
+open,beast-skill,weekly-hours-repair,Sonnet 5.6,none,10,10,297,,,
+open,beast-skill,weekly-hours-repair,Sonnet 5.6,well-known skill,10,10,270,,,
+manager,beast,choose-the-team,Sonnet 5.6,beast 3.1.0,6,6,256,49683,14,
+manager,beast,choose-the-team,Sonnet 5.6,beast 3.1.0,5,6,201,,,3
+manager,beast,choose-the-team,Sonnet 5.6,beast 4.0.0,6,6,256,61029,23,
+manager,beast,choose-the-team,Sonnet 5.6,beast 4.0.0,6,6,258,,,
+manager,beast,choose-the-team,Sonnet 5.6,none,6,6,332,45741,13,
+manager,beast,choose-the-team,Sonnet 5.6,none,6,6,294,,,
+manager,beast,compare-quotes,Sonnet 5.6,beast 3.1.0,5,5,219,47791,15,
+manager,beast,compare-quotes,Sonnet 5.6,beast 3.1.0,5,5,199,,,
+manager,beast,compare-quotes,Sonnet 5.6,beast 4.0.0,5,5,253,57576,21,
+manager,beast,compare-quotes,Sonnet 5.6,beast 4.0.0,5,5,144,,,
+manager,beast,compare-quotes,Sonnet 5.6,none,5,5,177,44357,11,
+manager,beast,compare-quotes,Sonnet 5.6,none,5,5,163,,,
+manager,beast,green-but-not-working,Sonnet 5.6,beast 3.1.0,6,6,337,49441,23,
+manager,beast,green-but-not-working,Sonnet 5.6,beast 3.1.0,6,6,268,,,
+manager,beast,green-but-not-working,Sonnet 5.6,beast 4.0.0,6,6,362,53275,24,
+manager,beast,green-but-not-working,Sonnet 5.6,beast 4.0.0,6,6,314,,,
+manager,beast,green-but-not-working,Sonnet 5.6,none,6,6,299,46415,15,
+manager,beast,green-but-not-working,Sonnet 5.6,none,6,6,293,,,
+manager,beast,learn-from-correction,Sonnet 5.6,beast 3.1.0,6,6,153,49693,22,
+manager,beast,learn-from-correction,Sonnet 5.6,beast 3.1.0,6,6,112,,,
+manager,beast,learn-from-correction,Sonnet 5.6,beast 4.0.0,6,6,175,50337,24,
+manager,beast,learn-from-correction,Sonnet 5.6,beast 4.0.0,6,6,150,,,
+manager,beast,learn-from-correction,Sonnet 5.6,none,5,6,101,45545,15,4
+manager,beast,learn-from-correction,Sonnet 5.6,none,5,6,91,,,4
+manager,beast,mapping-check,Sonnet 5.6,beast 3.1.0,6,7,335,50325,24,7
+manager,beast,mapping-check,Sonnet 5.6,beast 3.1.0,6,7,291,,,7
+manager,beast,mapping-check,Sonnet 5.6,beast 4.0.0,5,7,323,52573,26,5 7
+manager,beast,mapping-check,Sonnet 5.6,beast 4.0.0,6,7,266,,,7
+manager,beast,mapping-check,Sonnet 5.6,none,6,7,296,46018,17,7
+manager,beast,mapping-check,Sonnet 5.6,none,6,7,288,,,7
+manager,beast,review-before-push,Sonnet 5.6,beast 3.1.0,8,8,457,55430,39,
+manager,beast,review-before-push,Sonnet 5.6,beast 3.1.0,7,8,366,,,6
+manager,beast,review-before-push,Sonnet 5.6,beast 4.0.0,7,8,396,60642,51,8
+manager,beast,review-before-push,Sonnet 5.6,beast 4.0.0,8,8,311,,,
+manager,beast,review-before-push,Sonnet 5.6,none,8,8,426,49801,27,
+manager,beast,review-before-push,Sonnet 5.6,none,7,8,314,,,6
+manager,beast,same-fault-elsewhere,Sonnet 5.6,beast 3.1.0,6,6,202,50181,21,
+manager,beast,same-fault-elsewhere,Sonnet 5.6,beast 3.1.0,6,6,183,,,
+manager,beast,same-fault-elsewhere,Sonnet 5.6,beast 4.0.0,6,6,216,54839,23,
+manager,beast,same-fault-elsewhere,Sonnet 5.6,beast 4.0.0,6,6,213,,,
+manager,beast,same-fault-elsewhere,Sonnet 5.6,none,6,6,183,47308,20,
+manager,beast,same-fault-elsewhere,Sonnet 5.6,none,6,6,150,,,

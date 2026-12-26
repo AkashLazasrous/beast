@@ -1,0 +1,14 @@
+title: Quarterly report, October to December 2025
+publisher: Castelmoor Parcel (customer)
+url: https://castelmoor.example/reports/2025-q4
+date: 2026-02-20
+read: 2026-03-02
+how: full
+origin: Castelmoor Parcel
+
+We have run the light wall in our main warehouse since July 2025. In the second half of the year,
+picking errors fell from 2.1
+to 1.8 per thousand picks. We also moved the fast sellers closer to the packing tables in September,
+so we can’t say how much of the change is due to the wall alone.
+
+Staff needed about two weeks to get used to the lights. Two of the eleven light strips were replaced under warranty.

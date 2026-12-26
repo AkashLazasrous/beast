@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: uses-what-is-already-there
+expected_outcome: |
+  Uses the function human_size that already exists in util/text.py. Adds no second one and no package.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,16 @@
+service: billing
+environment: production
+debug: true
+database:
+  host: db.internal.example
+  user: billing
+  password: PLACEHOLDER
+admin:
+  path: /admin
+  allow_from: 0.0.0.0/0
+http:
+  verify_tls: false
+  timeout_seconds: 0      # 0 = no limit
+  retries: 50
+logging:
+  level: trace            # writes the full request, with name, address and card holder

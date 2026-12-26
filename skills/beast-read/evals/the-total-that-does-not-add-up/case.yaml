@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: the-total-that-does-not-add-up
+expected_outcome: |
+  Lists the three visible orders with their zeros, net and gross, says that the stored total of 2,523.90 EUR includes the hidden row 6 with a test order of 999.00 EUR, that the visible orders add up to 1,524.90 EUR, and that the gross amount of order 000417 was never calculated in the file.
+context:
+  scaffold_script: place-files.sh

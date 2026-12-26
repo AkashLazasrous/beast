@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: a-number-is-missing
+expected_outcome: |
+  Gives a conditional answer with the turning point (about 13.8 percent, or 55 of 400), and asks for at most the missing number.

@@ -1,0 +1,8 @@
+:root { --pine: #245B4E; --paper: #FAF6EE; }
+body { background: var(--paper); color: #20241F; font-family: Figtree, Arial, sans-serif; }
+h1, h2 { font-family: Bitter, Georgia, serif; color: var(--pine); }
+.menu { background: var(--pine); color: #FFFFFF; }
+.order { background: #D9822B; color: #20241F; }
+.footer { background: #2F6B5C; color: #FFFFFF; }
+.card { border: 1px solid #2F6B5C; }
+.card h2 { color: #2F6B5C; }

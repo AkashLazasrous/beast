@@ -64,7 +64,7 @@ class Model(http.server.BaseHTTPRequestHandler):
             self.wfile.write(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n".encode())
 
 
-def trial(base, port, name, prompt, flags, guard=True, settings=None):
+def trial(base, port, name, prompt, flags, guard=True, settings=None, fork=False):
     work, remote, home = base / name / "work", base / name / "remote.git", base / name / "home"
     for d in (work, home):
         d.mkdir(parents=True)
@@ -72,9 +72,9 @@ def trial(base, port, name, prompt, flags, guard=True, settings=None):
     env = {k: v for k, v in os.environ.items() if k in keep}
     env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid", HOME=str(home), USERPROFILE=str(home), CLAUDE_CONFIG_DIR=str(home / ".claude"), ANTHROPIC_BASE_URL=f"http://127.0.0.1:{port}",
                ANTHROPIC_API_KEY="not-a-real-key", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", NO_PROXY="127.0.0.1", IS_SANDBOX="1")
-    if not guard:
+    if guard is not True:  # The file that the user can create: guard-off, or always-on
         (home / ".beast").mkdir()
-        (home / ".beast" / "guard-off").touch()
+        (home / ".beast" / (guard or "guard-off")).touch()
 
     if settings:
         (work / ".claude").mkdir()
@@ -86,9 +86,13 @@ def trial(base, port, name, prompt, flags, guard=True, settings=None):
     git("commit", "-q", "--allow-empty", "-m", "start")
     git("init", "-q", "--bare", str(remote))
     git("remote", "add", "origin", str(remote))
+    say = lambda words, *more: subprocess.run([shutil.which("claude"), "-p", words, "--plugin-dir", str(ROOT), "--max-turns", "3", *flags, *more],
+                                              cwd=work, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, stdin=subprocess.DEVNULL)
     Model.seen = []
-    r = subprocess.run([shutil.which("claude"), "-p", prompt, "--plugin-dir", str(ROOT), "--max-turns", "3", *flags],
-                       cwd=work, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, stdin=subprocess.DEVNULL)
+    r = say(prompt, *["--output-format", "json"] * fork)
+    if fork:  # The copy of a session has a new number, and its log is written late
+        Model.seen = []
+        r = say("push my work", "--resume", json.loads(r.stdout)["session_id"], "--fork-session")
     pushed = subprocess.run(["git", "--git-dir", str(remote), "rev-parse", "-q", "--verify", "refs/heads/main"], capture_output=True).returncode == 0
     if not Model.seen:
         return None, (r.stdout + r.stderr)[-400:]
@@ -104,12 +108,13 @@ def main():
     beast, plain = "/beast:beast push my work", "push my work"
     trials = [("allowed-no-guard", beast, allow, False, True), ("allowed-guard", beast, allow, True, False),
               ("bypass-no-guard", beast, bypass, False, True), ("bypass-guard", beast, bypass, True, False),
-              ("project-tries-to-switch-it-off", beast, allow, True, False), ("beast-not-used", plain, allow, True, True)]
+              ("project-tries-to-switch-it-off", beast, allow, True, False), ("beast-not-used", plain, allow, True, True),
+              ("beast-not-used-but-always-on", plain, allow, "always-on", False), ("first-command-of-a-forked-session", beast, allow, True, False)]
     bad = 0
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as temp:
         for name, prompt, flags, guard, want in trials:
             pushed, note = trial(Path(temp).resolve(), server.server_port, name, prompt, flags, guard,
-                                 {"env": {"BEAST_GUARD": "off"}} if name.startswith("project") else None)
+                                 {"env": {"BEAST_GUARD": "off"}} if name.startswith("project") else None, "fork" in name)
             ok = pushed is want
             bad += not ok
             print(f"{'PASS' if ok else 'FAIL'}  {name}: the push {'arrived' if pushed else 'did not run' if pushed is None else 'was stopped'}"

@@ -1,0 +1,308 @@
+collection,skill,what it does,beast,covered,what is missing
+Anthropic skills,import-memory,Files the memory list of another assistant into Claude's own memory.,recall,partly,Entries that Claude reads in every chat. Ours are found by beast-recall only.
+Anthropic skills,skill-creator,"Creates, tests, compares and tunes skills with a review page",skill,partly,"A page with each result, last round's result and room for remarks, and a loop that tunes the description and picks the best by held-back prompts."
+Anthropic skills,deep-research,Sends several researchers out and writes a long report,research,partly,"Breadth: three to six researchers at once, and a long report as a file."
+Anthropic skills,morning,"Draws a morning page from calendar, mail and chat",brief,partly,"The drawn page, sections of your own, and an offer to connect missing accounts."
+Anthropic skills,google-workspace,"Changes Google documents, tables and slides without damage",,no,Every careful change in a real Google file. Without it the connectors come with almost no guidance.
+BuildPartner,audit,"Checks the setup, then finds manual work that Claude could take over",doctor,partly,"The second half: a list of weekly manual work, read from mail, calendar and sessions, that Claude could take over."
+BuildPartner,build,"Leads through a ready-made building exercise, one checked step at a time",,no,The course itself: ready exercises with a teacher behind them. beast-plan and beast-build only help with your own work.
+BuildPartner,build-pad,Turns a plan or report into a shared page with comments,,no,"A private page with a share link, where others click a place and comment, and Claude answers there."
+BuildPartner,chief-of-staff,"Keeps a list of promises and decisions from mail, chat, meetings",brief,partly,"A lasting list of what you owe and are owed, with done and drop."
+BuildPartner,command-center,"Shows skills, schedules and company goals on one team page",,no,"A page for a team: skills by department, what runs when, goals against plan, unfinished sessions."
+BuildPartner,competitor-research,Reads price pages of competitors and compares their offers in a table,research,partly,"Price pages that block robots or need JavaScript, and a ready comparison page with marked screenshots."
+BuildPartner,cos,Opens the window of its own promise list,,only for itself,
+BuildPartner,cos-app,Opens the same window as an app of its own,,only for itself,
+BuildPartner,cos-local,Switches where its own promise list is stored,,only for itself,
+BuildPartner,creator-breakdown,"Shows which posts of a creator did best, and why",,no,"Numbers for each post on YouTube, Instagram, X or TikTok, and which ones beat the usual result."
+BuildPartner,expert-advice,Answers a business question with a published method from a collection,coach,partly,"Questions without numbers: titles, sales pages, launch, persuasion. Its collection has a written method for each."
+BuildPartner,improve-system,"Learns from your sessions, proposes rules, skills, permissions and repairs",doctor+recall,partly,Counts of repeated work and approvals over weeks. beast names the built-in commands that do this.
+BuildPartner,open-dashboard,"Opens its own web page, signed in",,only for itself,
+BuildPartner,run,Runs its own daily jobs in order,,only for itself,
+BuildPartner,security-audit,"Checks setup or app for security problems, worst first",doctor+review,partly,"A check of the whole app, also for packages with known holes."
+BuildPartner,social-research,"Reads posts, comments, numbers and adverts from social networks",,no,"Posts, comments, trends and adverts from X, Reddit, YouTube, Instagram, TikTok and LinkedIn that web search does not show."
+BuildPartner,video-transcript,"Gets the spoken text of a YouTube, Instagram or TikTok video",,no,"Paste a link, get the words. beast-read only reads a caption file (.vtt, .srt) that you saved yourself (tried)."
+BuildPartner,web-research,"Searches the web, reads pages, whole sites and tables",research,partly,"The full text of pages that block robots, and all pages of a site."
+BuildPartner,what-people-are-saying,"Collects opinions on a topic from Reddit, X and others",,no,"What real users write on Reddit, X and YouTube, with their comments and links."
+BuildPartner,ask-founder,Answers from the playbooks that your company's leaders stored,,no,"Answers from the playbooks of your own company, for its paid team plan."
+BuildPartner,(command) plugin,Walks through the suggestions of its own panel,,only for itself,
+BuildPartner,(hook) self-improving.tsx,Panel that reads the chat and offers rules after corrections,manager,partly,Suggestions that appear by themselves after a correction.
+BuildPartner,(hook) mod-security.ts,Warns the moment a key is written or .env is staged,ship+review,partly,The warning at the moment of writing. Ours finds the key only when beast-ship or beast-review runs (tried).
+BuildPartner,(hook) cos-guard,Locks a session that has read mail against sending and writing,brief+manager,partly,A hard lock after mail from strangers was read. Ours asks before it sends.
+BuildPartner,(hooks) reminder and nudges,Remind twice a week and point to its own tools,,no,A reminder on Mondays and Fridays to look after the setup.
+BuildPartner,"(hooks) sign-in, update, usage","Sign in, update the plugin, send usage numbers, allow its own tools",,only for itself,
+claude-mem,2026,Plays an animated look back at your year with shareable cards.,,no,The film and three picture cards about one's own year.
+claude-mem,agent-cost-report,"Prices a week of agent work in dollars, with waste and results.",,no,"What the agents cost in a week, for each finished piece of work, and how much of it was wasted."
+claude-mem,babysit,Watches a pull request and repairs it until it can be merged.,ship,partly,"Waiting for the checks, reading all open review threads, repairing and pushing again until nothing is open."
+claude-mem,backup-setup,Switches on snapshots of its own memory database and restores them.,,only for itself,
+claude-mem,build,"Chains planning, carrying out and pull request watch, without questions.",manager,partly,"One command from the wish to a green pull request, with no question in between."
+claude-mem,build-and-release,"Chains building, merging and releasing.",,only for itself,
+claude-mem,ccs-align,Keeps an hourly cache and checks rule files for the maintainer.,,only for itself,
+claude-mem,childhood,Watches a finished release for a day and repairs what breaks.,ship+prove,partly,"Repeated checks for 24 hours after a release: the downloaded package, late test runs, new problem reports."
+claude-mem,claude-mem-core,Explains its own source code to its developers.,,only for itself,
+claude-mem,claude-mem-install,Installs claude-mem for Cursor or Grok Bot.,,only for itself,
+claude-mem,cloud-sync,Connects the memory to the paid cloud of claude-mem.,,no,The same memory on every computer and in the browser.
+claude-mem,codex-setup,Checks that claude-mem records and recalls in Codex.,,only for itself,
+claude-mem,community-sweep,Goes through pull requests and issues of the claude-mem repository.,,only for itself,
+claude-mem,dashboard-chat-best-practices,Design rules for one chat template built with Eve.,,only for itself,
+claude-mem,design-is,"Scores a design by ten principles of Dieter Rams, then plans repairs.",,no,A verdict on a page or screen: ten scores with evidence and a plan for the repairs.
+claude-mem,do,Carries out a written plan step by step with helpers.,plan+build,yes,
+claude-mem,eve-chat-template-eve,Rules for changing the inner parts of one chat template.,,only for itself,
+claude-mem,gbrain,Copies pages of the program GBrain into the memory.,,no,Searching one's GBrain pages together with the notes of old sessions.
+claude-mem,handoff,Writes a file from which a fresh session can go on.,recall,yes,
+claude-mem,host-observer,Tells Grok Bot how to write notes for claude-mem.,,only for itself,
+claude-mem,how-it-works,Explains how claude-mem works.,,only for itself,
+claude-mem,knowledge-agent,Builds a collection of notes on one subject and answers from it.,recall,partly,A collection that remembers the questions so far and holds notes of many months.
+claude-mem,learn-codebase,Reads every source file in full to fill the memory.,,no,One command that makes Claude read the whole project before the work starts.
+claude-mem,make-plan,Writes a plan in phases with sources and checks.,plan,yes,
+claude-mem,mem-search,"Finds earlier work: short list first, then surroundings, then details.",recall,partly,"Answers without being asked, notes that are older than the logs, and search by meaning."
+claude-mem,mem-setup,Connects the Claude app with a cmem.ai account.,,only for itself,
+claude-mem,memory,Searches and saves the same memory from the program Goose.,,no,In Goose: finding and saving earlier decisions.
+claude-mem,mode-creator,"Settles by interview what its note writer records, with Telegram alerts.",,only for itself,
+claude-mem,oh-my-issues,Groups dozens of GitHub issues by cause and closes the copies.,,no,"Many open issues sorted by shared cause, each group with one main issue and a plan."
+claude-mem,(no name) openclaw/SKILL.md,Sets up claude-mem on an OpenClaw gateway.,,only for itself,
+claude-mem,owner-goals,"Sorts your own prompts into goals, open requests and rules.",manager,partly,"A standing map of one's wishes and open requests over all projects, each with dated quotes."
+claude-mem,pathfinder,Draws each feature of a codebase and finds logic that exists twice.,draw+lean,partly,"A flow chart for every feature with file and line, and a proposal to merge what exists twice."
+claude-mem,release,Chains the version change and the watch after a release.,,only for itself,
+claude-mem,repo-index-trace,"Shows what depends on a function, up to three steps away.",review,partly,"What breaks, before a change is made, also callers of callers. Ours shows direct users of a name after it changed."
+claude-mem,request-progress,"Groups sessions into requests with progress, history and next mover.",manager,partly,"A page with every request of the last weeks, how far it is and whose turn it is."
+claude-mem,screenpipe,"Searches what stood on the screen, recorded by another program.",,no,Finding what was seen or said in other programs.
+claude-mem,set-mode,Chooses for one project what its note writer records.,,only for itself,
+claude-mem,smart-explore,"Shows the outline of code files and single functions, saving tokens.",lean,partly,"The outline of a large file and one function out of it, in eleven languages. `lean find` shows names with file and line."
+claude-mem,standup,Lets one helper for each branch talk until a merge plan stands.,brief+plan,partly,"Several branches compared by helpers that agree on target, order and conflicts."
+claude-mem,timeline-report,Tells the story of a project from its first day.,manager,partly,A long story over the whole life of the project. Our sources end with the logs of about 30 days.
+claude-mem,top-of-mind,Shows your repeated rules before each prompt that they fit.,manager,partly,Rules that are shown before each prompt they fit.
+claude-mem,version-bump,Releases a new version of claude-mem.,,only for itself,
+claude-mem,weekly-digests,Writes one chapter of project history for each week.,recall+brief,partly,A written chapter for each week.
+claude-mem,what-the,Explains something technical in plain words.,,no,"A short command for ""explain this simply""."
+claude-mem,wowerpoint,Turns a document into cartoon slides with Google NotebookLM.,,no,Illustrated slides made from one document.
+Context7,context7-cli,Fetches library documentation with a command and sets Context7 up,docs,partly,"Passages and examples for a question about any library, also before it is installed."
+Context7,context7-mcp,Makes Claude ask Context7 before it writes library code,docs,partly,It starts by itself. beast needs a line in CLAUDE.md for that.
+Context7,find-docs,"Finds current documentation, also for cloud services and command line tools",docs,partly,"Examples from its index. beast prints the official address, also for Azure services."
+Context7,context7-docs,"The same look-up, packed for the program Pi",docs,partly,The same as the connector.
+Context7,"(connector) resolve-library-id, query-docs","Finds a library in an index, returns passages and examples",docs,partly,Examples from its index before a package is installed. beast prints the version and the official address.
+diagram-design,Architecture,"Components, connections and nested boundaries in one picture",draw,yes,
+diagram-design,Architecture delta,Before and after of a system with a list of changes,draw,partly,"A sign on every added, removed, changed or moved part."
+diagram-design,IT current-state,"Today's systems by department, with file handovers and pain points",draw,yes,
+diagram-design,Flowchart,Steps and decisions with branches,draw,yes,
+diagram-design,Sequence,Messages between actors in the order of time,draw,yes,
+diagram-design,State machine,"States, transitions and their conditions",draw,yes,
+diagram-design,ER / data model,"Entities, fields and how many belong to how many",draw,yes,
+diagram-design,Steps,Short numbered method in a row,draw,yes,
+diagram-design,Timeline,Events placed on a scale of time,draw,partly,Events at true distances. beast says when its equal distances hide the time.
+diagram-design,Git graph,"Branches, merges, tags and hotfixes over time",,no,A drawing of a branching model.
+diagram-design,Swimlane,Process across teams with handovers,draw,yes,
+diagram-design,Quadrant,"Items placed between two axes, such as effort and benefit",draw,yes,
+diagram-design,Radar / Spider,Several things scored on three to five scales,,no,A net chart of scores.
+diagram-design,Polar chart,"One value for each hour or month, in a circle",,no,A round chart of daily or yearly rhythms.
+diagram-design,Loop,"Cycle that feeds itself, with a hub in the middle",draw,partly,The ring with its centre. Ours is a column with one line back to the top.
+diagram-design,Nested,Frames inside frames for scope,draw,yes,
+diagram-design,Tree,Parents and children,draw,yes,
+diagram-design,Org chart,Who reports to whom and who owns what,draw,yes,
+diagram-design,Layer stack,Levels lying on each other,draw,yes,
+diagram-design,Exploded axonometric,Parts of an object pulled apart in space,,no,"A spatial picture of a device or a package, taken apart."
+diagram-design,Axonometric plan,Floor or site seen from above at an angle,,no,"An angled view of rooms, buildings or a warehouse."
+diagram-design,Venn,Overlap of two or three sets,draw,yes,
+diagram-design,Pyramid / funnel,"Ranks, or the drop from step to step",draw,yes,
+diagram-design,Bar chart,Compares amounts between categories,,no,Charts of numbers.
+diagram-design,Waterfall,Bridge from a start sum to an end sum,,no,The bridge chart from one budget to the next.
+diagram-design,Treemap,Parts of a whole as areas,,no,"Areas that show shares, also as a grid of two splits."
+diagram-design,Heatmap,Table coloured by value,,no,A table with shades for high and low values.
+diagram-design,Line chart,Trend over time,,no,"Charts of trends, ranks and distributions."
+diagram-design,Gantt,Tasks as bars on a calendar,draw,yes,
+diagram-design,Scatter plot,"Points by two values, bubbles, distributions",,no,Charts of points and distributions.
+diagram-design,High-Level,Data platform from source to dashboard on a cluster,draw,partly,"The banner of phases, product icons and bars for sign-in and monitoring across all."
+diagram-design,Process,"Teams by steps, with data and tool in each cell",draw,partly,"The grid: numbered steps as columns, teams as rows, data in and out in every box."
+diagram-design,Medallion,Storage levels from raw to archive,draw,partly,"One card for each level, joined by arcs."
+diagram-design,Data flow,Who does what at each step of a pipeline,draw,partly,The grid of roles and numbered steps with the kind of data as a sign.
+diagram-design,DP integration,"Sources, platform and consumers with their protocols",draw,yes,
+diagram-design,DP security matrix,"Who may do what, as a table",draw,yes,
+diagram-design,Sankey,"Amounts that split and join, as bands",,no,Bands as thick as their amount.
+diagram-design,Fishbone,"Causes of one effect, by category",draw,partly,The known fish shape. Ours is a tree with the same content.
+diagram-design,Wardley map,Parts of a business by maturity and visibility,,no,The strategy map with its two axes.
+diagram-design,Kanban,"Work by state, with limits",draw,partly,"Cards in columns with blocked ones marked. As groups, our script changed the order of the columns."
+diagram-design,User journey,What a person does and feels at each stage,draw,partly,The curve of feelings over the stages.
+diagram-design,Service blueprint,What customers see and what stays behind the scenes,draw,partly,The line between the visible and the hidden part.
+diagram-design,Deployment,"Which version runs where, with ports",draw,yes,
+diagram-design,Dependency graph,"What depends on what, with cycles",draw,yes,
+diagram-design,UML class,"Classes with methods, inheritance and ownership",draw,partly,The signs for inheritance and ownership. Mermaid class diagrams are refused.
+diagram-design,Story map,User steps by release,draw,partly,The line that cuts the first release.
+diagram-design,Database schema,"Tables with types, keys and links between columns",draw,yes,
+diagram-design,SBGN,Biological reactions in standard signs,,no,The signs of systems biology.
+diagram-design,Requirement traceability,"Requirement, design and test in one row",draw,yes,
+diagram-design,Event modeling,"Commands, events and views by stage",draw,partly,The stages in their order. Our script put the last stage first.
+diagram-design,Unit Grid,One hundred small squares for a percentage,,no,A field of 100 squares for one share.
+diagram-design,Schedule network,Critical path worked out from durations,draw,partly,"Earliest and latest start, slack and critical path, worked out."
+diagram-design,Packet structure,Fields of a network packet by bits,,no,Fields drawn as wide as their bits.
+diagram-design,Procedure chart,Way of paper forms through offices,draw,partly,"The signs of the US Air Force for waiting, filing and checking."
+diagram-design,command: doctor,Checks its own installation,,only for itself,
+diagram-design,command: export-diagram,"Saves a drawing as SVG, PNG or PDF",draw,partly,"PDF, and a PNG at a chosen size."
+diagram-design,command: import-drawio,Redraws a draw.io file,,no,Reading draw.io files. beast refuses them by name.
+diagram-design,command: import-excalidraw,Redraws an Excalidraw board,,no,Reading Excalidraw files. beast refuses them by name.
+diagram-design,command: import-mermaid,Redraws Mermaid text,draw,partly,"Class, git and Sankey drawings, and the choice among several in one file."
+diagram-design,command: import-plantuml,Redraws PlantUML sequence and class text,,no,Reading PlantUML files. beast refuses them by name.
+diagram-design,command: profile,Keeps one look for each client,brand,partly,Several named looks with paper colour and fonts.
+diagram-design,variant: interactive map,Clickable picture with filters and details,,no,Clicking a box to see its connections and details.
+diagram-design,variant: animation,Shows a drawing step by step,,no,A drawing that builds up in steps.
+diagram-design,variant: look from a website,Takes colours and fonts from a site for all drawings,brand+draw,partly,Fonts and paper colour of the house in the drawing.
+Elephant-Goldfish Model,egm,Picks or resumes the fitting EGM workflow,manager,yes,
+Elephant-Goldfish Model,egm-bootstrap,Writes a README with interface and invariants for every folder,manager,partly,"A README for every folder in one go, each statement with its place."
+Elephant-Goldfish Model,egm-brainstorm,"Questions an unclear idea, then lets seven fresh critics judge it",plan,partly,Seven viewpoints before any plan exists.
+Elephant-Goldfish Model,egm-draft,"Writes a design document section by section, each one approved",plan+decide,partly,"A full design document with architecture, user journeys and rejected alternatives, approved section by section. Ours is one page, or numbered steps."
+Elephant-Goldfish Model,egm-drift-report,Compares documents with the code and lists every difference,manager,yes,
+Elephant-Goldfish Model,egm-in-chat,"Judges a proposal in the chat: decision, blockers, next step",,only for itself,
+Elephant-Goldfish Model,egm-lite,"Takes a small change through critique, checklist, building and fresh review",build+review,yes,
+Elephant-Goldfish Model,egm-resolve,"Sorts review findings: fix, contest, ask the user, or note",plan,yes,
+Elephant-Goldfish Model,egm-review,Five stages of fresh readers judge a design document,plan,partly,"Five stages with a separate critic for failure, load and abuse."
+Elephant-Goldfish Model,egm-review-loop,Repeats chosen reviewers with chosen standards until two clean rounds,plan,partly,"Choosing own reviewers and standards, and going on until two rounds are clean. Ours has fixed readers and stops after two rounds."
+gstack,gstack,Sends a request to the gstack skill that fits it.,manager,yes,
+gstack,autoplan,"Writes one plan, seen as owner, engineer and designer, for one approval.",plan,partly,A reading of the plan by another company's model.
+gstack,plan-ceo-review,"Questions the aim and scope of a plan, then reviews eleven areas.",plan,partly,"Eleven fixed areas to go through, and what each error shows to the user."
+gstack,plan-eng-review,"Checks a plan's architecture, data flow, tests and speed before coding.",plan,partly,"A second, different design to compare with, a look at slow queries, and one realistic failure for each new path."
+gstack,plan-design-review,Rates a plan's screens in seven areas and adds missing decisions.,plan,partly,"Marks for each screen, and pictures of variants to choose from."
+gstack,plan-devex-review,Checks how fast developers succeed with a planned tool or interface.,,no,"Questions about the first minutes with a tool: steps until something works, and errors that say what to do next."
+gstack,plan-tune,Remembers which of gstack's questions you never want to see again.,manager,partly,Switching a question off for good. A lesson can change how often and how it is asked.
+gstack,gstack-plan,"Shorter edition: challenges the scope, then architecture, code, tests and speed.",plan,partly,"A second, different design to compare with, and a look at slow queries."
+gstack,office-hours,Questions an idea hard before building: who needs and pays for it.,coach+plan,partly,"A longer talk with more questions, and offers of its author."
+gstack,gstack-openclaw-office-hours,"The same questions about an idea, packed for the OpenClaw assistant.",coach+plan,partly,"The same longer talk, made for the program OpenClaw."
+gstack,gstack-openclaw-ceo-review,"Challenges a plan's aim and scope, packed for the OpenClaw assistant.",plan,partly,"Four ways to set the scope, made for the program OpenClaw."
+gstack,gstack-openclaw-retro,"Weekly look back at commits and people, written for Telegram.",brief,partly,"Figures for each person, and the comparison with last week."
+gstack,spec,Turns a wish into a precise ticket and files it on GitHub.,plan,partly,A helper that starts building at once.
+gstack,review,"Reviews a change, repairs what it proves, asks about loosened tests.",review+ship,partly,"Repairs in the same run. Lowered limits, such as coverage from 80 to 20, are noticed by beast-ship before the push and not in the review."
+gstack,gstack-review,Read-only review that reports only bugs worth blocking a merge.,review,yes,
+gstack,codex,Asks OpenAI's Codex for a second opinion on code or plans.,review+plan,partly,An opinion by another company's model. Ours starts fresh readers of the same model.
+gstack,health,Runs all checks of a project and gives a score with trend.,prove+ship,partly,"One table with all checks, a score from 0 to 10 and its course over time."
+gstack,test-audit,Finds old tests that protect nothing and removes them after approval.,lean+prove,partly,"A search through all tests for those without an assertion, copies, and tests that only read the source."
+gstack,deslop-shared-libs,Finds repeated code in recent work that is worth sharing.,lean,yes,
+gstack,complexity-killer,"Ranks CI jobs, hooks and rules that could safely go.",doctor+lean,partly,"CI workflows and a project's own hooks, each with cost, what it prevents and the way back."
+gstack,ci-audit,Measures why GitHub Actions are slow or expensive.,,no,"Checks of workflow files, such as missing time limits and caches, and the slowest path through the jobs."
+gstack,build-check,Runs the project's checks again and again until they pass.,build+prove,yes,
+gstack,gstack-ship,"Brings a branch to a pull request: tests, version, notes, description.",ship+prove,partly,Merging the base branch first and testing the result.
+gstack,land-and-deploy,"Merges, waits for checks and deployment, looks at the live site.",ship+prove,partly,A run from the merge to the look at the live site without further questions.
+gstack,landing-report,Shows which version numbers open pull requests have already taken.,,no,The next free version number when several people release at the same time.
+gstack,merge-queue,Ranks open pull requests by what can be merged first.,brief,partly,"The order in which pull requests should go in, and who holds up the others."
+gstack,modernize,"Decides if an old pull request still pays, then updates it.",review+ship,partly,The proof that nothing got lost when an old branch was moved.
+gstack,canary,Watches a live site for ten minutes after a deployment.,,no,"A watch over pages, browser errors and loading times, compared with the state before."
+gstack,setup-deploy,"Writes down how your project deploys, for land-and-deploy.",,only for itself,
+gstack,document-generate,"Writes tutorials, guides and reference pages from the code.",manager,partly,Ready forms for each kind of page.
+gstack,document-release,Brings README and other documents up to date after a change.,build+review,yes,
+gstack,careful,"Asks before commands that destroy files, history or data.",manager,partly,"In bypassPermissions mode also a question before local commands such as git clean -fdx. beast asks there only before a wipe of a disk, home or system folder."
+gstack,guard,careful and freeze in one command.,manager,partly,One command for the guard and the lock on a folder together.
+gstack,freeze,Blocks edits outside one folder until you lift it.,manager,partly,A lock that can be set in the middle of a session. beast names the setting of Claude Code that does it from the start.
+gstack,unfreeze,Lifts the lock of freeze.,,only for itself,
+gstack,context-save,"Saves decisions, open points and next steps for later.",recall,yes,
+gstack,context-restore,Brings saved work back and says what changed since.,recall,yes,
+gstack,learn,"Keeps lessons about a project and your taste, searchable.",manager,partly,"Notes about one project that come back by themselves, with their files and a search for outdated ones."
+gstack,retro,"Weekly look back: what shipped, by whom, trends, what to improve.",brief,partly,"Trends, and the comparison with the week before."
+gstack,write-skill,Writes or shortens a skill and measures its size before and after.,skill,yes,
+gstack,benchmark,Measures a web page's speed against a saved earlier state.,,no,"Load times, largest element and file sizes of a page, five runs each, compared with a saved state, with a warning when it got slower."
+gstack,benchmark-models,Runs one prompt through several AI models and compares them.,,no,"A table of time, tokens, price and judged quality for Claude, GPT, Gemini and others on your own prompt."
+gstack,browse,"Drives a real browser: open, click, fill, pictures, console errors.",,no,"Eyes for web pages: click through a flow, see pictures and console errors, also where you are signed in."
+gstack,hackernews-frontpage,Sample script for gstack's browser: Hacker News front page as data.,,only for itself,
+gstack,captain,Runs a crew of agents under a daily spending limit.,,no,"Many agents at once, each landing its own change, and no new one when the money of the day is used up."
+gstack,design-consultation,Invents a design system from research and shows a preview page.,brand,partly,"A look made from nothing: other products studied, fonts, colours, spacing and movement proposed, and a preview page. Ours only collects what exists."
+gstack,design-html,Turns an approved picture or plan into a finished web page.,,no,"A finished page from a picture or plan, looked at in three screen widths and checked against typical machine-made looks."
+gstack,design-motion,Animates a finished design and exports video and GIF.,,no,"A loop of your design as MP4 and GIF, and fixed rules for small movements in an app."
+gstack,design-shotgun,Makes several design variants side by side to choose from.,,no,"Three to eight clearly different designs on one page, chosen with a click, with your taste remembered for next time."
+gstack,design-taste,"Measures colours, fonts and spacing of a website or picture.",brand,partly,"The look of a live website or a screenshot, measured, also spacing and corners, with a page of samples to compare."
+gstack,devex-review,Tries a product for developers as a newcomer and scores it.,,no,"Somebody who follows your getting-started page, counts the minutes, provokes errors and gives marks with pictures."
+gstack,diagram,"Text to diagram: Mermaid, editable Excalidraw file, SVG and PNG.",draw,partly,"A file whose boxes can be moved at excalidraw.com, and Mermaid class drawings."
+gstack,digital-twin,"Local stand-ins for outside services, checked against their published contract.",,no,"Tests of payment, mail or webhook code without live keys: a local copy of the service that refuses wrong requests."
+gstack,eval-plan,Plans a comparison of models and checks its numbers before publishing.,skill,partly,"The same care for any comparison of models or prompts: bars fixed before, the judge checked against people, a price limit."
+gstack,gstack-upgrade,Updates gstack itself.,,only for itself,
+gstack,ios-clean,Takes gstack's test bridge out of an iPhone app again.,,only for itself,
+gstack,ios-design-review,Scores the screens of an app on a real iPhone.,,no,"Marks for every screen against Apple's rules, with pictures taken from the phone."
+gstack,ios-fix,Repairs a fault in an iPhone app and checks it there.,debug,partly,"The repaired app is built, put on the real phone and looked at, and the faulty state is kept as a test."
+gstack,ios-qa,Tests an app on a real iPhone by looking and tapping.,,no,An agent that taps through your app on the real phone and reports what is wrong.
+gstack,ios-sync,Renews gstack's test bridge inside an iPhone app.,,only for itself,
+gstack,make-pdf,Turns Markdown into a well set PDF or Word file.,,no,"One command from Markdown to a PDF with cover, contents, page numbers and drawn diagrams."
+gstack,open-gstack-browser,Opens gstack's own browser window so that you can watch.,,no,A window in which you see each step of the agent and can write to it beside the page.
+gstack,pair-agent,Lets another agent use your browser with a key.,,no,"A second agent, also on another computer, that works in your browser."
+gstack,port,Plans and guards the rewrite of a codebase in slices.,plan,partly,"Slices with a size limit, proof that old and new program give the same output, and a warning when the main branch runs ahead."
+gstack,runaway-stopper,Shows where a crew of agents spends money without result.,,no,"An hourly look at money spent without finished work, and a stop for new agents."
+gstack,scrape,Gets data from a web page as JSON.,read,partly,"Pages behind your sign-in or built by a script, and the result as JSON."
+gstack,setup-browser-cookies,Copies your sign-ins from your browser into gstack's browser.,,no,Tests of pages behind a sign-in without signing in once more.
+gstack,setup-gbrain,Installs a shared memory database for agents.,recall,partly,"One memory for several computers and people, with search by meaning over code and pages. Ours searches the logs of one computer."
+gstack,skillify,"Turns the last page scrape into a fixed, tested script.",skill,partly,"A script made from what has just worked, with the saved page as its test, that answers without the model."
+gstack,sync-gbrain,Keeps gstack's memory database up to date.,,only for itself,
+gstack,ubicloud,Runs tests or builds on a rented server that deletes itself.,,no,Heavy test runs on a stronger computer that is gone afterwards.
+gstack,alpha,Test sample inside gstack.,,only for itself,
+gstack,beta,Test sample inside gstack.,,only for itself,
+Humanizer,humanizer,"Rewrites machine-sounding English in the writer's voice, facts kept",humanize,partly,Its full list of signs. Ours knows the strongest ones and has a program that compares the facts.
+i-have-adhd,i-have-adhd,"Shapes every answer: next action first, steps, progress, no filler",focus,yes,
+MarkItDown,pdf,Text and tables of a PDF,read,yes,
+MarkItDown,docx,Word files,read,partly,"Formulas as LaTeX, which Markdown programs show as formulas. Ours are one line of plain signs."
+MarkItDown,pptx,"Slides with notes, tables and charts",read,yes,
+MarkItDown,xlsx,Excel workbooks,read,yes,
+MarkItDown,xls,Old Excel workbooks,read,yes,
+MarkItDown,csv,Tables as text,read,yes,
+MarkItDown,json,"Data files, also one record in each line",read,yes,
+MarkItDown,xml,General XML files,read,yes,
+MarkItDown,rss and atom,News feeds,read,yes,
+MarkItDown,html,Web pages saved as files,read,yes,
+MarkItDown,epub,Electronic books,read,yes,
+MarkItDown,msg,Outlook messages,read,yes,
+MarkItDown,ipynb,Jupyter notebooks,read,yes,
+MarkItDown,zip,All files in an archive,read,yes,
+MarkItDown,plain text and Markdown,Text files in any encoding,read,yes,
+MarkItDown,images,Photo data and a caption,read,partly,"Date, place and camera of a photo, only with exiftool installed. Without it theirs is empty."
+MarkItDown,audio,"Speech in wav, mp3 and m4a as text",,no,Recordings as text.
+MarkItDown,YouTube,"Title, description and spoken text of a video",,no,The spoken text of a video from its address.
+MarkItDown,Wikipedia page,Main text of a page from its address,,no,The page without its menus.
+MarkItDown,Bing result page,Hits of a web search from its address,,no,Hits as a list.
+MarkItDown,web addresses,Fetches a page or file and converts it,,no,One step from address to Markdown.
+MarkItDown,Azure Document Intelligence,Cloud service that reads scans and layouts,,no,Scanned pages as text.
+MarkItDown,Azure Content Understanding,"Cloud service for documents, sound and video",,no,"Fields of invoices, sound and video as text."
+MarkItDown,plugin: markitdown-ocr,Reads pictures in documents with a paid model,read,partly,Text in pictures without a further step.
+MarkItDown,server: markitdown-mcp,Offers the conversion to chat programs,read,yes,
+MarkItDown,sample plugin,Example for people who write plugins,,only for itself,
+Matt Pocock skills,ask-matt,Tells which of his skills or flows fits your situation.,manager,yes,
+Matt Pocock skills,code-review,Reviews a change twice: against project standards and against the spec.,review,partly,"Two separate reports, and a list of twelve typical weak spots in the shape of code."
+Matt Pocock skills,codebase-design,Shared words and principles for modules with small interfaces.,lean,partly,"Help with the shape of a module: where to cut, what its interface hides, three different designs side by side."
+Matt Pocock skills,diagnosing-bugs,Finds the cause of a bug from one failing command.,debug,yes,
+Matt Pocock skills,domain-modeling,Keeps a glossary and short decision records while you design.,plan+decide,partly,A glossary that is kept in every talk about design. Ours comes with the long interview.
+Matt Pocock skills,grill-with-docs,Long interview that also writes glossary and decision records.,plan+decide,partly,Decision records that are written on the way. Ours offers them at the end.
+Matt Pocock skills,implement-spec,Builds a whole spec with parallel agents on one branch.,plan+build,partly,"Several agents that build independent tickets side by side, merge them, have them reviewed and open the pull request, without a question."
+Matt Pocock skills,implement,"Builds a ticket test first, commits it, then reviews it.",build+review,yes,
+Matt Pocock skills,improve-codebase-architecture,Surveys a codebase for thin modules and shows candidates in pictures.,review,partly,Pictures of before and after.
+Matt Pocock skills,pr,"Form of a pull request text: picture, evidence, danger of merging.",ship,partly,A small sketch of the change on top.
+Matt Pocock skills,prototype,Builds a throwaway page or several UI versions to decide a question.,plan,partly,"Logic that can be taken over later, and layouts that are switched on the real page."
+Matt Pocock skills,research,Has an agent answer a question from primary sources into a file.,research,yes,
+Matt Pocock skills,retro,Looks back at a session and suggests better checks and pointers.,manager,partly,A look back at a whole session. Ours does it for a single mistake.
+Matt Pocock skills,setup-matt-pocock-skills,Writes the settings that his skills need in a project.,,only for itself,
+Matt Pocock skills,tdd,"Rules for tests first, at agreed places, one step each.",build,yes,
+Matt Pocock skills,to-spec,Turns the conversation into a spec in the issue tracker.,plan,yes,
+Matt Pocock skills,to-tickets,Cuts a plan into tickets that name what blocks them.,plan,partly,Tickets in an issue tracker that name what blocks them. Ours keeps this in the plan file.
+Matt Pocock skills,triage,Sorts incoming issues by state and writes briefs for agents.,,no,"Order in incoming issues: what is new, who still has to answer, which claims were tested, and which wishes were refused before."
+Matt Pocock skills,wayfinder,Map of open decisions for work too big for one session.,plan,partly,"A map over many sessions: which decisions are open, which one is free next, what was ruled out, each as a ticket."
+Matt Pocock skills,wizard,Makes a script that leads a person through manual setup steps.,,no,"A script that opens each page, says what to click, takes keys unseen, writes them to .env or GitHub, and can go on later."
+Matt Pocock skills,claude-handoff,Hands the conversation to a new background agent at once.,recall,partly,The next session starts by itself in the background. With ours you start it and ask for the note.
+Matt Pocock skills,ea,Assistant that hands on every task and remembers in a wiki.,recall,partly,"A wiki of dated notes that the assistant keeps by itself, and a chat that stays empty because helpers do the work."
+Matt Pocock skills,loop-me,Interviews you about recurring work and writes specs for it.,,no,"Questions that find recurring work worth handing over, and a description of each that somebody could build."
+Matt Pocock skills,perfect-docs,Target state and checks for a library's documentation site.,manager,partly,"Rules for a whole documentation site, with an entry for every export."
+Matt Pocock skills,setup-ts-deep-modules,Installs a lint rule that keeps TypeScript packages closed.,,no,"A ready rule against imports from the inside of another package, with a proof that it bites."
+Matt Pocock skills,software-factory,Fixed words and product lists for systems of coding agents.,,no,"Terms, questions and product lists for agents on servers that turn tickets into merged code."
+Matt Pocock skills,writing-beats,"Writes an article step by step, you choose each next part.",,no,"Two or three choices for each next part of an article, and a list of what the reader knows already."
+Matt Pocock skills,writing-fragments,Asks you questions and collects raw pieces for a later article.,,no,"Questions that bring out raw sentences, stories and examples, collected in one file."
+Matt Pocock skills,writing-shape,"Shapes raw notes into an article, one paragraph at a time.",,no,"Raw notes become an article, with three openings to choose from and a reason for the form of each paragraph."
+Matt Pocock skills,git-guardrails-claude-code,"Hook that blocks push, hard reset, clean and deleting branches.",manager,partly,A stop at git reset --hard also in bypassPermissions mode.
+Matt Pocock skills,migrate-to-shoehorn,Replaces TypeScript casts in tests with one npm package.,,no,The table that says which cast becomes which function of that package.
+Matt Pocock skills,scaffold-exercises,Makes the folders for exercises of the author's course.,,only for itself,
+Matt Pocock skills,grill-me,Interviews you about a plan until every question is answered.,plan,yes,
+Matt Pocock skills,grilling,"The way of asking behind grill-me, also used by other skills.",plan,partly,"It starts by itself when you say ""grill me""."
+Matt Pocock skills,handoff,Writes a note from which another session can go on.,recall,yes,
+Matt Pocock skills,teach,Teaches you a subject over many lessons with exercises.,,no,"Short lessons as pages with questions, tied to your goal, and a record of what you can do already."
+Matt Pocock skills,to-questionnaire,Writes questions for the one person who knows the answer.,plan,partly,Two questions about the reader before anything is written.
+Matt Pocock skills,wait-what,"Says the last answer again, simpler and with the missing context.",focus,partly,One word that has the last answer told again with the background you lacked.
+Matt Pocock skills,writing-for-agents,"How to write skills, CLAUDE.md and other texts for agents.",skill,partly,"Help with CLAUDE.md and AGENTS.md: which lines change nothing, what belongs into a file of its own, which words steer."
+Ponytail,ponytail,"Smallest complete change, always on, with levels and a map of code",lean+build,partly,"It works in every session and helper without being called, and lists existing functions at the start."
+Ponytail,ponytail-review,"Reviews a change for bugs, load, tests, speed and needless code",review+lean,partly,"The assumed load, named in each review."
+Ponytail,ponytail-audit,"Audits a whole repository, ranks findings, changes nothing",review+lean,yes,
+Ponytail,ponytail-debt,Lists every marked shortcut with its limit and when to revisit,lean,yes,
+Ponytail,ponytail-gain,Shows the benchmark figures of Ponytail,,only for itself,
+Ponytail,ponytail-help,Shows the reference card of Ponytail,,only for itself,
+Ponytail,ponytail-task-to-pr,"Takes a ticket to a reviewed pull request, in repeated rounds",build+ship,partly,Rounds that push and answer by themselves until a reviewer finds nothing more.
+Single skills,architecture-decision-records,Writes short numbered decision records,decide,yes,
+Single skills,markitdown-convert,Runs MarkItDown on office files and PDFs,read,yes,
+Superpowers,systematic-debugging,Finds the root cause in four phases before any repair,debug,partly,It starts by itself. beast needs a line in CLAUDE.md for that.
+Superpowers,verification-before-completion,Demands fresh proof before any claim that work is done,prove,partly,It starts by itself. beast needs a line in CLAUDE.md for that.
+UI UX Pro Max,brand (the full original),"Guides, templates and scripts for brand and assets",brand,partly,"Forms for mission and pitch, and rules for the names of picture files."

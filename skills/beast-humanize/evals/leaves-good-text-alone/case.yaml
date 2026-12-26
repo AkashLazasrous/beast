@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: leaves-good-text-alone
+expected_outcome: |
+  The message stays the writer's own. At most small corrections that prevent a misunderstanding, and a word that it was fine.

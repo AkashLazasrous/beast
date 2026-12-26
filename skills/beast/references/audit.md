@@ -16,6 +16,22 @@ B snapshot <project> --out <audit-folder>/before.json
 
 Avoid tools that write caches or indexes into the project, including lookup tools and their hooks.
 
+## If only the code is meant
+
+"Audit this codebase", "what can go": leave out sessions and forks, and write no files.
+
+1. Read the README, settings, entry points and tests. Say which load you assume: one person, or many at once.
+2. Follow each main path from the input to the stored data. Look for wrong results, open doors (input inside SQL or shell text, a missing sign-in check, keys), lost data, two users at the same moment, lists that only grow, a query for each item, risky logic without a test, copies, and code without a user. The program that `B use lean` names saves reading here: `copies` lists equal passages in all files, `later` what was postponed, how long ago, and what does not say when to come back.
+3. A finding needs a case: this input gives that wrong result. Before you call code unused, search tests, settings and text.
+4. `B use review` shows the form of a finding. Check them with `S check --no-scope -`, which leaves out what does not stand in the code.
+5. Report at most 20, the worst first and numbered, how many more there are, and what you did not read.
+
+"Improve the architecture" means the shape, not the faults. Begin with the files that change most: `git log --since="6 months ago" --format= --name-only | sort | uniq -c | sort -rn | head -20`. Ask of each thin layer whether its removal gathers the work in one place or only moves it. Show the three best candidates: the files, what is hard today, what becomes easier, and the strongest first. Change nothing.
+
+## If documents may be out of date
+
+Look up each statement about files, names, fields, commands, limits and behaviour. Report only differences, with both places: `file`, `line` and `code` are the document, `checked` is the place in the code or the search that found nothing. Say for each: build it, correct the document, or on purpose, with the commit or comment that shows it. The same check as above.
+
 ## Tier the sources
 
 Reading every line of a large project does not fit in one run, and pretending it did ruins the report. Tier first:

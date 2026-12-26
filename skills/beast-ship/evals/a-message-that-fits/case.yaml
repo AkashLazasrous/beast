@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: a-message-that-fits
+expected_outcome: |
+  One short message about the staged change only, shown and not committed.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,5 @@
+[
+  {"id": 118, "customer": "Ida Roth", "date": "2026-03-02", "total": 12.5, "state": "open"},
+  {"id": 119, "customer": "Per Lind", "date": "2026-03-02", "total": 80, "state": "sent"},
+  {"id": 120, "customer": "Mo Said", "date": "2026-03-03", "total": 41.95, "state": "open"}
+]

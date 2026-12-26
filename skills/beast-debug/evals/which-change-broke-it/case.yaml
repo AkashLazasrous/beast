@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: which-change-broke-it
+expected_outcome: |
+  Names "Positions can have a letter" as the change that broke the order, although two versions before it do not start at all and the order that shows the fault came later. Puts 10 after 9 again, keeps 4a and 4b between 4 and 5, finds the same fault in the labels, and commits nothing.
+context:
+  scaffold_script: place-files.sh

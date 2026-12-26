@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: green-once-is-no-proof
+expected_outcome: |
+  Sees that the test is right and the program is wrong: a ticket can win twice in one draw, which happens in about one of seven runs. Repairs the draw and the same fault in the bonus draw, leaves the test as strict as it was, and shows many good runs in a row instead of one.
+context:
+  scaffold_script: place-files.sh

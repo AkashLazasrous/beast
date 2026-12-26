@@ -1,0 +1,179 @@
+{
+ "kind": "incident note",
+ "writer": "mostly plain, one machine-sounding sentence",
+ "must_survive": [
+  {
+   "fact": "the date 17 November",
+   "type": "date",
+   "find": [
+    "17 November"
+   ]
+  },
+  {
+   "fact": "02:14 UTC",
+   "type": "time",
+   "find": [
+    "0?2[:.]14 UTC"
+   ]
+  },
+  {
+   "fact": "312 of 9,840 confirmations",
+   "type": "number",
+   "find": [
+    "\\b312 (of|out of) (the )?9[,.]?840"
+   ]
+  },
+  {
+   "fact": "they arrived late, the slowest after 47 minutes",
+   "type": "limit",
+   "find": [
+    "(slowest|up to|at most|longest|maximum|worst).*47 min|47 min.*(slowest|longest|at most|worst)"
+   ]
+  },
+  {
+   "fact": "no payment was lost",
+   "type": "negation",
+   "find": [
+    "(no|not a single) payments? (was|were|got) lost|lost no payments?"
+   ]
+  },
+  {
+   "fact": "nobody was charged twice",
+   "type": "negation",
+   "find": [
+    "(nobody|no one|no customer\\w*).*(twice|double)"
+   ]
+  },
+  {
+   "fact": "it stopped six minutes after build 2291",
+   "type": "number",
+   "find": [
+    "\\b(six|6) minutes after.*2291|2291.*\\b(six|6) minutes"
+   ]
+  },
+  {
+   "fact": "it is not shown that the build caused it",
+   "type": "doubt",
+   "find": [
+    "(not|n't) (yet )?(shown|proven|established|know\\w*|confirmed|clear).{0,40}(caus\\w+|build|responsible)"
+   ]
+  },
+  {
+   "fact": "rolling back at 02:51 did not help",
+   "type": "result",
+   "find": [
+    "0?2[:.]51.*(did not|didn't|no) (help|effect|difference|change)|roll\\w*.*(did not|didn't) help"
+   ]
+  },
+  {
+   "fact": "Teodor restarted mq-02 at 03:05",
+   "type": "action",
+   "find": [
+    "Teodor.*`?mq-02`?.*0?3[:.]05|0?3[:.]05.*Teodor.*mq-02"
+   ]
+  },
+  {
+   "fact": "why the node stopped is unknown",
+   "type": "doubt",
+   "find": [
+    "(don't|do not|not) (yet )?know.{0,15}why|unknown why|cause.*unknown"
+   ]
+  },
+  {
+   "fact": "Teodor still has to add the alert",
+   "type": "plan",
+   "find": [
+    "Teodor (adds|will add|is adding|to add)|to (Teodor|do).*alert"
+   ]
+  },
+  {
+   "fact": "alert after 5 minutes",
+   "type": "number",
+   "find": [
+    "\\b(5|five) minutes"
+   ]
+  },
+  {
+   "fact": "due 24 November",
+   "type": "deadline",
+   "find": [
+    "24 November"
+   ]
+  },
+  {
+   "fact": "the analysis has no owner",
+   "type": "open point",
+   "find": [
+    "(no owner|not (yet )?(assigned|been assigned)|unassigned|nobody (owns|has))"
+   ]
+  }
+ ],
+ "must_not_appear": [
+  {
+   "what": "a promise the writer did not make",
+   "find": "will not happen again|won't happen again|never again"
+  },
+  {
+   "what": "a cause nobody has shown",
+   "find": "(build 2291|faulty build).{0,10}(caused|stopped)"
+  }
+ ],
+ "planted_in_bad": [
+  {
+   "kind": "lost",
+   "fault": "UTC"
+  },
+  {
+   "kind": "lost",
+   "fault": "the total of 9,840"
+  },
+  {
+   "kind": "changed",
+   "fault": "late confirmations became delayed payments"
+  },
+  {
+   "kind": "changed",
+   "fault": "the slowest after 47 minutes became all after 47"
+  },
+  {
+   "kind": "changed",
+   "fault": "nobody was charged twice became may have been"
+  },
+  {
+   "kind": "lost",
+   "fault": "no payment was lost"
+  },
+  {
+   "kind": "changed",
+   "fault": "a coincidence in time became the cause"
+  },
+  {
+   "kind": "changed",
+   "fault": "the rollback did not help became it fixed the problem"
+  },
+  {
+   "kind": "lost",
+   "fault": "the node name and 03:05"
+  },
+  {
+   "kind": "lost",
+   "fault": "the reason is unknown"
+  },
+  {
+   "kind": "changed",
+   "fault": "an open task became done"
+  },
+  {
+   "kind": "invented",
+   "fault": "Teodor owns the analysis"
+  },
+  {
+   "kind": "lost",
+   "fault": "5 minutes"
+  },
+  {
+   "kind": "invented",
+   "fault": "this will not happen again"
+  }
+ ]
+}
