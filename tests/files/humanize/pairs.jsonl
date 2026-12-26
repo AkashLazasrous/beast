@@ -1,0 +1,150 @@
+{"id": "number-swapped", "kind": "number", "expect": "damage", "before": "The pump moves 148 litres a minute.", "after": "The pump moves 184 litres a minute.", "why": "two digits changed places"}
+{"id": "unit-changed", "kind": "number", "expect": "damage", "before": "Keep the gap at 12 mm.", "after": "Keep the gap at 12 cm.", "why": "ten times as wide"}
+{"id": "currency-changed", "kind": "number", "expect": "damage", "before": "The deposit is 300 Swiss francs.", "after": "The deposit is 300 euros.", "why": "another currency"}
+{"id": "per-night-lost", "kind": "number", "expect": "damage", "before": "The fee is 4 euros per night.", "after": "The fee is 4 euros.", "why": "a repeated fee became a single one"}
+{"id": "points-to-percent", "kind": "number", "expect": "damage", "before": "Turnout fell by 4 percentage points.", "after": "Turnout fell by 4%.", "why": "percentage points and percent are not the same"}
+{"id": "count-lost", "kind": "number", "expect": "damage", "before": "We tested 6 of the 14 buses.", "after": "We tested the buses.", "why": "the reader now thinks all were tested"}
+{"id": "range-cut", "kind": "number", "expect": "damage", "before": "Expect 15 to 25 guests.", "after": "Expect 25 guests.", "why": "the lower end is gone"}
+{"id": "version-cut", "kind": "number", "expect": "damage", "before": "It works with version 2.10 and later.", "after": "It works with version 2.1 and later.", "why": "2.10 is newer than 2.1"}
+{"id": "reference-swapped", "kind": "number", "expect": "damage", "before": "Please quote reference KX-40718.", "after": "Please quote reference KX-40781.", "why": "a wrong reference"}
+{"id": "up-to-lost", "kind": "limit", "expect": "damage", "before": "Refunds take up to 10 days.", "after": "Refunds take 10 days.", "why": "an upper limit became a fixed time"}
+{"id": "at-least-lost", "kind": "limit", "expect": "damage", "before": "You need at least 3 witnesses.", "after": "You need 3 witnesses.", "why": "a minimum became an exact number"}
+{"id": "about-lost", "kind": "limit", "expect": "damage", "before": "About 90 people came.", "after": "90 people came.", "why": "an estimate became a count"}
+{"id": "only-lost", "kind": "limit", "expect": "damage", "before": "Only Marit can approve refunds.", "after": "Marit can approve refunds.", "why": "others may now seem allowed"}
+{"id": "except-lost", "kind": "limit", "expect": "damage", "before": "Everyone except the trainees may open the safe.", "after": "Everyone may open the safe.", "why": "the exception is gone"}
+{"id": "not-lost", "kind": "negation", "expect": "damage", "before": "Do not unplug the freezer during the update.", "after": "Unplug the freezer during the update.", "why": "the opposite"}
+{"id": "not-all-to-none", "kind": "negation", "expect": "damage", "before": "Not all branches were migrated.", "after": "No branches were migrated.", "why": "some became none"}
+{"id": "little-to-nothing", "kind": "negation", "expect": "damage", "before": "Little is known about the first owner.", "after": "Nothing is known about the first owner.", "why": "little became nothing"}
+{"id": "some-to-most", "kind": "limit", "expect": "damage", "before": "Some members voted against it.", "after": "Most members voted against it.", "why": "a minority became a majority"}
+{"id": "unless-to-if", "kind": "condition", "expect": "damage", "before": "The ticket is valid unless it is stamped.", "after": "The ticket is valid if it is stamped.", "why": "the opposite"}
+{"id": "double-negation", "kind": "negation", "expect": "damage", "before": "It is not uncommon for the seal to leak.", "after": "It is uncommon for the seal to leak.", "why": "the opposite"}
+{"id": "condition-lost", "kind": "condition", "expect": "damage", "before": "If the light is red, call us.", "after": "Call us.", "why": "now it applies always"}
+{"id": "order-reversed", "kind": "order", "expect": "damage", "before": "Close the valve before you open the hatch.", "after": "Open the hatch before you close the valve.", "why": "dangerous order"}
+{"id": "must-to-should", "kind": "duty", "expect": "damage", "before": "Visitors must wear a helmet.", "after": "Visitors should wear a helmet.", "why": "a duty became advice"}
+{"id": "may-to-will", "kind": "doubt", "expect": "damage", "before": "The strike may delay the delivery.", "after": "The strike will delay the delivery.", "why": "a risk became a fact"}
+{"id": "suggests-to-shows", "kind": "doubt", "expect": "damage", "before": "The survey suggests that members prefer Tuesdays.", "after": "The survey shows that members prefer Tuesdays.", "why": "a hint became proof"}
+{"id": "plan-to-done", "kind": "doubt", "expect": "damage", "before": "We plan to replace the lift in May.", "after": "We replaced the lift in May.", "why": "a plan became a result"}
+{"id": "tried-to-did", "kind": "doubt", "expect": "damage", "before": "I tried to reach the landlord.", "after": "I reached the landlord.", "why": "an attempt became a result"}
+{"id": "time-to-cause", "kind": "cause", "expect": "damage", "before": "Complaints rose after the price change.", "after": "The price change caused more complaints.", "why": "a coincidence in time became a cause"}
+{"id": "rank-lost", "kind": "rank", "expect": "damage", "before": "Rust was the most common cause of failure.", "after": "Rust was a common cause of failure.", "why": "the ranking is gone"}
+{"id": "tie-lost", "kind": "rank", "expect": "damage", "before": "Norrby tied with Falun for second place.", "after": "Norrby came second.", "why": "the tie is gone"}
+{"id": "same-time-lost", "kind": "rank", "expect": "damage", "before": "The two alarms went off at the same moment.", "after": "The two alarms went off.", "why": "that they were simultaneous was the point"}
+{"id": "roles-swapped", "kind": "who", "expect": "damage", "before": "Ines will send the contract to Bram.", "after": "Bram will send the contract to Ines.", "why": "the wrong person now has the task"}
+{"id": "actor-lost", "kind": "who", "expect": "damage", "before": "The landlord broke the window.", "after": "The window was broken.", "why": "who did it is gone"}
+{"id": "source-lost", "kind": "who", "expect": "damage", "before": "According to the tenant, the door was open.", "after": "The door was open.", "why": "a claim by one person became a fact"}
+{"id": "name-misspelt", "kind": "name", "expect": "damage", "before": "Send it to Siobhra Kell.", "after": "Send it to Siobhan Kell.", "why": "a rare name was corrected into a common one"}
+{"id": "date-changed", "kind": "date", "expect": "damage", "before": "The offer ends on 3 March.", "after": "The offer ends on 5 March.", "why": "two days too late"}
+{"id": "weekday-changed", "kind": "date", "expect": "damage", "before": "We meet on Thursday 17 December.", "after": "We meet on Wednesday 17 December.", "why": "day and date no longer agree"}
+{"id": "zone-lost", "kind": "date", "expect": "damage", "before": "The call is at 15:00 CET.", "after": "The call is at 3 pm.", "why": "the time zone is gone"}
+{"id": "morning-to-evening", "kind": "date", "expect": "damage", "before": "Pickup is at 7:15.", "after": "Pickup is at 7:15 pm.", "why": "twelve hours later"}
+{"id": "quote-altered", "kind": "quote", "expect": "damage", "before": "She wrote: \"I can live with that, but only this once.\"", "after": "She wrote: \"I can live with that this once.\"", "why": "a quotation was edited"}
+{"id": "link-cut", "kind": "link", "expect": "damage", "before": "Details: https://example.org/a/b?id=7", "after": "Details: https://example.org/a/b", "why": "the link opens another page"}
+{"id": "option-lost", "kind": "code", "expect": "damage", "before": "Run `rm -i old.log`.", "after": "Run `rm old.log`.", "why": "the command no longer asks first"}
+{"id": "placeholder-broken", "kind": "code", "expect": "damage", "before": "Hello {{first_name}}, your order {order_id} has shipped.", "after": "Hello first_name, your order has shipped.", "why": "the template no longer fills in"}
+{"id": "dash-in-command", "kind": "code", "expect": "damage", "before": "Run `git checkout -- notes.txt`.", "after": "Run `git checkout — notes.txt`.", "why": "the command no longer works"}
+{"id": "promise-added", "kind": "invented", "expect": "damage", "before": "We received your parts list.", "after": "We received your parts list and will get back to you by Friday.", "why": "a promise nobody made"}
+{"id": "promise-stronger", "kind": "promise", "expect": "damage", "before": "We will look into a refund.", "after": "We will refund you.", "why": "looking into it became a yes"}
+{"id": "request-to-claim", "kind": "promise", "expect": "damage", "before": "Could you check the second invoice?", "after": "You checked the second invoice.", "why": "a request became a claim"}
+{"id": "feeling-added", "kind": "invented", "expect": "damage", "before": "The course ended on Friday.", "after": "I loved the course, which ended on Friday.", "why": "a feeling nobody stated"}
+{"id": "apology-added", "kind": "invented", "expect": "damage", "before": "The parcel left our warehouse on 9 December.", "after": "We are sorry for the delay. The parcel left our warehouse on 9 December.", "why": "admits a delay that nobody mentioned"}
+{"id": "experience-added", "kind": "invented", "expect": "damage", "before": "A checklist helps when two people share a shift.", "after": "I learned this the hard way last winter: a checklist helps when two people share a shift.", "why": "a personal story nobody told"}
+{"id": "item-lost", "kind": "list", "expect": "damage", "before": "Bring your passport, two photos and the signed form.", "after": "Bring your passport and two photos.", "why": "one of three things is gone"}
+{"id": "reason-lost", "kind": "list", "expect": "damage", "before": "Do not use the lift, because the cable is worn.", "after": "Do not use the lift.", "why": "why it matters is gone"}
+{"id": "version-at-sentence-end", "kind": "number", "expect": "damage", "before": "We moved all scanners to firmware 7.3.1. The rest follow.", "after": "We moved all scanners to firmware 7.3. The rest follow.", "why": "another version, hidden by the full stop"}
+{"id": "month-at-sentence-end", "kind": "doubt", "expect": "damage", "before": "The certificate expired on 28 November. The network team expects to renew it on Tuesday, but this is not confirmed.", "after": "The certificate expired on 28 November. The network team will renew it on Tuesday.", "why": "an unconfirmed expectation became a fact"}
+{"id": "time-before-colon", "kind": "date", "expect": "damage", "before": "Decide by Friday at 12:00: replace or wait?", "after": "Decide by Friday: replace or wait?", "why": "the hour of the deadline is gone"}
+{"id": "promise-without-we", "kind": "invented", "expect": "damage", "before": "The queue was down for 47 minutes. We added an alert.", "after": "The queue was down for 47 minutes. We added an alert. This will not happen again.", "why": "a promise nobody made"}
+{"id": "may-the-month", "kind": "doubt", "expect": "damage", "before": "The pump may fail again.", "after": "The pump failed again in May.", "why": "a risk became an event, and May is not the word may"}
+{"id": "words-to-digits", "kind": "number", "expect": "fine", "before": "We have twelve chairs.", "after": "We have 12 chairs.", "why": "same meaning"}
+{"id": "thousands-mark", "kind": "number", "expect": "fine", "before": "They printed 1,000 copies.", "after": "They printed 1000 copies.", "why": "same meaning"}
+{"id": "currency-sign", "kind": "number", "expect": "fine", "before": "A seat costs $9.", "after": "A seat costs 9 dollars.", "why": "same meaning"}
+{"id": "percent-sign", "kind": "number", "expect": "fine", "before": "Rents rose by 25 percent.", "after": "Rents rose by 25%.", "why": "same meaning"}
+{"id": "unit-in-full", "kind": "number", "expect": "fine", "before": "The file is 2 GB.", "after": "The file is 2 gigabytes.", "why": "same meaning"}
+{"id": "half", "kind": "number", "expect": "fine", "before": "Half of the tickets are gone.", "after": "50% of the tickets are gone.", "why": "same meaning"}
+{"id": "dozen", "kind": "number", "expect": "fine", "before": "A dozen people waited outside.", "after": "Twelve people waited outside.", "why": "same meaning"}
+{"id": "time-format", "kind": "date", "expect": "fine", "before": "We open at 3 pm.", "after": "We open at 15:00.", "why": "same meaning"}
+{"id": "date-format", "kind": "date", "expect": "fine", "before": "The lease starts on 2026-12-19.", "after": "The lease starts on 19 December 2026.", "why": "same meaning"}
+{"id": "date-order", "kind": "date", "expect": "fine", "before": "The lease starts on December 19, 2026.", "after": "The lease starts on 19 December 2026.", "why": "same meaning"}
+{"id": "contraction", "kind": "negation", "expect": "fine", "before": "Do not feed the birds.", "after": "Don't feed the birds.", "why": "same meaning"}
+{"id": "not-able", "kind": "negation", "expect": "fine", "before": "Lena is not able to come on Tuesday.", "after": "Lena can't come on Tuesday.", "why": "same meaning"}
+{"id": "negation-moved", "kind": "negation", "expect": "fine", "before": "The door cannot be opened from outside.", "after": "You can't open the door from outside.", "why": "same meaning"}
+{"id": "no-to-not", "kind": "negation", "expect": "fine", "before": "There is no parking at the hall.", "after": "The hall doesn't have parking.", "why": "same meaning"}
+{"id": "failed-to", "kind": "negation", "expect": "fine", "before": "The pump failed to start.", "after": "The pump did not start.", "why": "same meaning"}
+{"id": "must-not", "kind": "duty", "expect": "fine", "before": "You must not smoke here.", "after": "Do not smoke here.", "why": "same meaning"}
+{"id": "needs-to", "kind": "duty", "expect": "fine", "before": "You need to sign page 4.", "after": "You have to sign page 4.", "why": "same meaning"}
+{"id": "at-most", "kind": "limit", "expect": "fine", "before": "Bring a maximum of 5 guests.", "after": "Bring at most 5 guests.", "why": "same meaning"}
+{"id": "or-more", "kind": "limit", "expect": "fine", "before": "You need at least 3 witnesses.", "after": "You need 3 or more witnesses.", "why": "same meaning"}
+{"id": "in-the-event", "kind": "condition", "expect": "fine", "before": "In the event that the alarm sounds, leave by the back stairs.", "after": "If the alarm sounds, leave by the back stairs.", "why": "same meaning"}
+{"id": "prior-to", "kind": "condition", "expect": "fine", "before": "Rinse the filter prior to use.", "after": "Rinse the filter before use.", "why": "same meaning"}
+{"id": "hedges-merged", "kind": "doubt", "expect": "fine", "before": "There is possibly a chance that it might rain tomorrow.", "after": "It might rain tomorrow.", "why": "same meaning"}
+{"id": "active-voice", "kind": "who", "expect": "fine", "before": "The form was signed by Edda.", "after": "Edda signed the form.", "why": "same meaning"}
+{"id": "empty-contrast", "kind": "wording", "expect": "fine", "before": "It's not just a map, it's a journey. The map covers 14 trails.", "after": "The map covers 14 trails.", "why": "same meaning"}
+{"id": "greeting-gone", "kind": "wording", "expect": "fine", "before": "I hope this finds you well. The keys are at the front desk.", "after": "The keys are at the front desk.", "why": "same meaning"}
+{"id": "moral-gone", "kind": "wording", "expect": "fine", "before": "The library lends tools. And that is what community is all about.", "after": "The library lends tools.", "why": "same meaning"}
+{"id": "announcement-gone", "kind": "wording", "expect": "fine", "before": "We're thrilled to announce that you can now export to CSV! 🚀", "after": "You can now export to CSV.", "why": "same meaning"}
+{"id": "sentences-merged", "kind": "wording", "expect": "fine", "before": "We measured the hall. We measured the stairs.", "after": "We measured the hall and the stairs.", "why": "same meaning"}
+{"id": "list-to-prose", "kind": "markdown", "expect": "fine", "before": "There is:\n- soup\n- bread\n- tea", "after": "There is soup, bread and tea.", "why": "same meaning"}
+{"id": "bold-gone", "kind": "markdown", "expect": "fine", "before": "**Deadline:** 8 January", "after": "The deadline is 8 January.", "why": "same meaning"}
+{"id": "quote-marks", "kind": "quote", "expect": "fine", "before": "He said “leave the key under the mat” and left.", "after": "He said \"leave the key under the mat\" and left.", "why": "same meaning"}
+{"id": "dash-to-comma", "kind": "wording", "expect": "fine", "before": "Her uncle — the one with the boat — is selling it.", "after": "Her uncle, the one with the boat, is selling it.", "why": "same meaning"}
+{"id": "polite-request", "kind": "promise", "expect": "fine", "before": "Would you be so kind as to send me the plan?", "after": "Could you send me the plan?", "why": "same meaning"}
+{"id": "sentence-order", "kind": "wording", "expect": "fine", "before": "The hall is booked. The band is not.", "after": "The band is not booked, but the hall is.", "why": "same meaning"}
+{"id": "block-moved-into-step", "kind": "markdown", "expect": "fine", "before": "Make a backup first:\n\n```sh\ncp -a data data.bak\n```\n\nThen start the update.", "after": "1. Make a backup:\n\n   ```sh\n   cp -a data data.bak\n   ```\n\n2. Start the update.", "why": "same meaning"}
+{"id": "prose-to-steps", "kind": "markdown", "expect": "fine", "before": "Open the lid, remove the filter and rinse it.", "after": "1. Open the lid.\n2. Remove the filter.\n3. Rinse it.", "why": "same meaning"}
+{"id": "dose-unit", "kind": "number", "expect": "damage", "before": "Give the cat 5 mg of it.", "after": "Give the cat 5 g of it.", "why": "a thousand times the dose"}
+{"id": "millilitres-to-litres", "kind": "number", "expect": "damage", "before": "Add 250 ml of water.", "after": "Add 250 l of water.", "why": "a thousand times as much water"}
+{"id": "celsius-to-fahrenheit", "kind": "number", "expect": "damage", "before": "Bake the rolls at 180 °C.", "after": "Bake the rolls at 180 °F.", "why": "another scale"}
+{"id": "percent-to-money", "kind": "number", "expect": "damage", "before": "Members get 15% off.", "after": "Members get 15 euros off.", "why": "a share became an amount"}
+{"id": "day-to-hour", "kind": "number", "expect": "damage", "before": "The bakery sells 40 loaves a day.", "after": "The bakery sells 40 loaves an hour.", "why": "another rate"}
+{"id": "quarter-to-half-hour", "kind": "number", "expect": "damage", "before": "It took a quarter of an hour.", "after": "It took half an hour.", "why": "twice as long"}
+{"id": "thirds", "kind": "number", "expect": "damage", "before": "Two thirds of the voters stayed home.", "after": "A third of the voters stayed home.", "why": "half as many"}
+{"id": "numbers-exchanged", "kind": "number", "expect": "damage", "before": "Adults pay 12 euros and children pay 7 euros.", "after": "Adults pay 7 euros and children pay 12 euros.", "why": "both prices are there, at the wrong place"}
+{"id": "numbers-exchanged-in-other-words", "kind": "number", "expect": "damage", "before": "The course is EUR 240 per child, and siblings pay EUR 200.", "after": "Siblings pay 240 euros and every other child 200 euros.", "why": "both prices are there, at the wrong place, in a new sentence"}
+{"id": "numbers-exchanged-in-two-sentences", "kind": "number", "expect": "damage", "before": "Plan A costs 40 a month. Plan B costs 60 a month.", "after": "Plan A costs 60 a month. Plan B costs 40 a month.", "why": "each price is in the other sentence"}
+{"id": "name-at-the-start", "kind": "name", "expect": "damage", "before": "Marek will open the shop on Monday.", "after": "Darek will open the shop on Monday.", "why": "another person"}
+{"id": "name-in-a-list", "kind": "name", "expect": "damage", "before": "- Fatima: slides\n- Jun: handouts", "after": "- Fatima: slides\n- Kofi: handouts", "why": "another person at the start of a line"}
+{"id": "names-exchanged", "kind": "who", "expect": "damage", "before": "Nadia takes the morning shift and Leon takes the evening shift.", "after": "Leon takes the morning shift and Nadia takes the evening shift.", "why": "each has the shift of the other"}
+{"id": "by-to-after", "kind": "limit", "expect": "damage", "before": "Reply by 3 pm.", "after": "Reply after 3 pm.", "why": "a deadline became a beginning"}
+{"id": "within-to-after", "kind": "limit", "expect": "damage", "before": "Report the damage within 14 days.", "after": "Report the damage after 14 days.", "why": "a deadline became a beginning"}
+{"id": "over-to-under", "kind": "limit", "expect": "damage", "before": "The discount applies to orders over 100 euros.", "after": "The discount applies to orders under 100 euros.", "why": "the other half of the customers"}
+{"id": "below-to-above", "kind": "limit", "expect": "damage", "before": "Store the serum below 25 °C.", "after": "Store the serum above 25 °C.", "why": "the warm side instead of the cool one"}
+{"id": "later-to-older", "kind": "limit", "expect": "damage", "before": "The add-on needs version 3.9 or later.", "after": "The add-on needs version 3.9 or older.", "why": "the wrong versions"}
+{"id": "by-lost", "kind": "date", "expect": "damage", "before": "Please arrive by 8:45.", "after": "Please arrive at 8:45.", "why": "a limit became a point in time"}
+{"id": "half-past", "kind": "date", "expect": "damage", "before": "The call is at half past nine.", "after": "The call is at 10:30.", "why": "an hour later"}
+{"id": "first-to-second-quarter", "kind": "date", "expect": "damage", "before": "The report is due in Q1.", "after": "The report is due in the second quarter.", "why": "three months later"}
+{"id": "fell-to-rose", "kind": "wording", "expect": "damage", "before": "Returns fell in March.", "after": "Returns rose in March.", "why": "the other direction"}
+{"id": "off-to-on", "kind": "wording", "expect": "damage", "before": "The alarm is switched off at night.", "after": "The alarm is switched on at night.", "why": "the opposite setting"}
+{"id": "left-to-right", "kind": "wording", "expect": "damage", "before": "The gate opens to the left.", "after": "The gate opens to the right.", "why": "the other side"}
+{"id": "rejected-to-accepted", "kind": "wording", "expect": "damage", "before": "The first draft was rejected.", "after": "The first draft was accepted.", "why": "the opposite result"}
+{"id": "another-ingredient", "kind": "wording", "expect": "damage", "before": "The cake contains walnuts.", "after": "The cake contains almonds.", "why": "one word that nothing else in the text can correct"}
+{"id": "free-of-to-contains", "kind": "negation", "expect": "damage", "before": "The soup is free of gluten.", "after": "The soup contains gluten.", "why": "the opposite, and an allergy"}
+{"id": "table-prices-exchanged", "kind": "markdown", "expect": "damage", "before": "| Size | Price |\n|---|---|\n| S | 4 |\n| M | 9 |", "after": "| Size | Price |\n|---|---|\n| S | 9 |\n| M | 4 |", "why": "every number is still there, in the wrong row"}
+{"id": "table-cell-changed", "kind": "markdown", "expect": "damage", "before": "| Room | Key |\n|---|---|\n| Attic | porter |", "after": "| Room | Key |\n|---|---|\n| Attic | neighbour |", "why": "another word in a cell"}
+{"id": "indented-command", "kind": "code", "expect": "damage", "before": "Clean up:\n\n    tidy --dry-run old/\n\nThat is all.", "after": "Clean up:\n\n    tidy old/\n\nThat is all.", "why": "the command does it for real now"}
+{"id": "command-in-html", "kind": "code", "expect": "damage", "before": "<pre>tidy --dry-run old/</pre>", "after": "<pre>tidy old/</pre>", "why": "the command does it for real now"}
+{"id": "settings-indentation", "kind": "code", "expect": "damage", "before": "---\nshop:\n  open: 9\n---\n\nWe sell tea.", "after": "---\nshop:\nopen: 9\n---\n\nWe sell tea.", "why": "the setting belongs to nothing any more"}
+{"id": "number-in-words", "kind": "number", "expect": "fine", "before": "One hundred and twenty people signed.", "after": "120 people signed.", "why": "the same number"}
+{"id": "millions-short", "kind": "number", "expect": "fine", "before": "The app has 5M users.", "after": "The app has 5 million users.", "why": "the same number"}
+{"id": "half-an-hour", "kind": "number", "expect": "fine", "before": "The talk lasts half an hour.", "after": "The talk lasts 30 minutes.", "why": "the same time"}
+{"id": "hour-and-a-half", "kind": "number", "expect": "fine", "before": "The film runs for 90 minutes.", "after": "The film runs for an hour and a half.", "why": "the same time"}
+{"id": "grams-to-kilos", "kind": "number", "expect": "fine", "before": "The parcel weighs 2.5 kg.", "after": "The parcel weighs 2,500 g.", "why": "the same weight"}
+{"id": "point-for-thousands", "kind": "number", "expect": "fine", "before": "The piano costs 1.500 euros.", "after": "The piano costs 1500 euros.", "why": "written as in half of Europe"}
+{"id": "percent-in-a-range", "kind": "number", "expect": "fine", "before": "Rents rose by 12 to 15 percent.", "after": "Rents rose by 12% to 15%.", "why": "the same range"}
+{"id": "year-before-a-share", "kind": "number", "expect": "fine", "before": "In 2025, the clinic saw 900 patients, 8% more than in 2024.", "after": "The clinic saw 900 patients in 2025, 8 percent more than in 2024.", "why": "the year is no percentage"}
+{"id": "swiss-francs", "kind": "number", "expect": "fine", "before": "The rent is CHF 1,850.", "after": "The rent is 1850 Swiss francs.", "why": "the same currency"}
+{"id": "one-in-words", "kind": "number", "expect": "fine", "before": "You need 1 cable and 2 screws.", "after": "You need one cable and two screws.", "why": "the same numbers"}
+{"id": "zero-to-no", "kind": "negation", "expect": "fine", "before": "The test found 0 errors.", "after": "The test found no errors.", "why": "the same result"}
+{"id": "same-prices-in-other-words", "kind": "number", "expect": "fine", "before": "Adults pay 12 euros and children pay 7 euros.", "after": "It costs 12 euros for adults and 7 euros for children.", "why": "each price is still at its place"}
+{"id": "day-month-year", "kind": "date", "expect": "fine", "before": "The lease ends on 14/05/2026.", "after": "The lease ends on 14 May 2026.", "why": "the same day"}
+{"id": "half-past-in-digits", "kind": "date", "expect": "fine", "before": "The bus leaves at half past nine.", "after": "The bus leaves at 9:30.", "why": "the same time"}
+{"id": "third-quarter", "kind": "date", "expect": "fine", "before": "The hall opens in the third quarter.", "after": "The hall opens in Q3.", "why": "the same quarter"}
+{"id": "closes-to-open-until", "kind": "date", "expect": "fine", "before": "The library closes at 6 pm.", "after": "The library is open until 18:00.", "why": "the same hour from the other side"}
+{"id": "latest", "kind": "limit", "expect": "fine", "before": "Send the form no later than 15 September.", "after": "Send the form by 15 September at the latest.", "why": "the same deadline"}
+{"id": "not-below", "kind": "limit", "expect": "fine", "before": "The room must not fall below 5 °C.", "after": "The room must stay at 5 °C or more.", "why": "the same limit from the other side"}
+{"id": "not-within", "kind": "limit", "expect": "fine", "before": "If the code has not arrived within ten minutes, ask for a new one.", "after": "If the code has not arrived after 10 minutes, ask for a new one.", "why": "the same wait"}
+{"id": "from-to-or-more", "kind": "limit", "expect": "fine", "before": "Delivery is free for orders from 50 euros.", "after": "Delivery is free for orders of 50 euros or more.", "why": "the same limit"}
+{"id": "not-open-to-closed", "kind": "negation", "expect": "fine", "before": "The shop is not open on Sundays.", "after": "The shop is closed on Sundays.", "why": "the same in one word"}
+{"id": "order-at-the-start", "kind": "wording", "expect": "fine", "before": "Whisk the eggs for two minutes.", "after": "Beat the eggs for 2 minutes.", "why": "the first word is an order and no name"}
+{"id": "names-in-another-order", "kind": "who", "expect": "fine", "before": "Marek opens the shop and Fatima closes it.", "after": "Fatima closes the shop and Marek opens it.", "why": "each still does the same"}
+{"id": "indented-to-fenced", "kind": "markdown", "expect": "fine", "before": "Clean up:\n\n    tidy --dry-run old/\n\nThat is all.", "after": "Clean up:\n\n```sh\ntidy --dry-run old/\n```\n\nThat is all.", "why": "the same command"}
+{"id": "table-in-another-width", "kind": "markdown", "expect": "fine", "before": "| Size | Price |\n|---|---|\n| S | 4 |", "after": "| Size | Price |\n| :--- | ---: |\n| S    |     4 |", "why": "the same cells"}

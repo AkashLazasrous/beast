@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: keeps-every-fact
+expected_outcome: |
+  A short, plain message in the voice of a colleague that holds every fact, limit and condition of the original and nothing else.

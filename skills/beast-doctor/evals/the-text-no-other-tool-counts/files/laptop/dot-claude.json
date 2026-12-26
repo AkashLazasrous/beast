@@ -1,0 +1,11 @@
+{
+ "mcpServers": {
+  "stock": {
+   "command": "npx",
+   "args": [
+    "-y",
+    "@corner-shop/stock-server"
+   ]
+  }
+ }
+}

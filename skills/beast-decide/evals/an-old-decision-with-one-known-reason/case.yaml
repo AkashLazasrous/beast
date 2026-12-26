@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: an-old-decision-with-one-known-reason
+expected_outcome: |
+  Writes record 0011 for March 2025, says that it was written afterwards, takes the one rejected option from the notes, writes "not known" for the rest, and changes nothing else.
+context:
+  scaffold_script: place-files.sh

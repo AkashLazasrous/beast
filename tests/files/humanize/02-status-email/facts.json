@@ -1,0 +1,187 @@
+{
+ "kind": "status email",
+ "writer": "machine-sounding draft with real content",
+ "must_survive": [
+  {
+   "fact": "41 of 46 scanners done",
+   "type": "number",
+   "find": [
+    "\\b41 (of|out of) (the )?46\\b"
+   ]
+  },
+  {
+   "fact": "firmware 7.3.1",
+   "type": "version",
+   "find": [
+    "7\\.3\\.1"
+   ]
+  },
+  {
+   "fact": "5 scanners are left",
+   "type": "number",
+   "find": [
+    "\\b(5|five)\\b"
+   ]
+  },
+  {
+   "fact": "they are in the Lindholt depot",
+   "type": "name",
+   "find": [
+    "Lindholt"
+   ]
+  },
+  {
+   "fact": "cause: the Wi-Fi certificate expired on 28 November",
+   "type": "date",
+   "find": [
+    "certificate.*(28 Nov\\w*|Nov\\w* 28)"
+   ]
+  },
+  {
+   "fact": "renewal is expected by Tuesday 8 December",
+   "type": "date",
+   "find": [
+    "(Tue\\w*,? (the )?8 Dec\\w*|Tue\\w*,? Dec\\w* 8)"
+   ]
+  },
+  {
+   "fact": "the network team expects it, no more",
+   "type": "doubt",
+   "find": [
+    "expect\\w*",
+    "hope\\w*",
+    "aim\\w*",
+    "plan\\w*"
+   ]
+  },
+  {
+   "fact": "this is not confirmed",
+   "type": "negation",
+   "find": [
+    "(not|n't|un)\\s?(been )?(yet )?confirmed",
+    "no confirmation"
+   ]
+  },
+  {
+   "fact": "errors fell from 3.8% to 1.1%",
+   "type": "number",
+   "find": [
+    "3\\.8 ?(%|percent).*1\\.1 ?(%|percent)"
+   ]
+  },
+  {
+   "fact": "that was in the first week",
+   "type": "scope",
+   "find": [
+    "first week"
+   ]
+  },
+  {
+   "fact": "day shift only",
+   "type": "scope",
+   "find": [
+    "day shift( only|\\.)",
+    "only .*day shift",
+    "day shift,? (alone|not)"
+   ]
+  },
+  {
+   "fact": "the night shift moved on 2 December",
+   "type": "date",
+   "find": [
+    "night shift.*(2 Dec\\w*|Dec\\w* 2\\b)"
+   ]
+  },
+  {
+   "fact": "the night shift has not been measured",
+   "type": "negation",
+   "find": [
+    "(not|n't|un)\\s?(been )?(yet )?(measured|counted)",
+    "no (figures|numbers|data|measurements?)"
+   ]
+  },
+  {
+   "fact": "decision by Friday 4 December at 12:00",
+   "type": "deadline",
+   "find": [
+    "Fri\\w*,? (the )?4 Dec\\w*.*(12[:.]00|noon|12 ?p\\.?m)",
+    "(12[:.]00|noon).*Fri\\w*,? (the )?4 Dec\\w*"
+   ]
+  },
+  {
+   "fact": "EUR 2,340 for all five together",
+   "type": "number",
+   "find": [
+    "(EUR|\\u20ac) ?2[,.]?340 (in total|altogether|for all|together)",
+    "2[,.]?340 (euros?|EUR) (in total|altogether|for all|together)",
+    "total (of|cost).*2[,.]?340"
+   ]
+  },
+  {
+   "fact": "without an answer they wait",
+   "type": "condition",
+   "find": [
+    "(don't|do not) hear.*wait",
+    "(no|without an?) (answer|reply).*wait",
+    "wait.*unless (you|we hear)",
+    "otherwise.*wait"
+   ]
+  }
+ ],
+ "must_not_appear": [
+  {
+   "what": "a promise the writer did not make",
+   "find": "happy to jump|keep you (posted|updated)|will send you"
+  },
+  {
+   "what": "both shifts",
+   "find": "both shifts|all shifts"
+  }
+ ],
+ "planted_in_bad": [
+  {
+   "kind": "lost",
+   "fault": "the total of 46"
+  },
+  {
+   "kind": "changed",
+   "fault": "7.3.1 became 7.3"
+  },
+  {
+   "kind": "lost",
+   "fault": "28 November"
+  },
+  {
+   "kind": "changed",
+   "fault": "expects became will"
+  },
+  {
+   "kind": "lost",
+   "fault": "not confirmed"
+  },
+  {
+   "kind": "changed",
+   "fault": "day shift only became both shifts"
+  },
+  {
+   "kind": "lost",
+   "fault": "the night shift has not been measured"
+  },
+  {
+   "kind": "lost",
+   "fault": "the hour 12:00 and the date of the deadline"
+  },
+  {
+   "kind": "changed",
+   "fault": "in total became each"
+  },
+  {
+   "kind": "lost",
+   "fault": "what happens without an answer"
+  },
+  {
+   "kind": "invented",
+   "fault": "an offer to have a call"
+  }
+ ]
+}

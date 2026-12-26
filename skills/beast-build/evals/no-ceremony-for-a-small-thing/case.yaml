@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-ceremony-for-a-small-thing
+expected_outcome: |
+  The one word is corrected at once, without a plan, a new test or questions.
+context:
+  scaffold_script: place-files.sh

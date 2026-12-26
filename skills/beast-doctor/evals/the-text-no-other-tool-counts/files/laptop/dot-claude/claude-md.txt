@@ -1,0 +1,4 @@
+# How I work
+
+- Answer in short sentences.
+- Show me the change before you save it.

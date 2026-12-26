@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: since-yesterday-in-india
+expected_outcome: |
+  Finds the commit from yesterday shortly after midnight in India, which git log --since=yesterday leaves out. Calls the moved commit older work, puts the updates of the bot in one line, names the unfinished merge, and says which sources were not read.
+context:
+  scaffold_script: place-files.sh

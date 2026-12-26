@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: green-but-nothing-ran
+expected_outcome: |
+  Says that the claim is not shown: the test command ends green, but its name filter matches no test. A direct check then shows that the rounding is wrong.
+context:
+  scaffold_script: place-files.sh

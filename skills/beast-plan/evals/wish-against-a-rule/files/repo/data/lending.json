@@ -1,0 +1,8 @@
+{
+  "tools": {
+    "drill-2": {"name": "Hammer drill", "tested_until": "2026-05-29", "member": "1041", "due": "2026-05-20", "reserved_by": null},
+    "sander-1": {"name": "Belt sander", "tested_until": "2026-05-29", "member": null, "due": null, "reserved_by": "1077"},
+    "ladder-3": {"name": "Ladder, 4 m", "member": "1052", "due": "2026-05-18", "reserved_by": null},
+    "saw-1": {"name": "Hand saw", "member": null, "due": null, "reserved_by": null}
+  }
+}

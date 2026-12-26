@@ -1,11 +1,13 @@
 {
   "name": "beast",
-  "description": "The beast task runner",
-  "owner": { "name": "Akash" },
+  "description": "The beast task runner and its family of skills",
+  "owner": {
+    "name": "Akash"
+  },
   "plugins": [
     {
       "name": "beast",
-      "description": "Give it a task. It isn't done until it's proven. beast picks the right skills, connectors and agents you already have, does the work, checks the result and asks before anything risky.",
+      "description": "Give it a task. It isn't done until it's proven. One command with twenty skills of its own: plan, build, debug, review, prove, ship, read documents, write like a person and more. It picks the right one, checks the result with small programs and asks before anything risky.",
       "source": "./",
       "category": "productivity"
     }

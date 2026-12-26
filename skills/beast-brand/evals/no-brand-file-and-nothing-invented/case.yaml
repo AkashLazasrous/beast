@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-brand-file-and-nothing-invented
+expected_outcome: |
+  A brand file made only from what the project uses. The two greens and the two spellings are put to the user with counts, at most three questions are asked, tone and words to avoid stay "not decided", and nothing about the company is made up.
+context:
+  scaffold_script: place-files.sh

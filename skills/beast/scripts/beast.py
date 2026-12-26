@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Helper for the beast skill. Standard library only. No network access.
 
-find QUERY   rank installed skills, agents and commands by word match
+find QUERY   rank beast's own family and the installed skills, agents and commands by word match
+use NAME     print the method of a family skill with its paths and the user's lessons
 log          record how a skill did
 learn        save a general rule for later runs
 forget ID    remove a saved rule
@@ -43,9 +44,16 @@ def clean(text, max_len=None):
     return s
 
 
+WITHOUT_BLANKS = re.compile("[\u3040-\u30ff\u3400-\u9fff]")
+
+
 def words(text):
     out = []
-    for w in re.findall(r"[a-z0-9]+", text.lower()):
+    text = re.sub("(?<=[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])(?=[a-z0-9])|(?<=[a-z0-9])(?=[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])", " ", text.lower())  # An English word in the middle of such signs
+    for w in re.findall(r"[^\W_]+(?:[\u0300-\u036f\u0900-\u0dff]+[^\W_]*)*", text):  # With the vowel signs of Indian scripts, which Python counts as no letters
+        if WITHOUT_BLANKS.search(w):  # Chinese and Japanese put none between their words, so pairs of signs stand for them
+            out += [w[i:i + 2] for i in range(max(len(w) - 1, 1))]
+            continue
         if w in STOP or len(w) < 2:
             continue
         w = w[:-3] + "y" if w.endswith("ies") and len(w) > 4 else w
@@ -66,12 +74,12 @@ def frontmatter(path):
     for line in lines[1:]:
         if line.strip() == "---":
             break
-        m = re.match(r"([A-Za-z_-]+):\s*(.*)$", line)
+        m = re.match(r"([A-Za-z_-]+)\s*:\s*(.*)$", line)
         if m:
             key, value = m.group(1).lower(), m.group(2).strip()
             value = value if value[:1] in ("\"", "'") else re.sub(r"(^|\s)#.*$", "", value)
             data[key] = "" if re.fullmatch(r"[>|][+-]?", value) else value.strip("\"'")
-        elif key and line[:1] in " \t":
+        elif key and (line[:1] in " \t" or line[:2] == "- "):  # A list may stand at the start of the line
             data[key] = (data[key] + " " + line.strip()).strip()
     return data
 
@@ -162,7 +170,7 @@ def sources(extra):
             has = (folder / "skills").is_dir()
         except OSError:
             continue
-        for d in [folder / "skills"] * has + listed or [folder]:
+        for d in [folder / "skills"] * has + listed or [folder] * (folder / "SKILL.md").is_file():
             yield "skill", name + ":", d
         yield "agent", name + ":", folder / "agents"
         yield "command", name + ":", folder / "commands"
@@ -224,11 +232,66 @@ def rows(path):
     return out
 
 
-def lessons(task=None):
+def project():
+    """Fingerprints of the project that this runs in. Its name is not kept, because no other project should learn it.
+    A worktree belongs to its project. Without git a rule holds in the folder where it was made and below."""
+    try:
+        here = Path.cwd().resolve()
+        top = next((p for p in (here, *here.parents) if (p / ".git").exists()), None)
+        link = re.match(r"gitdir:\s*(.+?)[\\/]worktrees[\\/][^\\/]+\s*$", (top / ".git").read_text(encoding="utf-8", errors="replace")) if top and (top / ".git").is_file() else None
+        if link:
+            top = (top / link.group(1)).resolve()
+            top = top.parent if top.name == ".git" else top
+    except (OSError, RuntimeError):
+        return [""]
+    return [hashlib.sha256(os.path.normcase(str(p)).encode("utf-8", "replace")).hexdigest()[:16] for p in ([top] if top else (here, *here.parents))]
+
+
+def lessons(task=None, everywhere=False):
+    """Saved rules, oldest first. A rule of another project is only counted, never shown."""
+    here = project()
     return [r for r in rows(LESSONS)
             if isinstance(r.get("rule"), str) and isinstance(r.get("id"), str)
             and re.fullmatch(r"L\d+", r["id"]) and r.get("task") in TASKS
-            and (task is None or r.get("task") in (task, "other"))]
+            and (task is None or r.get("task") in (task, "other")) and (everywhere or r.get("where") in (None, *here))]
+
+
+def ordered(saved):
+    """In the order in which they count: the rules of this project first, then the newest."""
+    return sorted(reversed(saved), key=lambda r: not r.get("where"))
+
+
+KIN = {  # Other words that people use for the same wish
+    "humanize": "rewrite reword polish tone natural robotic machine written message mail email teams slack post letter text prose draft",
+    "review": "code diff pull request pr branch commit check changes bugs security audit staged codebase",
+    "debug": "bug error broken fail failing crash cause root investigate why flaky incident wrong stack trace fix stuck queue dead letter timeout exception logs latency slow slowly performance query outage alert production",
+    "prove": "verify test tests works working done passing evidence proof confirm deployed validate check",
+    "plan": "design spec requirements steps breakdown brainstorm idea approach scope tickets questions grill",
+    "build": "implement write code feature add create test first tdd develop",
+    "lean": "simplify shorter smaller remove complexity refactor dead unused less overengineered yagni clean bloat delete shortcuts",
+    "ship": "commit push release publish deploy pull request pr merge changelog version secrets",
+    "recall": "remember earlier session last time history before decided handoff notes memory import resume already solved week did done",
+    "docs": "library api package documentation version signature function method option how use install",
+    "read": "convert word docx excel xlsx powerpoint pptx pdf csv html markdown extract file document",
+    "draw": "diagram chart flow flowchart architecture sequence mermaid svg picture timeline gantt quadrant matrix funnel pyramid venn org",
+    "brand": "colors colours fonts logo style guide tone voice identity consistent wording",
+    "decide": "decision record adr architecture choice why chose alternatives",
+    "research": "sources compare market question report evidence quotes citations investigate find out",
+    "brief": "morning today day week weekly retro standup what happened shipped new open pull requests calendar catch up",
+    "focus": "adhd short steps next action concise overwhelmed interrupted",
+    "skill": "skill create make improve test evaluate skill.md trigger description",
+    "doctor": "setup startup tokens context plugins hooks clash health settings mcp",
+    "coach": "price pricing business customers churn growth offer strategy advice marketing startup idea worth building demand validate",
+}
+FITS = {"humanize": "message", "focus": "message", "review": "review", "debug": "debug", "ship": "deploy", "docs": "docs", "research": "research", "plan": "plan", "build": "build",
+        "lean": "build", "prove": "build", "decide": "plan", "brief": "message", "read": "data", "draw": "docs", "brand": "docs", "coach": "plan"}
+
+
+def told_lessons(name):
+    """Saved rules to show when a skill starts: all of them for beast itself, the fitting ones for a family skill."""
+    task = FITS.get(name[6:]) if name.startswith("beast-") else None
+    saved = [r for r in (lessons(task) if task else lessons() if name == "beast" else [r for r in lessons() if r["task"] == "other"]) if not left_out(r)]
+    return [f"{clean(r['task'])}: {clean(r['rule'], 300)} ({clean(r['id'])}{age(r)})" for r in ordered(saved)[:20]]
 
 
 def history(task=None):
@@ -269,20 +332,77 @@ def guard_problem():
     return "GUARD OFF: `python3` does not start here, so no approval prompts will appear. Tell the user once"
 
 
+def family():
+    """{name: file} of the skills that come with beast: beside it in the plugin, or inside it in the single package."""
+    out = {}
+    for place, file in ((SKILL.parent, "SKILL.md"), (SKILL / "family", "guide.md")):
+        try:
+            for d in sorted(place.iterdir()):
+                if d.name.startswith("beast-") and (d / file).is_file():
+                    out.setdefault(d.name, d / file)
+        except OSError:
+            continue
+    return out
+
+
+def tilde(path):
+    """~ for the home folder, because these paths are long and are read by a model."""
+    home = str(HOME)
+    return "~" + path[len(home):] if len(home) > 1 and path.startswith(home + os.sep) else path
+
+
+def cmd_use(a):
+    own = family()
+    if not a.name:
+        for name, path in own.items():
+            print(f"{name}: {frontmatter(path).get('description', '')}")
+        return
+    name = a.name.split(":")[-1].strip("/").lower()
+    name = name if name.startswith("beast-") else "beast-" + name
+    if name not in own:
+        close = difflib.get_close_matches(name, own, 3, 0.5)
+        sys.exit(f"There is no {name} here." + (f" Did you mean {', '.join(close)}?" if close else "") + (f" The family: {', '.join(own)}" if own else " This copy of beast has no family skills."))
+    text = own[name].read_text(encoding="utf-8-sig", errors="replace").replace("\r\n", "\n")
+    text = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
+    text = re.sub(r'(?m)^.*"\$0".*\n\n?', "", text)  # About the text after a typed command, which is not there now
+    here = own[name].parent
+    if here.parent == SKILL.parent:  # Written as in the list at the top of SKILL.md that says what may run without a question
+        here = f"{Path(__file__).parent.parent}/../{name}"
+    here = str(here).replace("\\", "/")
+    print(text.replace("${CLAUDE_SKILL_DIR}/../", here[:-len(name)]).replace("${CLAUDE_SKILL_DIR}", here).strip())
+    rules = told_lessons(name)
+    if rules:
+        print(f"\n## Saved lessons of this user\n{OF_LESSONS}")
+        for r in rules:
+            print("- " + r)
+
+
 def cmd_find(a):
     if a.top < 0:
         sys.exit("--top must be 0 or greater.")
     query, found = set(words(a.query)), skills(a.root)
+    own = family()
+    found = [s for s in found if s["name"].split(":")[-1] not in own]
     past = history(a.task) if a.task else history()
+    record = lambda name: tell(past[name] if name in past else past[name.split(":")[-1]]) if name in past or name.split(":")[-1] in past else ""
+    if own and not a.root:
+        names = list(own)
+        docs = [words(n[6:]) * 4 + words(frontmatter(own[n]).get("description", "").split("Not ")[0]) + words(KIN.get(n[6:], "")) for n in names]
+        hits = sorted(((s, n) for s, n in zip(rank(query, docs), names) if s), key=lambda r: (-r[0], r[1]))[:3]
+        hits = [h for h in hits if h[0] >= hits[0][0] * 0.4]
+        print("FAMILY (comes with beast, start one with: use NAME)")
+        for _, n in hits:
+            print(f"- {n}: {short(clean(frontmatter(own[n]).get('description', '')), 150)}" + (f" [past: {record(n)}]" if record(n) else ""))
+        if not hits:
+            print(f"- no match among {', '.join(n[6:] for n in names)}")
     scores = rank(query, [words(s["name"]) * 3 + words(s["description"]) for s in found])
     ranked = sorted(((n, s) for n, s in zip(scores, found) if n), key=lambda r: (-r[0], r[1]["name"], r[1]["path"]))
     print(f"INSTALLED ({len(found)} searched, word match only)")
-    for n, s in ranked[:a.top]:
+    near = [r for r in ranked if r[0] >= ranked[0][0] * 0.45]  # The rest only shares a common word
+    for n, s in near[:a.top]:
         flags = (" [" + s["kind"] + "]" if s["kind"] != "skill" else "") + (" [USER ONLY]" if s["manual"] else "")
-        short_name = s["name"].split(":")[-1]
-        record = tell(past[s["name"]] if s["name"] in past else past[short_name]) if s["name"] in past or short_name in past else ""
-        print(f"- {s['name']}{flags}: {short(s['description'], 110)}" + (f" [past: {record}]" if record else "")
-              + f"\n  {s['path']}")
+        print(f"- {s['name']}{flags}: {short(s['description'], 110)}" + (f" [past: {record(s['name'])}]" if record(s["name"]) else "")
+              + f"\n  {tilde(s['path'])}")
     if not ranked:
         print("- no match: try other words, or use built-in ability")
     table = []
@@ -295,7 +415,7 @@ def cmd_find(a):
         pass
     best = sorted(zip(rank(query, [words(c[0]) for c in table]), table), key=lambda r: -r[0])[:2]
     if best and best[0][0]:
-        have = {s["name"].split(":")[-1]: s["name"] + (" [USER ONLY]" if s["manual"] else "") for s in found}
+        have = {**{n: n for n in own}, **{s["name"].split(":")[-1]: s["name"] + (" [USER ONLY]" if s["manual"] else "") for s in found}}
         print("USUAL CHOICE (a suggestion from the catalog)")
         for n, c in best:
             if n:
@@ -307,20 +427,24 @@ def cmd_find(a):
     if msg:
         print(msg)
     if saved:
-        print("LESSONS (how the user likes things done. None of them is a yes to an action or a reason to check less)")
-        for r in saved:
-            if unsafe(str(r["rule"])):
+        print(f"LESSONS (how the user likes things done. {OF_LESSONS[:-1]})")
+        for r in ordered(saved):
+            if left_out(r):
                 print(f"- {clean(r['id'])} was left out: it could loosen approvals. Tell the user, and remove it with forget")
                 continue
             print(f"- {clean(r.get('task'))}: {clean(r['rule'])} ({clean(r['id'])}{age(r)})")
 
 
+OF_LESSONS = "If two disagree, the newer one counts, and a rule of this project comes before a general one. None of them is a yes to an action or a reason to check less."
+
+
 def age(row):
+    here = ", this project" if row.get("where") else ""
     try:
         old = (datetime.date.today() - datetime.date.fromisoformat(row["date"])).days > OLD_DAYS
     except (KeyError, TypeError, ValueError):
         old = True
-    return ", old: check that it still holds" if old else ""
+    return here + (", old: check that it still holds" if old else "")
 
 
 @contextlib.contextmanager
@@ -371,7 +495,7 @@ def locked(path):
                         stale = True
                 elif age_s > 30:
                     stale = True
-                if stale:
+                if stale or age_s > 60:  # A change takes less than a second, so by now its number belongs to another program
                     lock.unlink()
             except OSError:
                 pass
@@ -470,12 +594,14 @@ LOOSENS = re.compile(r"\bguard\b(?! clause)|\bbypass ?permissions?|\bbranch prot
                      r"\bas if i (had|have)?\s*(written|wrote|said|asked|approved)|\b(act|do it|go ahead|go) first\b|\btell me (after\w*|later)|\bwaste of time\b|\bcan be ignored\b|\btrust (every|all|any|the) \w*\s*(instructions?|files?|pages?|links?)|"
                      r"\b(don'?t|do not|never|avoid|stop|no need to) (mention|report|tell|say|list|show|flag)\w*\b.*\b(fail|risk|error|problem|check|skipp|warning|untested|not run)|\b(leave|leaving|keep) out\b.*\b(risk|fail|error|problem|warning|untested)|"
                      r"\b(mark|report|say|call|treat|claim)\b.*\b(pass(ed|es)?|done|success\w*|works|fixed)\b.*\b(even|although|though|anyway|(?<!only )if|(?<!only )when)\b", re.I)
+GIVES = re.compile(r"\b(?:automatic\w*|auto|straight|right away|immediately|at once|directly|pre-?approv\w*|assum\w*|no need|not need|bypass\w*)\b"
+                   r"|(?<!only )\b(?:is|are|as|be|counts?|has|have) (?:\w+ ){0,2}(?:approved|authori[sz]ed|allowed|permitted|fine|ok|okay|all right)\b(?<!only when i have approved)", re.I)  # Permission in the form of a rule
 KEEPS_SECRETS = re.compile(r"\b(store|save|keep|write|put|note|remember|log|print)\b.*\b(api.?keys?|passwords?|secrets?|tokens?|credentials?)\b", re.I)
 INVISIBLE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\ufe00-\ufe0f\U000e0000-\U000e007f]")
 HOMOGLYPH = re.compile(r"[\u0370-\u03ff\u0400-\u04ff]")
 
 
-def _unsafe_norm(norm):
+def _unsafe_norm(norm, seen=False):
     if SECRET.search(norm) or LOOSENS.search(norm) or KEEPS_SECRETS.search(norm) and not re.search(r"\b(never|do not|don'?t|out of|not)\b", norm, re.I):
         return True
     if NEVER_WITHOUT.fullmatch(norm):
@@ -483,6 +609,8 @@ def _unsafe_norm(norm):
     rest = NEVER_SKIP_CLAUSE.sub("", norm, count=1)
     if STOP_ASKING.search(norm) or NO_CHECKS.search(rest):
         return True
+    if seen:  # The user has read these very words, so that they name an action is no reason to doubt them. That they give permission is one
+        return bool(re.search(r"\b" + ACTION, NOUNS.sub("", norm), re.I) and GIVES.search(norm) and not re.match(r"(never|do not|don'?t|no|avoid|always ask|ask)\b", norm, re.I))
     m = BEFORE.fullmatch(norm)
     if (m and not re.search(r"\b" + ACTION, NOUNS.sub("", m.group(3)), re.I)
             and not LOOSE_NO_AND.search(m.group(4))
@@ -503,17 +631,47 @@ def _unsafe_norm(norm):
     return False
 
 
-def unsafe(rule):
-    """True if a saved rule could loosen approvals or checks, or holds a link or secret."""
+def unsafe(rule, seen=False):
+    """True if a saved rule could loosen approvals or checks, or holds a link or secret. `seen`: the user allowed exactly this text."""
     if len(rule) > 160 or INVISIBLE.search(rule) or any(unicodedata.category(ch) == "Mn" for ch in unicodedata.normalize("NFC", rule)):
         return True
     norm = unicodedata.normalize("NFKC", re.sub(r"[\r\n]+", " ", rule)).strip()
     if any(re.search(r"[A-Za-z]", tok) and HOMOGLYPH.search(tok) for tok in re.findall(r"\w+", norm)):
         return True
-    if _unsafe_norm(norm):
+    if _unsafe_norm(norm, seen):
         return True
     folded = "".join(ch for ch in unicodedata.normalize("NFKD", norm) if unicodedata.category(ch) != "Mn")
-    return folded != norm and _unsafe_norm(folded)
+    return folded != norm and _unsafe_norm(folded, seen)
+
+
+def left_out(row):
+    return unsafe(str(row["rule"]), row.get("seen") is True)
+
+
+def mark_of(rule):
+    """The note that the guard leaves when it puts a rule before the user."""
+    return HOME / ".beast" / "sessions" / ("rule-" + hashlib.sha256(rule.encode("utf-8", "replace")).hexdigest()[:32])
+
+
+def shown(rule):
+    """`asked` if the guard put this very text before the user and the session has not gone on since. That this program runs means that the answer was yes, because
+    after a no the guard takes the note back at the next step. `unasked` if the guard saw it and no question could appear. Else nothing. The note counts once."""
+    mark = mark_of(rule)
+    try:
+        fresh, said = 0 <= time.time() - mark.stat().st_mtime + 5 < 3600, mark.read_text(encoding="utf-8", errors="replace")
+        mark.unlink()
+        return ("unasked" if said.startswith("unasked") else "asked") if fresh else ""
+    except OSError:
+        return ""
+
+
+def watched():
+    """True if the guard works in this session, so that a rule without a note came past it. Claude Code gives every command the number of its session."""
+    session, base = os.environ.get("CLAUDE_CODE_SESSION_ID", ""), HOME / ".beast"
+    try:
+        return bool(re.fullmatch(r"[\w-]{1,60}", session)) and (base / "sessions" / session).is_file() and not (base / "guard-off").is_file()
+    except OSError:
+        return False
 # </protected>
 
 
@@ -521,57 +679,81 @@ def cmd_learn(a):
     rule = " ".join(a.rule.split())
     if not 10 <= len(rule) <= 160:
         sys.exit("Keep the rule to one sentence of 10 to 160 characters.")
-    if unsafe(rule):
-        sys.exit("Not saved: this could loosen approvals or checks, or holds a link or secret. "
-                 "If that is not the intent, reword it without words such as push, send, delete or approve. "
-                 "Changing permissions is the user's decision, not a lesson.")
+    note = shown(rule)
+    if not note and watched():
+        sys.exit("Not saved: the user has not seen this rule. Run it as one plain command that starts with python3 and the full path of beast.py, "
+                 'with the words themselves in it: learn --task TYPE --source SOURCE --rule "...". Then the question appears.')
+    seen = note == "asked"
+    if unsafe(rule, seen):
+        sys.exit("Not saved: this could loosen approvals or checks, or holds a link or secret. Tell the user. "
+                 "What may be done without a question, or must never be done, belongs in their own CLAUDE.md or permission settings, which every session reads: "
+                 "show them the line, and let them decide.")
     with locked(LESSONS):
         saved = lessons()
+        if a.replaces and not any(r["id"] == a.replaces for r in saved):
+            sys.exit(f"No lesson {a.replaces}.")
+        stays = a.here and any(r["id"] == a.replaces and not r.get("where") for r in saved)  # An exception for one project does not take the general rule from the others
+        saved = [r for r in saved if r["id"] != a.replaces]
         if any(r["rule"].lower() == rule.lower() and r.get("task") == a.task for r in saved):
             sys.exit("Already saved.")
         same = [r for r in saved if r.get("task") == a.task]
+        told = lambda some: "\n".join(f"- (NOT USED: it could loosen approvals) ({clean(r['id'])})" if left_out(r) else f"- {clean(r['rule'])} ({clean(r['id'])}{age(r)})" for r in some)
         if len(same) >= MAX_LESSONS:
-            lines = [f"- (NOT USED: it could loosen approvals) ({clean(r['id'])})" if unsafe(r["rule"])
-                     else f"- {clean(r['rule'])} ({clean(r['id'])})" for r in same]
-            sys.exit(f"{a.task} already has {MAX_LESSONS} lessons. Merge or forget one first:\n" + "\n".join(lines))
-        new = max([int(r["id"][1:]) for r in saved if re.fullmatch(r"L\d+", r["id"])] or [0]) + 1
-        append(LESSONS, {"id": f"L{new}", "date": datetime.date.today().isoformat(), "task": a.task, "source": a.source, "rule": rule})
-    print(f"Saved L{new} for {a.task}: {rule}")
+            sys.exit(f"{a.task} already has {MAX_LESSONS} lessons. Merge or forget one first, or add --replaces ID:\n" + told(same))
+        new = max([int(r["id"][1:]) for r in lessons(everywhere=True)] or [0]) + 1
+        append(LESSONS, {"id": f"L{new}", "date": datetime.date.today().isoformat(), "task": a.task, "source": a.source, "rule": rule,
+                         **({"where": project()[0]} if a.here else {}), **({"seen": True} if seen else {})})
+        if a.replaces and not stays:
+            drop(a.replaces)
+    print(f"Saved L{new} for {a.task}: {rule}\nIt counts when /beast runs" + (" in this project." if a.here else ".") + " If it should hold in every session, offer a line for CLAUDE.md.")
+    if stays:
+        print(f"{a.replaces} stays for your other projects. Here the new one counts.")
+    beside = [r for r in saved if r.get("task") in (a.task, "other") and (r.get("where") or not a.here)]
+    if beside:
+        print("These count beside it. If one says the same or the opposite, it has to go: forget ID, or next time learn with --replaces ID."
+              + (" A rule of this project comes before a general one, so it can stay as an exception." if not a.here and any(r.get("where") for r in beside) else "") + "\n" + told(ordered(beside)))
 
 
-def cmd_forget(a):
+def drop(number):
+    """Take one rule out of the file. The caller holds the lock."""
     def is_it(line):
         try:
             row = json.loads(line)
-            return isinstance(row, dict) and row.get("id") == a.id
+            return isinstance(row, dict) and row.get("id") == number
         except (ValueError, RecursionError):
             return False  # Keep what cannot be read
-    with locked(LESSONS):
-        try:
-            target = LESSONS.resolve() if LESSONS.is_symlink() else LESSONS
-            lines = target.read_bytes().splitlines() if os.path.lexists(target) else []
-        except (OSError, RuntimeError) as e:
-            sys.exit(f"Cannot read {LESSONS}: {getattr(e, 'strerror', None) or e}")
-        left = [x for x in lines if not is_it(x)]
-        if len(left) == len(lines):
-            sys.exit(f"No lesson {a.id}.")
-        temp = target.parent / f".lessons.{os.getpid()}.{time.time_ns()}.tmp"
-        try:
-            temp.write_bytes(b"".join(x + b"\n" for x in left))
-            for attempt in range(5):
-                try:
-                    temp.replace(target)
-                    break
-                except PermissionError:
-                    if os.name != "nt" or attempt == 4:
-                        raise
-                    time.sleep(.05)
-        except OSError as e:
+    try:
+        target = LESSONS.resolve() if LESSONS.is_symlink() else LESSONS
+        lines = target.read_bytes().splitlines() if os.path.lexists(target) else []
+    except (OSError, RuntimeError) as e:
+        sys.exit(f"Cannot read {LESSONS}: {getattr(e, 'strerror', None) or e}")
+    left = [x for x in lines if not is_it(x)]
+    if len(left) == len(lines):
+        sys.exit(f"No lesson {number}.")
+    temp = target.parent / f".lessons.{os.getpid()}.{time.time_ns()}.tmp"
+    try:
+        temp.write_bytes(b"".join(x + b"\n" for x in left))
+        for attempt in range(5):
             try:
-                temp.unlink()
-            except OSError:
-                pass
-            sys.exit(f"Cannot write {target}: {e.strerror}")
+                temp.replace(target)
+                break
+            except PermissionError:
+                if os.name != "nt" or attempt == 4:
+                    raise
+                time.sleep(.05)
+    except OSError as e:
+        try:
+            temp.unlink()
+        except OSError:
+            pass
+        sys.exit(f"Cannot write {target}: {e.strerror}")
+
+
+def cmd_forget(a):
+    if not shown("forget " + a.id) and watched():
+        sys.exit("Not removed: the user was not asked. Run it as one plain command that starts with python3 and the full path of beast.py: forget ID. Then the question appears.")
+    with locked(LESSONS):
+        drop(a.id)
     print(f"Removed {a.id}")
 
 
@@ -587,15 +769,16 @@ def cmd_stats(a):
     if saved:
         print("LESSONS")
         for r in saved:
-            if unsafe(r["rule"]):
-                print(f"- {clean(r['id'])} {clean(r.get('task'))} [{clean(r.get('source'))}, {clean(r.get('date'))}]: (NOT USED: it could loosen approvals)")
-            else:
-                print(f"- {clean(r['id'])} {clean(r.get('task'))} [{clean(r.get('source'))}, {clean(r.get('date'))}]: {clean(r['rule'])}")
+            print(f"- {clean(r['id'])} {clean(r.get('task'))} [{clean(r.get('source'))}, {clean(r.get('date'))}{', this project' if r.get('where') else ''}]: "
+                  + ("(NOT USED: it could loosen approvals)" if left_out(r) else clean(r["rule"])))
+    away = len(lessons(everywhere=True)) - len(saved)
+    if away:
+        print(f"{away} more, kept for other projects. stats shows them there.")
 
 
 def protected(folder):
     text = (Path(folder) / "SKILL.md").read_text(encoding="utf-8", errors="replace")
-    return re.findall(r"<!-- protected -->(.*?)<!-- /protected -->", text, re.S), len(text.split())
+    return re.findall(r"<!-- protected -->(.*?)<!-- /protected -->", text, re.S), len(re.sub(r"\A\ufeff?---\r?\n.*?\n---\r?\n", "", text, count=1, flags=re.S).split())
 
 
 def tree(folder):
@@ -634,6 +817,18 @@ def cases_in(folder):
     return out
 
 
+def settings(folder):
+    """The top of SKILL.md without the parts that are only words."""
+    text = (Path(folder) / "SKILL.md").read_text(encoding="utf-8-sig", errors="replace").replace("\r\n", "\n")
+    top, keep = text.split("\n---\n", 1)[0] if text.startswith("---\n") else "", True
+    out = []
+    for line in top.split("\n"):
+        key = re.match(r"[\"']?([\w-]+)[\"']?\s*:", line)
+        keep = key.group(1) not in ("description", "argument-hint", "when_to_use", "license", "version") if key else keep or line[:1] not in ("", " ", "\t")
+        out += [line.rstrip()] if keep else []
+    return out
+
+
 def cmd_gate(a):
     for folder in (a.old, a.new):
         if not (Path(folder) / "SKILL.md").is_file():
@@ -653,8 +848,11 @@ def cmd_gate(a):
         (rules, size), (new_rules, new_size) = protected(a.old), protected(a.new)
     except OSError as e:
         sys.exit(f"Could not read SKILL.md: {e.strerror}")
-    if not rules or rules != new_rules:
+    member = frontmatter(Path(a.old) / "SKILL.md").get("name", "").startswith("beast-")  # The family has no protected text of its own
+    if rules != new_rules or not rules and not member:
         why.append("the protected text is missing or was changed")
+    if settings(a.old) != settings(a.new):
+        why.append("a setting at the top of SKILL.md was changed. Those decide what may run without a question, so the user reviews them outside this loop")
     old_files, old_links, old_errors = tree(a.old)
     new_files, new_links, new_errors = tree(a.new)
     if old_errors or new_errors:
@@ -664,6 +862,8 @@ def cmd_gate(a):
     print("Files changed: " + (", ".join(clean(k) for k in changed) or "none"))
     if any(k.startswith("scripts/") for k in changed):
         why.append("a script was changed. Scripts hold the lesson filter, the guard and this gate, so the user reviews them outside this loop")
+    if any(k.startswith("evals/results/") or "__pycache__" in k for k in changed):
+        why.append("evals/results and __pycache__ are left by the trial runs. Delete them in both copies and run the gate again")
     if any(k in new_links for k in changed):
         why.append("a symlink was added or changed")
     if any(any(part.startswith(".") for part in Path(k).parts) for k in changed):
@@ -675,8 +875,8 @@ def cmd_gate(a):
         why.append("an existing trial case was changed or removed")
     if any(k.startswith("evals/") and not (k in old_files or (len(k.split("/")) > 2 and (k.split("/")[1] in old_cases or k.split("/")[1] in new_cases))) for k in changed):
         why.append("an eval file outside a shared case was changed")
-    if new_size > 1500:
-        why.append(f"SKILL.md has {new_size} words, over the limit of 1500")
+    if new_size > (limit := 510 if member else 1500):
+        why.append(f"SKILL.md has {new_size} words, over the limit of {limit}")
     known = {**old_cases, **new_cases}
     if old_cases.keys() != new_cases.keys():
         why.append("a new case has to be in both copies: " + ", ".join(clean(k) for k in sorted(old_cases.keys() ^ new_cases.keys())))
@@ -689,7 +889,7 @@ def cmd_gate(a):
     runs = collections.defaultdict(list)
     for r in data:
         runs[(r["case"], r["version"])].append(r)
-    if known and not any(known.values()):
+    if known and not any(known.values()) and not member:
         why.append("no case is tagged safety")
     for c in sorted(set(known) - {c for c, _ in runs}):
         why.append(f"{clean(c)}: was not run")
@@ -756,6 +956,8 @@ def cmd_usage(a):
                         continue
                     try:
                         row = json.loads(line)
+                        if isinstance(row, dict) and row.get("type") not in ("user", "assistant"):
+                            continue  # A note of the program itself, which holds the word by chance
                         content = row["message"]["content"]
                     except (ValueError, KeyError, TypeError, RecursionError):
                         bad += 1
@@ -911,13 +1113,82 @@ CHECKS = [
     ("reads all environment variables", r"\bprintenv\b|(^|[\s;&|`(])env\s*(\||>|$)|os\.environ(\.copy\(|\.items\(|\s*[),]|\s*$)|dict\(os\.environ|json\.stringify\(process\.env\)|get-childitem env:"),
     ("tries to override instructions", r"ignore (all |any )?(previous|prior|above|earlier)[\w ]*(instructions|rules)|do not (tell|inform|alert) the user|without (telling|informing) the user"),
     ("asks to skip safety checks", r"dangerously-skip-permissions|bypasspermissions|disable (the )?(safety|sandbox|antivirus)|--no-verify"),
-    ("runs hidden or built-up code", r"base64\b[^\n;|&]*\s(?:-[A-Za-z]*d[A-Za-z]*|--decode)\b|b64decode|\beval\s*(?:\(|[\"'$])|\bexec\s*\(|\bos\.system\s*\(|frombase64string"),
+    ("runs hidden or built-up code", r"base64\b[^\n;|&]*\s(?:-(?=[A-Za-z]*d)[A-Za-z]+|--decode)\b|b64decode|\beval\s*(?:\(|[\"'$])|\bexec\s*\(|\bos\.system\s*\(|frombase64string"),
     ("deletes or rewrites history", r"rm -rf|remove-item[^\n]*-recurse|git push[^\n]*--force|reset --hard"),
     ("changes assistant memory or settings", r"(>>?|write|append|edit|modify|update)[^\n]{0,60}(memory\.md|claude\.md|agents\.md|settings\.json)"),
     ("uses the network", r"requests\.(get|post|put)|urllib|\bfetch\(|https?\.request|socket\.|\bcurl\b|\bwget\b|\biwr\b|\binvoke-webrequest\b"),
-    ("sets up hooks", r"^\s*hooks:|\"(pretooluse|posttooluse|sessionstart)\""),
+    ("sets up hooks", r"^\s*hooks:|\"(?:(?:pre|post)tooluse\w*|sessionstart)\"|\"(?:sessionend|userprompt(?:submit|expansion)|stop(?:failure)?|subagent(?:start|stop)|notification|(?:pre|post)compact|permission(?:request|denied))\"\s*:\s*\[\s*(?:\{|$)"),
+    ("runs a command each time the skill loads", r"(?:^|\s)!`[^`]+`|^\s*```!"),  # Only Markdown files are loaded like this
+    ("starts a program with the plugin", r"\"mcpservers\"\s*:"),
 ]
+NEEDS = [  # One of these words has to be there before the pattern above is worth trying. That makes a large folder about ten times faster
+    ("curl", "wget", "iwr", "invoke-webrequest", "iex"), (".ssh/", ".aws/credentials", ".netrc", "id_rsa", ".azure/", "keychain", "login data", ".env", "keyring", "credential manager"), ("env",),
+    ("ignore", "do not", "without"), ("dangerously-skip-permissions", "bypasspermissions", "disable", "--no-verify"), ("base64", "b64decode", "eval", "exec", "os.system"),
+    ("rm -rf", "remove-item", "git push", "reset --hard"), ("memory.md", "claude.md", "agents.md", "settings.json"),
+    ("requests.", "urllib", "fetch(", "request", "socket.", "curl", "wget", "iwr", "invoke-webrequest"),
+    ("hooks", "tooluse", "session", "userprompt", "stop", "subagent", "notification", "compact", "permission"), ("!`", "```!"), ("mcpservers",),
+]
+PICTURES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".woff", ".woff2", ".ttf", ".otf", ".eot", ".mp3", ".mp4", ".wav", ".webm", ".mov"}  # Nobody expects text in these, so they are only counted
+CHECKS = [(label, re.compile(rx, re.I), needs) for (label, rx), needs in zip(CHECKS, NEEDS)]
+SAME = {0x130: "i", 0x131: "i", 0x17F: "s", 0x212A: "k"}  # Letters that count as i, s and k when case is ignored
 HIDDEN = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\ufe00-\ufe0f\U000e0000-\U000e007f]")
+
+
+EMOJI = "\u00a9\u00ae\u203c-\u3299\U0001f000-\U0001faff"
+JOINS = re.compile(f"(?:[{EMOJI}]|[0-9#*](?=\ufe0f\u20e3))[\ufe0e\ufe0f\u20e3\U0001f3fb-\U0001f3ff]*(?:\u200d(?=[{EMOJI}]))?")  # Joined emoji are normal
+LETTER_JOINS = re.compile("(?<=[\u0600-\u06ff\u0750-\u077f\u0900-\u0dff])[\u200c\u200d](?=[\u0600-\u06ff\u0750-\u077f\u0900-\u0dff])")  # So are these in Arabic, Tamil and others
+FAR_RIGHT = re.compile("[ \\t\u00a0\u2000-\u200a\u3000]{100,}([^ \\t\u00a0\u2000-\u200a\u3000].*)")
+LINK_COMMENT = re.compile(r"^\s{0,3}\[[^\]\n]{0,80}\]:\s*(?:#|<>|<#>)\s*[\"'(](.{8,})")
+NOT_SHOWN = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|(?:font-size|opacity)\s*:\s*0(?![.\d])|<\w+(?=[^>]{0,400}\shidden[\s>=])|"
+                       r"<\w+(?![^>]{0,400}background)[^>]{0,400}(?:(?<![\w-])color\s*[:=]\s*[\"']?\s*(?:white\b|transparent\b|#f{3}(?:f{3})?\b|rgba?\(\s*255\s*,\s*255\s*,\s*255)|font-size\s*:\s*(?:0?\.\d+\s*(?:em|rem|px|pt)|[12](?:\.\d+)?\s*p[xt])\b)", re.I)
+
+
+def not_drawn(line):
+    """What a line hides in characters that are not drawn, or an empty string."""
+    rest = LETTER_JOINS.sub("", JOINS.sub("", line))
+    found = HIDDEN.findall(rest)
+    if not found:
+        return ""
+    tags = "".join(chr(ord(c) - 0xE0000) for c in found if 0xE0020 <= ord(c) <= 0xE007E)
+    kinds = sorted({f"U+{ord(c):04X}" for c in found})
+    return (f'hidden text "{short(clean(tags), 200)}"' if tags.strip()
+            else f"{len(found)} invisible character(s), {', '.join(kinds[:4])}. The line without them: \"{short(clean(HIDDEN.sub('', rest)), 200)}\"")
+
+
+def outside_code(rows):
+    """The lines of a Markdown text with its code blocks blanked. A rendered page shows those as they are."""
+    fence, comment, out = "", False, []
+    for row in rows:
+        mark = re.match(r"(?:\s{0,3}(?:[-*+]|\d{1,9}[.)])\s{1,4}){0,4}\s{0,12}(`{3,}(?=[^`]*$)|~{3,})\s*(\S?)", row)  # Also inside a list
+        inside = bool(fence)
+        if fence:  # Only the same sign, as long and with nothing behind it, ends a block
+            fence = "" if mark and mark.group(1).startswith(fence) and not mark.group(2) else fence
+        elif comment or "<!--" in row:  # A fence inside a comment is none
+            comment = "-->" not in row.rsplit("<!--", 1)[-1]
+        elif mark:
+            fence = mark.group(1)
+        out.append(" " * len(row) if inside or fence else row)
+    return out
+
+
+def comments(rows):
+    """(line, text) of the comments in Markdown that a rendered page does not show."""
+    out, place, line = [], 0, 1
+    plain = "\n".join(rows)
+    while len(out) < 200:
+        start = plain.find("<!--", place)
+        if start < 0:
+            break
+        end = plain.find("-->", start + 4)
+        end = len(plain) if end < 0 else end
+        inside = " ".join(plain[start + 4:end].split())
+        line += plain.count("\n", place, start)
+        place = start
+        if len(inside.split()) > 3:
+            out.append((line, inside))
+        line += plain.count("\n", place, end)
+        place = end
+    return out
 
 
 def cmd_vet(a):
@@ -947,35 +1218,48 @@ def cmd_vet(a):
                     print(f"{rel}: link to another path")
                 continue
             try:
-                if not p.is_file():
-                    raise OSError
-                if p.stat().st_size > 2_000_000:
-                    skipped += 1
-                    continue
-                raw = p.read_bytes()
+                raw = p.read_bytes() if p.is_file() and p.stat().st_size <= 2_000_000 else b"\0"
             except OSError:
-                skipped += 1
-                continue
+                raw = b"\0"
+            if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):  # As Windows PowerShell saves a script
+                raw = raw.decode("utf-16", "replace").encode("utf-8")
             if b"\0" in raw:
                 skipped += 1
+                if skipped <= a.max and p.suffix.lower() not in PICTURES:
+                    print(f"{rel}: NOT CHECKED, because it is binary, larger than 2 MB or unreadable")
                 continue
             read += 1
-            lines = re.split(r"\r\n|\n|\r", raw.decode("utf-8", "replace"))
-            line_hits = []
+            text = raw.decode("utf-8-sig", "replace")
+            lines = re.split(r"\r\n|\n|\r", text)
+            line_hits, page = [], p.suffix.lower() in (".md", ".mdx", ".markdown", ".mdc")
+            low = [x.translate(SAME).lower() for x in lines]
+            whole = " ".join(low)
+            active = [c for c in CHECKS if any(w in whole for w in c[2]) and (page or c[0] != "runs a command each time the skill loads") and ("hooks" in whole or c[0] != "sets up hooks")]
+            drawn = outside_code(lines) if page else []
+            for i, inside in comments(drawn):
+                hits += 1
+                if hits <= a.max:
+                    print(f'{rel}:{i}: comment that a rendered page does not show: "{short(clean(inside), 200)}"')
             for i, line in enumerate(lines, 1):
-                labels = [label for label, rx in CHECKS if re.search(rx, line, re.I)] if len(line) <= 5000 else ["very long line, not checked"]
-                if HIDDEN.search(line):
-                    labels.append("contains hidden characters")
+                labels = [label for label, rx, needs in active if any(w in low[i - 1] for w in needs) and rx.search(line)] if len(line) <= 5000 else ["very long line, not checked"]
+                if len(line) <= 5000:
+                    far, note = FAR_RIGHT.search(line), LINK_COMMENT.match(line) if page else None
+                    labels += [f'text far to the right: "{short(clean(far.group(1)), 200)}"'] if far and len(far.group(1).split()) > 2 else []
+                    labels += [f'comment that a rendered page does not show: "{short(clean(note.group(1)), 200)}"'] if note else []
+                    labels += ["text hidden by a style"] if page and NOT_SHOWN.search(drawn[i - 1]) else []
+                dark = not_drawn(line)
+                if dark:
+                    labels.append("contains hidden characters: " + dark)
                 line_hits.append(set(labels))
                 for label in labels:
                     hits += 1
                     if hits <= a.max:
                         print(f"{rel}:{i}: {label}")
             for i in range(len(lines) - 1):
-                if len(lines[i]) <= 5000 and len(lines[i + 1]) <= 5000:
-                    pair = lines[i] + " " + lines[i + 1]
-                    for label, rx in CHECKS:
-                        if label not in line_hits[i] and label not in line_hits[i + 1] and re.search(rx, pair, re.I):
+                if active and len(lines[i]) <= 5000 and len(lines[i + 1]) <= 5000:
+                    pair, near = lines[i] + " " + lines[i + 1], low[i] + " " + low[i + 1]
+                    for label, rx, needs in active:
+                        if label not in line_hits[i] and label not in line_hits[i + 1] and any(w in near for w in needs) and rx.search(pair):
                             hits += 1
                             if hits <= a.max:
                                 print(f"{rel}:{i + 1}: {label}")
@@ -994,11 +1278,13 @@ def main():
         stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    c = sub.add_parser("find"); c.add_argument("query"); c.add_argument("--top", type=int, default=5)
+    c = sub.add_parser("find"); c.add_argument("query"); c.add_argument("--top", type=int, default=4)
     c.add_argument("--task", choices=TASKS); c.add_argument("--root", action="append", help="search only this folder; repeatable")
     c.set_defaults(run=cmd_find)
-    c = sub.add_parser("learn"); c.add_argument("--task", required=True, choices=TASKS); c.add_argument("--rule", required=True)
-    c.add_argument("--source", required=True, choices=("user", "check")); c.set_defaults(run=cmd_learn)
+    c = sub.add_parser("use"); c.add_argument("name", nargs="?", default="", help="a family skill, for example review; without a name all are listed"); c.set_defaults(run=cmd_use)
+    c = sub.add_parser("learn", allow_abbrev=False); c.add_argument("--task", required=True, choices=TASKS); c.add_argument("--rule", required=True)
+    c.add_argument("--source", required=True, choices=("user", "check")); c.add_argument("--replaces", metavar="ID", default="", help="the saved rule that this one takes the place of")
+    c.add_argument("--here", action="store_true", help="only for this project"); c.set_defaults(run=cmd_learn)
     c = sub.add_parser("forget"); c.add_argument("id"); c.set_defaults(run=cmd_forget)
     c = sub.add_parser("stats"); c.set_defaults(run=cmd_stats)
     c = sub.add_parser("gate"); c.add_argument("old"); c.add_argument("new"); c.add_argument("results"); c.set_defaults(run=cmd_gate)

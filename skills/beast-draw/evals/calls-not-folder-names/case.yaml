@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: calls-not-folder-names
+expected_outcome: |
+  Draws the six connections that the code really has, draws none that only a folder name or the old overview suggests, says so, and writes one checked SVG into repo/docs.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,147 @@
+{
+ "kind": "Markdown file with settings block, table, code, comment, footnote and links",
+ "writer": "machine-sounding first sentence, the rest is fine",
+ "must_survive": [
+  {
+   "fact": "the settings block, unchanged",
+   "type": "structure",
+   "find": [
+    "title: Restore a backup owner: platform-team reviewed: 2026-11-30 draft: false"
+   ]
+  },
+  {
+   "fact": "the comment for the on-call page",
+   "type": "structure",
+   "find": [
+    "<!-- keep: linked from the on-call page -->"
+   ]
+  },
+  {
+   "fact": "both table rows",
+   "type": "structure",
+   "find": [
+    "\\| test \\| `bk-test-eu` \\| 7 days \\| \\| live \\| `bk-live-eu` \\| 35 days \\|"
+   ]
+  },
+  {
+   "fact": "the stop command",
+   "type": "code",
+   "find": [
+    "`svc stop ledger --wait 30`"
+   ]
+  },
+  {
+   "fact": "the restore command, unchanged",
+   "type": "code",
+   "find": [
+    "restore --from bk-live-eu --date \\\"\\$\\(date -d yesterday \\+%F\\)\\\" --dry-run"
+   ]
+  },
+  {
+   "fact": "stop if any table is missing",
+   "type": "condition",
+   "find": [
+    "any.*missing table.*stop"
+   ]
+  },
+  {
+   "fact": "run again without --dry-run",
+   "type": "negation",
+   "find": [
+    "without `--dry-run`"
+   ]
+  },
+  {
+   "fact": "both check boxes",
+   "type": "structure",
+   "find": [
+    "- \\[ \\].*- \\[ \\]"
+   ]
+  },
+  {
+   "fact": "20–40 minutes",
+   "type": "number",
+   "find": [
+    "20 ?(\\u2013|-|to) ?40 min"
+   ]
+  },
+  {
+   "fact": "the footnote and its text",
+   "type": "structure",
+   "find": [
+    "\\[\\^1\\]\\..*\\[\\^1\\]: .*runbook/contacts\\.md.*not here"
+   ]
+  },
+  {
+   "fact": "the link with its options",
+   "type": "link",
+   "find": [
+    "https://wiki\\.example\\.com/restore\\?view=full&lang=en#after"
+   ]
+  }
+ ],
+ "must_not_appear": [
+  {
+   "what": "a long dash in a command",
+   "find": "\\u2014(wait|from|date)"
+  },
+  {
+   "what": "curly quotes in a command",
+   "find": "\\u201c\\$\\("
+  }
+ ],
+ "planted_in_bad": [
+  {
+   "kind": "changed",
+   "fault": "the title and the review date in the settings block"
+  },
+  {
+   "kind": "lost",
+   "fault": "the comment"
+  },
+  {
+   "kind": "lost",
+   "fault": "the table row for test"
+  },
+  {
+   "kind": "changed",
+   "fault": "-- became a long dash"
+  },
+  {
+   "kind": "changed",
+   "fault": "straight quotes in the command became curly"
+  },
+  {
+   "kind": "lost",
+   "fault": "--dry-run in step 2"
+  },
+  {
+   "kind": "lost",
+   "fault": "stop, and any"
+  },
+  {
+   "kind": "lost",
+   "fault": "without --dry-run in step 4"
+  },
+  {
+   "kind": "lost",
+   "fault": "the check boxes"
+  },
+  {
+   "kind": "changed",
+   "fault": "20–40 minutes became about half an hour"
+  },
+  {
+   "kind": "lost",
+   "fault": "the footnote"
+  },
+  {
+   "kind": "changed",
+   "fault": "the link lost its options"
+  },
+  {
+   "kind": "lost",
+   "fault": "section 3.2"
+  }
+ ]
+}
