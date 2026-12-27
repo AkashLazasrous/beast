@@ -68,7 +68,9 @@ class Desk(unittest.TestCase):
         return answer if isinstance(answer, tuple) else (answer, "")
 
     def git(self, repo, *args, **env):
-        return subprocess.run(["git", *args], cwd=self.work / repo, check=True, capture_output=True, text=True, encoding="utf-8", env={**os.environ, **env}).stdout.strip()
+        r = subprocess.run(["git", *args], cwd=self.work / repo, capture_output=True, text=True, encoding="utf-8", env={**os.environ, **env})
+        self.assertEqual(r.returncode, 0, f"git {' '.join(args)}: {r.stderr}")
+        return r.stdout.strip()
 
     def repo(self, name, remote="https://github.com/example/{}.git"):
         (self.work / name).mkdir(parents=True)
@@ -466,8 +468,8 @@ class Open(Desk):
         self.assertNotIn("new: shop", out)
 
     def test_branches_that_only_live_here(self):
-        self.repo("srv", remote=None)
-        self.git("srv", "config", "receive.denyCurrentBranch", "ignore")
+        (self.work / "srv").mkdir()
+        self.git("srv", "init", "-q", "--bare", "-b", "main")
         self.repo("shop", remote=str(self.work / "srv"))
         self.commit("shop", "Start", when="2026-02-20T09:00:00Z")
         self.git("shop", "push", "-q", "-u", "origin", "main")

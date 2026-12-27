@@ -1341,6 +1341,25 @@ class HostileAndBroken(Case):
                                           ("z", "footnotes", "https://example.com/x.xml", True)])
         self.assertEqual(self.read("b.docx", data)[1], "Fine.")
 
+    def test_what_never_ends_on_a_page_is_read_alike_by_every_python(self):
+        """Newer versions left out the rest without a word, older ones showed it, and some stopped at a section that they do not know."""
+        for page, text, remarks in (("<p>one</p><p>5 < 6 and a <b", "one\n\n5 < 6 and a \\<b", 0), ('<p>one</p>two <a href="x', 'one\n\ntwo \\<a href="x', 0),
+                                    ("<p>one</p><a x='1>2 <b>bold</b> three", "one\n\n\\<a x='1>2 **bold** three", 0), ("<p>one</p><!-- open <p>two</p>", "one", 1),
+                                    ("<p>one</p><!-- open", "one", 1), ("<p>one</p><![foo[x]]><p>two</p>", "one\n\ntwo", 1), ("<p>one</p><![CDATA[ a > b ]]><p>two</p>", "one\n\ntwo", 1),
+                                    ("<p>one</p><![if !IE]><p>two</p><![endif]>", "one\n\ntwo", 2), ("<p>one</p><![CDATA[ a><p>two</p>", "one\n\ntwo", 1)):
+            with self.subTest(page):
+                notes, got = self.read("a.html", page)[:2]
+                self.assertEqual(got, text)
+                self.assertEqual(f"Remarks in the source: {remarks}" in notes, remarks > 0, notes)
+
+    def test_thousands_of_tags_that_never_end(self):
+        """Python from before the middle of 2025, also the one that macOS brings along, needs hours for such a page if it reads it alone."""
+        start = time.time()
+        for unit in ("<a ", "<!--", "<!--x>", "<![CDATA[x>", "<?", "</", "<a x='>", "<a x=", "<!", "<title>", "<script></"):
+            for tail in ("", ">", "'>", "]]>"):
+                self.read("a.html", "<p>one</p>" + unit * (100_000 // len(unit)) + tail)
+        self.assertLess(time.time() - start, 60)
+
     def test_damaged_xml_inside_a_whole_archive(self):
         data = pack({"_rels/.rels": rels(("r", "officeDocument", "word/document.xml")),
                      "word/document.xml": f"<w:document {NS}><w:body>{p(t('Kept.'))}{p(t('Broken & lost'))}"})

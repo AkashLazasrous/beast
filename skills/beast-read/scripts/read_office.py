@@ -299,12 +299,48 @@ class Web:
 
 
 class Page(html.parser.HTMLParser):
-    """Builds nodes from a web page, also from one with missing end tags."""
+    """Builds nodes from a web page, also from one with missing end tags.
+
+    What never ends is read here and not by Python. Before the middle of 2025 Python searched for the end of each such tag again, up to the end of
+    the page, which takes hours if there are thousands. Since then it leaves out the rest of the page without a word."""
 
     def __init__(self, crossed=()):
         super().__init__(convert_charrefs=True)
         self.root, self.every, self.remarks, self.crossed = Node("body"), [], 0, crossed
         self.stack = [self.root]
+
+    def read(self, text):
+        at = text.rfind(">") + 1  # Behind the last one no tag is whole. Only a remark that begins there still hides the rest
+        loose, sign, hidden = text[at:].partition("<!--")
+        self.sections = text.rfind("]]>")
+        self.feed(text[:at] + loose.replace("<", "&lt;") + sign + hidden)
+        self.close()
+
+    def whole(self, i, k):
+        """The end of a tag. With a quote in it that never ends, it is text up to the next >."""
+        if k < 0:
+            k = self.rawdata.find(">", i) + 1 or len(self.rawdata)
+            self.handle_data(html.unescape(self.rawdata[i:k]))
+        return k
+
+    def parse_starttag(self, i):
+        return self.whole(i, super().parse_starttag(i))
+
+    def parse_endtag(self, i):
+        return self.whole(i, super().parse_endtag(i))
+
+    def parse_comment(self, i, report=1):
+        k = super().parse_comment(i, report)
+        if k < 0:  # As in a browser, it hides the rest
+            self.handle_comment("")
+        return k if k >= 0 else len(self.rawdata)
+
+    def parse_html_declaration(self, i):
+        if not self.rawdata.startswith("<![", i):
+            return super().parse_html_declaration(i)
+        self.handle_comment("")
+        end = "]]>" if self.rawdata[i:i + 9].upper() == "<![CDATA[" and i < self.sections else ">"
+        return self.rawdata.find(end, i) + len(end)
 
     def handle_starttag(self, tag, attrs):
         what, stop = ENDS.get(tag) or ({"p"} if tag in BLOCK else set(), {"td", "th", "table"})
@@ -360,8 +396,7 @@ def web(text, out):
     words, css, crossed = Web(out).words, "", ()
     for _ in range(2):  # Rules can stand behind what they cross out, so then the page is read once more
         page = Page(crossed)
-        page.feed(text)
-        page.close()
+        page.read(text)
         css = "".join(words(n.kids) for n in page.every if n.tag == "style")
         crossed = hiding(css, CROSSED)
         if not crossed:

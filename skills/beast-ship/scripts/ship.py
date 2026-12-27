@@ -334,7 +334,8 @@ def versions(top, look):
         m = re.search(pattern, read_text(Path(top) / name) or "", re.M)
         if m:
             got[name] = m.group(1)
-    for row in (git("grep", "--no-color", "-nIE", r"^\s*(__version__|VERSION|version)\s*=\s*[\"'][0-9]+\.[0-9]|<(Assembly)?Version>[0-9]|Assembly(File)?Version\(\"[0-9]", "--", "*.py", "*.cs", "*.csproj", "*.props", "*.go", "*.rb", "*.js", "*.ts",
+    # Git on a Mac does not know \s
+    for row in (git("grep", "--no-color", "-nIE", r"^[[:space:]]*(__version__|VERSION|version)[[:space:]]*=[[:space:]]*[\"'][0-9]+\.[0-9]|<(Assembly)?Version>[0-9]|Assembly(File)?Version\(\"[0-9]", "--", "*.py", "*.cs", "*.csproj", "*.props", "*.go", "*.rb", "*.js", "*.ts",
                     ":(exclude)*test*", cwd=top) or "").splitlines()[:12]:
         m = re.match(r"(.+?):\d+:.*?[\"'>](\d+\.\d+[\w.+-]*)", row)
         if m and m.group(1) not in got:

@@ -534,6 +534,16 @@ class Check(Repo):
         self.assertIn("1.4.2 in kiosk/__init__.py", out)
         self.assertIn("the version numbers do not agree", out)
 
+    def test_git_is_asked_in_words_that_it_knows_on_a_mac(self):
+        """There \\s, \\w, \\d and \\b mean nothing to `git grep`, which then finds nothing and says nothing."""
+        self.write("app.py", "x = 2\n")
+        with mock.patch.object(ship, "git", wraps=ship.git) as asked:
+            self.ship("check")
+        wanted = [[str(a) for a in call.args] for call in asked.call_args_list if "grep" in call.args]
+        self.assertTrue(wanted)
+        for words in wanted:
+            self.assertNotRegex(" ".join(words), r"\\[swdbSWDB]")
+
     def test_the_rules_and_the_template_of_the_project_are_named(self):
         self.write("app.py", "x = 2\n")
         self.assertNotIn("RULES", self.ship("check"))
