@@ -10,7 +10,7 @@ sys.dont_write_bytecode = True
 import argparse, datetime, hashlib, json, locale, os, re, shlex, shutil, signal, subprocess, tempfile, time
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import SKIP_DIRS, changed_files, clean, clip, decode, find_base, git, kind_of, mask, root, setup, slash, start
+from shared import SKIP_DIRS, changed_files, clean, clip, decode, find_base, git, kind_of, mask, patient, root, setup, slash, start, turn
 
 HOME = Path(os.path.expanduser("~")) / ".beast" / "proof"
 KEEP = 60            # results kept for each project
@@ -468,7 +468,7 @@ def place(folder):
 def records(where):
     out = []
     try:
-        for line in (where / "log.jsonl").read_text(encoding="utf-8").splitlines():
+        for line in patient(lambda: (where / "log.jsonl").read_text(encoding="utf-8")).splitlines():
             try:
                 row = json.loads(line)
             except ValueError:
@@ -482,16 +482,10 @@ def records(where):
 
 def keep(where, row, text):
     """Save the result. A fault here is reported and never hides the result itself."""
-    text, lock = mask(clean(text))[-4_000_000:], where / "lock"
+    text = mask(clean(text))[-4_000_000:]
     try:
         where.mkdir(parents=True, exist_ok=True)
-        for _ in range(500):  # Checks that end at the same time wait for each other, but not for a lock that a crash has left behind
-            try:
-                lock.touch(exist_ok=False)
-                break
-            except FileExistsError:
-                time.sleep(0.02)
-        try:
+        with turn(where / "lock"):
             rows = records(where)
             row["id"] = "P" + str(max([int(r["id"][1:]) for r in rows if re.fullmatch(r"P\d+", str(r.get("id")))] or [0]) + 1)
             (where / (row["id"] + ".txt")).write_text(text, encoding="utf-8", errors="replace")
@@ -502,9 +496,7 @@ def keep(where, row, text):
                     pass
             fresh = where / "log.tmp"
             fresh.write_text("".join(json.dumps(r) + "\n" for r in rows[-KEEP + 1:] + [row]), encoding="utf-8")
-            os.replace(fresh, where / "log.jsonl")
-        finally:
-            lock.unlink(missing_ok=True)
+            patient(lambda: os.replace(fresh, where / "log.jsonl"))
         return row["id"], where / (row["id"] + ".txt")
     except OSError as e:
         print(f"(The result could not be saved: {e.strerror or e})")

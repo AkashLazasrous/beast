@@ -11,10 +11,10 @@ import FILE          show what a memory list of another assistant would add. --w
 """
 import sys
 sys.dont_write_bytecode = True
-import argparse, collections, contextlib, datetime, functools, hashlib, io, json, math, os, re, time, types, unicodedata, zipfile, zlib
+import argparse, collections, contextlib, datetime, functools, hashlib, io, json, math, os, re, types, unicodedata, zipfile, zlib
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import HARMLESS, NAMED, clean, clip, decode, git, root, secrets, setup, slash, start
+from shared import HARMLESS, NAMED, clean, clip, decode, git, patient, root, secrets, setup, slash, start, turn
 
 HOME = Path(os.path.expanduser("~"))
 CONFIG = Path(os.environ.get("CLAUDE_CONFIG_DIR") or HOME / ".claude")
@@ -763,34 +763,19 @@ def cmd_last(a):
 # ---------- kept notes ----------
 
 PARTS = {"the goal": r"\bgoal|\baim", "the state": r"\bstate|\bstatus", "decisions": r"\bdeci[ds]", "failed tries": r"\bfail|\btried", "the next step": r"\bnext"}
-read_kept = lambda path: (decode(path.read_bytes())[0] or "").replace("\r\n", "\n") if path.is_file() else ""
+read_kept = lambda path: (decode(patient(path.read_bytes))[0] or "").replace("\r\n", "\n") if path.is_file() else ""
 
 
-@contextlib.contextmanager
-def turn(path):
-    """Programs that change this file at the same moment wait for each other, but not for a lock that a crash has left behind."""
+def lock_for(path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    lock = path.with_name(path.name + ".lock")
-    for n in range(500):
-        try:
-            lock.touch(exist_ok=False)
-            break
-        except OSError as e:
-            if not isinstance(e, FileExistsError) and (os.name != "nt" or n > 20):  # Windows also refuses a file that is just being deleted
-                raise
-            time.sleep(.02)
-    try:
-        yield
-    finally:
-        with contextlib.suppress(OSError):  # On Windows another program may hold the file for a moment
-            lock.unlink()
+    return path.with_name(path.name + ".lock")
 
 
 def save(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     fresh = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     fresh.write_text(text, encoding="utf-8", errors="replace")
-    os.replace(fresh, path)
+    patient(lambda: os.replace(fresh, path))
 
 
 def cmd_note(a):
@@ -801,7 +786,7 @@ def cmd_note(a):
         print("Not kept: " + ("there is no text" if not text else "it holds a secret, " + ", ".join(bad) if bad else f"it has {size} words, and 400 are allowed"))
         return 1
     branch, commit = ((git(*args, cwd=folder) or "").strip() for args in (("branch", "--show-current"), ("rev-parse", "--verify", "--quiet", "HEAD")))
-    with turn(place(folder) / "N"):
+    with turn(lock_for(place(folder) / "N")):
         number = 1 + max([int(p.stem[1:]) for p in place(folder).glob("N*.md") if p.stem[1:].isdigit()], default=0)
         path = place(folder) / f"N{number}.md"
         save(path, f"date: {NOW.isoformat(timespec='seconds')}\nbranch: {branch}\ncommit: {commit}\n\n{text}\n")
@@ -960,7 +945,7 @@ def cmd_import(a):
         print(ASK)
         return 2
     file, (parts, notes) = place((root() or Path.cwd()).resolve()) / "imported.md", ([], []) if a.undo else read_list(a.file)
-    with turn(file) if a.undo or a.write else contextlib.nullcontext():
+    with turn(lock_for(file)) if a.undo or a.write else contextlib.nullcontext():
         code = change_kept(a, file, parts)
     for note in notes:
         print(note)

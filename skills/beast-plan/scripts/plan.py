@@ -11,10 +11,10 @@ findings PLAN FILE           check what the readers found (JSON), and remember w
 """
 import sys
 sys.dont_write_bytecode = True
-import argparse, bisect, contextlib, datetime, functools, graphlib, hashlib, itertools, json, os, re, shutil, time
+import argparse, bisect, contextlib, datetime, functools, graphlib, hashlib, itertools, json, os, re, shutil
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import clean, clip, decode, mask, piped, read_text, root, setup, slash, start
+from shared import clean, clip, decode, mask, patient, piped, read_text, root, setup, slash, start, turn
 
 BEAST = Path(os.path.expanduser("~")) / ".beast"
 LIMIT = 2_000_000  # A plan or a spec is never larger than this
@@ -56,25 +56,6 @@ def listing(title, lines, most=20):
         print(clean(mask(line)))
 
 
-@contextlib.contextmanager
-def turn(plan):
-    """Programs that change a plan or its notes at the same moment wait for each other, but not for a mark that a crash has left behind."""
-    mark = Path(os.path.realpath(plan) + ".turn")
-    for n in range(500):
-        try:
-            mark.touch(exist_ok=False)
-            break
-        except OSError as e:
-            if not isinstance(e, FileExistsError) and (os.name != "nt" or n > 20):  # Windows also refuses a file that is just being deleted
-                break  # Nothing can be written there, and the command itself says so if it has to
-            time.sleep(.02)
-    try:
-        yield
-    finally:
-        with contextlib.suppress(OSError):
-            mark.unlink()
-
-
 def write(path, data):
     """Write a file in one go, so that a crash leaves the old one. Stops with the reason if that fails."""
     fresh = path.with_name(f"{path.name}.{os.getpid()}.tmp")
@@ -83,7 +64,7 @@ def write(path, data):
         fresh.write_bytes(data)
         if path.exists():
             shutil.copymode(path, fresh)
-        os.replace(fresh, path)
+        patient(lambda: os.replace(fresh, path))
     except OSError as e:
         if fresh.exists():
             fresh.unlink()
@@ -940,7 +921,8 @@ def main():
         elif name == "findings":
             s.add_argument("file", help="JSON file with the answers of the readers, or - for standard input")
     a = p.parse_args()
-    with turn(a.plan) if a.what in ("done", "freeze", "readers", "findings") else contextlib.nullcontext():
+    changes = a.what in ("done", "freeze", "readers", "findings")  # If nothing can be written beside the plan, the command itself says so
+    with turn(Path(os.path.realpath(a.plan) + ".turn"), needed=False) if changes else contextlib.nullcontext():
         return commands[a.what](a)
 
 

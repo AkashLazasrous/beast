@@ -16,7 +16,7 @@ from urllib.parse import unquote, urljoin
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
 import read_office as office
 from read_office import BAD, CHANGES, HIDDEN, Item, Node, Raw, Refused, Web, area, esc, fenced, letters, one_line, size, table, unpack
-from shared import ANSI, clip, decode, mask, setup, slash, start
+from shared import ANSI, clip, decode, mask, patient, setup, slash, start
 
 # Bytes of a file, of one entry of an archive and of all, entries that are opened, archives inside archives
 BIG, ONE, ALL, MOST, DEEP = 400_000_000, 32_000_000, 128_000_000, 300, 3
@@ -773,7 +773,7 @@ def save(text, target, source, force):
     fresh = target.with_name(target.name + f".{os.getpid()}.tmp")
     try:
         fresh.write_bytes((text + "\n").encode("utf-8", "replace"))
-        os.replace(fresh, target)
+        patient(lambda: os.replace(fresh, target))
     finally:
         if fresh.exists():
             fresh.unlink()

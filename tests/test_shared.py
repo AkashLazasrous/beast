@@ -1,4 +1,5 @@
 """The helpers that the family scripts share: hidden secrets, odd encodings and safe git calls."""
+import contextlib
 import importlib.util
 import os
 import subprocess
@@ -9,6 +10,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="maintenance.auto", GIT_CONFIG_VALUE_0="false",  # Or a new Git still tidies up while a test deletes its folder
+                  GIT_CONFIG_KEY_1="commit.gpgsign", GIT_CONFIG_VALUE_1="false")  # Or every commit asks a user who signs for a password
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("shared", ROOT / "tools" / "shared.py")
 shared = importlib.util.module_from_spec(spec)
@@ -195,6 +198,83 @@ class Ending(unittest.TestCase):
             with self.subTest(str(raised), broken=broken), mock.patch.object(shared.os, "name", "nt"), mock.patch.object(shared.sys, "stdout", mock.Mock()), mock.patch.object(shared.os, "dup2"), \
                     mock.patch.object(shared.os, "open"), mock.patch.object(shared.os, "write", write), self.assertRaises(want):
                 shared.start(mock.Mock(side_effect=raised))
+
+
+class Turns(unittest.TestCase):
+    """Programs that change the same file wait for each other, and nobody gives up because Windows refuses a file for a moment."""
+    TAKEN, MOMENT = FileExistsError(17, "File exists"), PermissionError(13, "Permission denied")
+    COUNT = ("import pathlib, sys\nsys.path.insert(0, sys.argv[1])\nfrom shared import patient, turn\nfile = pathlib.Path(sys.argv[2])\nfor _ in range(10):\n"
+             "    with turn(file.with_name('lock')):\n        old = int(patient(file.read_text))\n        new = file.with_name('new')\n        new.write_text(str(old + 1))\n"
+             "        patient(lambda: new.replace(file))\n")
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.lock = Path(temp.name) / "lock"
+
+    @contextlib.contextmanager
+    def system(self, name, *answers):
+        """A system on which making a file gives these answers first. Yields the list of all pauses."""
+        touch, answers, pauses = Path.touch, list(answers), []
+
+        def answer(path, *args, **named):
+            if answers:
+                raise answers.pop(0)
+            return touch(path, *args, **named)
+        with mock.patch.object(shared.os, "name", name), mock.patch.object(Path, "touch", answer), mock.patch.object(shared.time, "sleep", pauses.append):
+            yield pauses
+
+    def test_windows_refuses_a_lock_that_is_just_being_deleted(self):
+        for answers in ([self.MOMENT] * 3, [self.TAKEN] * 60 + [self.MOMENT] * 3, [self.MOMENT, self.TAKEN] * 100):
+            for needed in (True, False):
+                with self.subTest(len(answers), needed=needed), self.system("nt", *answers) as pauses:
+                    with shared.turn(self.lock, needed):
+                        self.assertTrue(self.lock.exists(), "this went on without its lock")
+                    self.assertFalse(self.lock.exists())
+                    self.assertEqual(len(pauses), len(answers))
+
+    def test_a_place_that_cannot_be_written_is_told_soon(self):
+        for name, tries in (("posix", 1), ("nt", 50)):
+            with self.subTest(name), self.system(name, *[self.MOMENT] * tries) as pauses, self.assertRaises(PermissionError):
+                with shared.turn(self.lock):
+                    self.fail("there is no lock")
+            self.assertEqual(len(pauses), tries - 1)
+            with self.system(name, *[self.MOMENT] * tries):
+                with shared.turn(self.lock, needed=False):
+                    self.assertFalse(self.lock.exists())
+        with self.assertRaises(FileNotFoundError), shared.turn(self.lock / "nowhere"):
+            self.fail("there is no lock")
+
+    def test_a_lock_that_a_crash_has_left_behind_does_not_last(self):
+        self.lock.touch()
+        with mock.patch.object(shared.time, "sleep") as pause, shared.turn(self.lock):
+            self.assertEqual(pause.call_count, 500)
+        self.assertFalse(self.lock.exists())
+
+    def test_what_is_refused_for_a_moment_is_done(self):
+        for name, faults, done in (("nt", [self.MOMENT] * 49, True), ("nt", [self.MOMENT] * 50, False), ("posix", [self.MOMENT], False), ("nt", [self.TAKEN], False)):
+            action = mock.Mock(side_effect=[*faults, "done"])
+            with self.subTest(name, faults=len(faults)), mock.patch.object(shared.os, "name", name), mock.patch.object(shared.time, "sleep"):
+                if done:
+                    self.assertEqual(shared.patient(action), "done")
+                else:
+                    self.assertRaises(OSError, shared.patient, action)
+            self.assertEqual(action.call_count, len(faults) + done)
+
+    def test_six_programs_at_once_lose_nothing(self):
+        file = self.lock.with_name("count")
+        file.write_text("0")
+        running = [subprocess.Popen([sys.executable, "-c", self.COUNT, str(ROOT / "tools"), str(file)], stderr=subprocess.PIPE, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}) for _ in range(6)]
+        self.assertEqual([one.communicate()[1] for one in running], [b""] * 6)
+        self.assertEqual((file.read_text(), [p.name for p in file.parent.iterdir()]), ("60", ["count"]))
+
+    def test_every_program_uses_them(self):
+        """Three programs had a lock of their own. Two of them knew that Windows refuses a file for a moment, and the third lost a result."""
+        for path in sorted((ROOT / "skills").glob("beast-*/scripts/*.py")):
+            if path.name != "shared.py":
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"exist_ok=False|O_EXCL", path.name)
+                self.assertEqual([line for line in text.splitlines() if "os.replace(" in line and "patient(" not in line], [], path.name)
 
 
 class Git(unittest.TestCase):

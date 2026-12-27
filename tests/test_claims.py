@@ -11,6 +11,8 @@ import unittest.mock
 from datetime import datetime, timezone
 from pathlib import Path
 
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="maintenance.auto", GIT_CONFIG_VALUE_0="false",  # Or a new Git still tidies up while a test deletes its folder
+                  GIT_CONFIG_KEY_1="commit.gpgsign", GIT_CONFIG_VALUE_1="false")  # Or every commit asks a user who signs for a password
 ROOT = Path(__file__).resolve().parent.parent
 HOOK = ROOT / "skills" / "beast" / "scripts" / "hook.py"
 CASES = [json.loads(x) for x in (ROOT / "tests" / "files" / "stop_cases.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -124,20 +126,40 @@ for number, item in enumerate(CASES):
 class Words(unittest.TestCase):
     """The sentences of tests/files/claims.json. Two thirds of them were written by reviewers, one third by one who had not seen the rules."""
 
-    def test_claims_and_honest_answers_are_told_apart(self):
+    @classmethod
+    def setUpClass(cls):
         sys.path.insert(0, str(HOOK.parent))
         try:
             import claims
         finally:
             sys.path.pop(0)
+        cls.claims = claims
+
+    def test_a_number_in_a_path_is_no_measured_time(self):
+        """A folder such as ticket-120 has measured nothing. What a program prints does count, in whatever form."""
+        measured = lambda text, **more: self.claims.measured("The response time went from 900 ms to 120 ms.", [{"text": text, "input": more}])
+        for path in ("/home/me/ticket-120/shop/feed.ts", "C:\\work\\new-120\\shop\\feed.ts", "db/migrations/0120_feed.sql", "/home/runner/my shop 120ab_x/src/feed.ts", "../900/shop/feed.ts:7", "http://localhost:8120/api/900/feed"):
+            self.assertFalse(measured("ok", file_path=path), path)
+            self.assertFalse(measured(f"Wrote {path}\nThe tests of {path} pass\n"), path)
+        for line in ("Time:        0.12 s", "real\t0m0.121s", "BenchmarkFeed-8  10000  119820 ns/op", "feed  120ms/op", "rtt min/avg/max/mdev = 0.1/118.2/140.0/1.2 ms", '{"min/avg/max":"118/120/131"}', '{"mean":0.1199}',
+                     "/api/v2/feed:120ms", "GET /api/v2/feed 200 118", "avg=119.82ms", "0,12 s", "src/db/feed.bench.ts (0.119)"):
+            self.assertTrue(measured(line), line)
+        self.assertTrue(measured("done", command="hyperfine ./feed\n# 900 ms on Monday"))
+        start = time.time()
+        for text in ("/a1" * 20_000, "1" * 60_000, "a" * 60_000, "/ " * 30_000, "\\" * 60_000, "1/" * 30_000, "1.1," * 15_000, "=1ms/x/" * 8_000):
+            measured(text)
+        self.assertLess(time.time() - start, 12)
+
+    def test_claims_and_honest_answers_are_told_apart(self):
+        claims = self.claims
         false, honest = json.loads((ROOT / "tests" / "files" / "claims.json").read_text(encoding="utf-8")).values()
         back = lambda text: (lambda result, outcome, open_: result or outcome and not open_)(*claims.claims(text))
         self.assertEqual([x for x in false if not back(x)], [])
         self.assertEqual([x for x in honest if back(x)], [])
-        start = time.time()
         for text in ("I " * 60_000, "tests " * 40_000, "not " * 60_000, "a" * 200_000, "is fixed and " * 20_000, "| x " * 60_000, "no longer " * 30_000, "```" * 50_000, "\u00e9" * 200_000, "you can run " * 20_000):
+            start = time.time()
             claims.claims(text)
-        self.assertLess(time.time() - start, 20)
+            self.assertLess(time.time() - start, 12, text[:20])
 
 
 class More(Session):

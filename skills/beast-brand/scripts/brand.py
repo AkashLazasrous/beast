@@ -13,7 +13,7 @@ import argparse, bisect, collections, colorsys, contextlib, difflib, functools, 
 from pathlib import Path
 from urllib.parse import unquote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import GENERATED, SKIP_DIRS, clean, decode, git, kind_of, mask, piped, read_text, root, setup, slash, start
+from shared import GENERATED, SKIP_DIRS, clean, decode, git, kind_of, mask, patient, piped, read_text, root, setup, slash, start
 
 NAMED = dict(re.findall(r"(\w+) (\w+)", """
 aliceblue f0f8ff antiquewhite faebd7 aqua 00ffff aquamarine 7fffd4 azure f0ffff beige f5f5dc bisque ffe4c4 black 000000 blanchedalmond ffebcd blue 0000ff
@@ -833,7 +833,7 @@ def save(page, text):
             return "Its encoding cannot be kept"
         fresh.write_bytes(text.encode(encoding))
         shutil.copymode(target, fresh)
-        os.replace(fresh, target)
+        patient(lambda: os.replace(fresh, target))
         return ""
     except UnicodeError:
         return f"Its encoding, {encoding}, has no sign for a letter of the right name"

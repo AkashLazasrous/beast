@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import MAIN_NAMES, SKIP_DIRS, clean, clip, decode, git, mask, root, setup, slash, start
+from shared import MAIN_NAMES, SKIP_DIRS, clean, clip, decode, git, mask, patient, root, setup, slash, start
 
 HOME = Path(os.path.expanduser("~")) / ".beast" / "brief"
 WORDS = 280  # for the whole brief, with its first and last line
@@ -197,7 +197,7 @@ def save(path, data):
         HOME.mkdir(parents=True, exist_ok=True, mode=0o700)
         fresh = path.with_suffix(f".{os.getpid()}.tmp")
         fresh.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8", errors="replace")
-        os.replace(fresh, path)
+        patient(lambda: os.replace(fresh, path))
     except OSError as e:
         return f"{slash(HOME)}: {e.strerror or e}"
     return ""

@@ -3,10 +3,12 @@
 The original is tools/shared.py. Skills that need it carry an identical copy in their scripts folder, so that each skill works
 on its own. Change the original, then run: python3 tools/sync.py
 """
+import contextlib
 import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 VERSION = 1
@@ -110,6 +112,38 @@ def read_text(path, limit=20_000_000):
         return decode(path.read_bytes())[0]
     except OSError:
         return None
+
+
+def patient(action):
+    """Do something with a file, and try again for a second if Windows refuses it. It does so while another program holds the file, or is just deleting it."""
+    for left in reversed(range(50 if os.name == "nt" else 1)):
+        try:
+            return action()
+        except PermissionError:
+            if not left:
+                raise
+            time.sleep(.02)
+
+
+@contextlib.contextmanager
+def turn(lock, needed=True):
+    """Programs that change the same file at the same moment wait for each other, but not for a lock that a crash has left behind.
+    Where no lock can be made, this stops with the reason, or goes on without one if it is not `needed`."""
+    for _ in range(500):
+        try:
+            patient(lambda: lock.touch(exist_ok=False))
+            break
+        except FileExistsError:
+            time.sleep(.02)
+        except OSError:
+            if needed:
+                raise
+            break
+    try:
+        yield
+    finally:
+        with contextlib.suppress(OSError):
+            patient(lock.unlink)
 
 
 # ---------- git ----------

@@ -33,7 +33,7 @@ sys.dont_write_bytecode = True
 import argparse, contextlib, difflib, hashlib, html, os, re, shlex, shutil, subprocess, tempfile
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import clean, clip, mask, piped, read_text, setup, slash, start
+from shared import clean, clip, mask, patient, piped, read_text, setup, slash, start
 import draw_check, draw_paint, draw_read
 
 OURS = re.compile(r'<svg xmlns="http://www\.w3\.org/2000/svg" id="(d[0-9a-f]{8})"[^\n]*\n<title[^\n>]*>([^\n]*)</title>\n<desc[^\n]*\n(?:<style>[^\n]*\n)?<rect[^\n]*\n([\s\S]*)\n</svg>\n?')
@@ -203,7 +203,7 @@ def cmd_make(a):
     fresh = out.with_name(f"{out.name}.{os.getpid()}.tmp")
     try:
         fresh.write_text(svg, encoding="utf-8")
-        os.replace(fresh, out)
+        patient(lambda: os.replace(fresh, out))
     except OSError as e:
         with contextlib.suppress(OSError):  # Windows refuses to look for a name that it does not allow
             fresh.unlink()

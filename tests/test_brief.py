@@ -14,6 +14,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="maintenance.auto", GIT_CONFIG_VALUE_0="false",  # Or a new Git still tidies up while a test deletes its folder
+                  GIT_CONFIG_KEY_1="commit.gpgsign", GIT_CONFIG_VALUE_1="false")  # Or every commit asks a user who signs for a password
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "skills" / "beast-brief" / "scripts" / "brief.py"
 sys.path.insert(0, str(SCRIPT.parent))

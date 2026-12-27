@@ -11,7 +11,7 @@ sys.dont_write_bytecode = True
 import argparse, datetime, hashlib, importlib.util, json, math, os, re, shlex, shutil, signal, subprocess, tempfile, time
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # With PYTHONSAFEPATH=1 Python does not look here by itself
-from shared import SKIP_DIRS, clean, clip, decode, git, kind_of, mask, read_text, root, setup, slash, start
+from shared import SKIP_DIRS, clean, clip, decode, git, kind_of, mask, patient, read_text, root, setup, slash, start
 
 HOME = Path(os.path.expanduser("~")) / ".beast" / "debug"
 SIGNALS = [getattr(signal, name) for name in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, name)]
@@ -832,10 +832,12 @@ def cmd_guess(a):
             "Confirmed means that you saw both: with this cause the fault shows, without it the fault is gone. If you saw only one of them, it is still a guess.")
     elif a.do == "clear":
         try:
-            os.replace(where / "log.jsonl", where / "log.old.jsonl")
+            patient(lambda: os.replace(where / "log.jsonl", where / "log.old.jsonl"))
             say(f"Put aside: {len(guesses)} guesses and all results, in {slash(where / 'log.old.jsonl')}")
-        except OSError:
+        except FileNotFoundError:
             say("There was nothing to clear.")
+        except OSError as e:
+            sys.exit(f"Not cleared: {slash(where / 'log.jsonl')} could not be put aside, {e.strerror or e}")
         return 0
     else:
         runs = notes(where, "repeat", "search")

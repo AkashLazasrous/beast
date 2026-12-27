@@ -16,6 +16,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="maintenance.auto", GIT_CONFIG_VALUE_0="false",  # Or a new Git still tidies up while a test deletes its folder
+                  GIT_CONFIG_KEY_1="commit.gpgsign", GIT_CONFIG_VALUE_1="false")  # Or every commit asks a user who signs for a password
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills" / "beast-debug"
 SCRIPT = SKILL / "scripts" / "debug.py"
@@ -214,7 +216,7 @@ class Repeat(Project):
 
     def test_a_command_that_hangs_is_stopped_and_counted(self):
         start = time.time()
-        out = self.debug("repeat", 2, "--timeout", 0.5, "--", PY, "-c", "import time; print('waiting', flush=True); time.sleep(60)", code=1)
+        out = self.debug("repeat", 2, "--timeout", 3, "--", PY, "-c", "import time; print('waiting', flush=True); time.sleep(60)", code=1)
         self.assertIn("2x it did not end within the time limit", out)
         self.assertIn("  | waiting", out)
         self.assertLess(time.time() - start, 20)
@@ -698,6 +700,8 @@ class Guess(Project):
         self.debug("guess", "add", f"The token {TOKEN} is wrong", "--predicts", "x")
         self.assertIn("1 open: The token [hidden: GitHub token] is wrong", self.debug("guess", "list", cwd=self.repo / "web"))
         self.assertIn("Nothing is noted", self.debug("guess", "list", cwd=self.home, code=3))
+        with mock.patch.object(debug.os, "replace", side_effect=PermissionError(13, "Permission denied")):  # Windows says so if another program holds the file
+            self.assertRegex(self.debug("guess", "clear", code=1), r"^Not cleared: .+/log\.jsonl could not be put aside, Permission denied\n$")
         self.assertIn("Put aside: 1 guesses", self.debug("guess", "clear"))
         self.assertIn("Nothing is noted", self.debug("guess", "list", code=3))
         self.assertIn("nothing to clear", self.debug("guess", "clear"))

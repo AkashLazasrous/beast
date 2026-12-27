@@ -367,14 +367,32 @@ def checks(tools, changed, judge, message=""):
     return last and (*last, passed, output, failed)
 
 
+NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+TIMED = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?(?=(?:ns|us|\u00b5s|ms|secs?|s|min|m)\b)", re.I)
+
+
+def texts(value):
+    """All that stands in the input of a tool, without the names of its fields."""
+    return " ".join(map(texts, value.values() if isinstance(value, dict) else value)) if isinstance(value, (dict, list)) else str(value)
+
+
+def numbers(text):
+    """The numbers of a text. In a path only one with a unit of time counts, because a folder such as ticket-120 has measured nothing."""
+    out = set()
+    for word in re.split(r"[\s\"'`=|;<>(){}\[\]]+", text):
+        if NUMBER.search(word):
+            path = len(re.findall(r"[/\\]+", word)) > 1 and re.search(r"(?:^|[/\\])[^\w/\\]*[^\W\d]", word)
+            out.update(float(n.replace(",", ".")) for n in (TIMED if path else NUMBER).findall(word))
+    return out
+
+
 def measured(message, tools):
     """False if the reply compares times and none of them stands anywhere in this turn, in whatever unit from nanoseconds to minutes."""
     unit = lambda u: 0.001 if u.lower().startswith(("ms", "mill")) else 60 if u.lower().startswith("m") else 1
     said = [float(n.replace(",", ".")) * unit(u) for n, u in FIGURE.findall(message)]
     if len(set(said)) < 2 or not re.search(r"\b(?:faster|quicker|slower|speed|response time|latency|duration|instead of|down (?:from|to)|before|after|time)\b", message, re.I):
         return True
-    text = " ".join(t["text"][-60_000:] + " " + json.dumps(t["input"])[:60_000] for t in tools[-60:])[-1_000_000:]
-    there = {float(n.replace(",", ".")) for n in re.findall(r"\d+(?:[.,]\d+)?", text)}
+    there = numbers(" ".join(t["text"][-60_000:] + " " + texts(t["input"])[:60_000] for t in tools[-60:])[-1_000_000:])
     return any(abs(n * k - x) <= .07 * x for x in said if x for n in there for k in (1, 1e-3, 1e-6, 1e-9, 60))
 
 

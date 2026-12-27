@@ -9,6 +9,8 @@ import time
 import unittest
 from pathlib import Path
 
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="maintenance.auto", GIT_CONFIG_VALUE_0="false",  # Or a new Git still tidies up while a test deletes its folder
+                  GIT_CONFIG_KEY_1="commit.gpgsign", GIT_CONFIG_VALUE_1="false")  # Or every commit asks a user who signs for a password
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "beast" / "scripts"
 PUT_FIRST = "Put the environment first in status messages"

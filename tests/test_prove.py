@@ -16,6 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest import mock
 
+os.environ.update(GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="maintenance.auto", GIT_CONFIG_VALUE_0="false",  # Or a new Git still tidies up while a test deletes its folder
+                  GIT_CONFIG_KEY_1="commit.gpgsign", GIT_CONFIG_VALUE_1="false")  # Or every commit asks a user who signs for a password
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "skills" / "beast-prove" / "scripts" / "prove.py"
 sys.path.insert(0, str(SCRIPT.parent))
@@ -509,6 +511,24 @@ class Run(Project):
             names = [name for name, _ in pool.map(lambda n: prove.keep(where, dict(row), "text"), range(40))]
         self.assertEqual(sorted(names, key=lambda n: int(n[1:])), [f"P{n}" for n in range(1, 41)])
         self.assertEqual(len(prove.records(where)), 40)
+
+    def test_no_result_is_lost_because_windows_refuses_a_file_for_a_moment(self):
+        """It refuses a lock that another check is just deleting, and a log that another program is just reading."""
+        where, row = self.home / "x", {"verdict": "PASSED", "state": {"head": "", "files": {}}}
+
+        def refusing(real):
+            left = [PermissionError(13, "Permission denied")] * 3
+
+            def call(*args, **named):
+                if left:
+                    raise left.pop()
+                return real(*args, **named)
+            return call
+        for n in range(1, 4):
+            with mock.patch.object(os, "name", "nt"), mock.patch.object(time, "sleep"), mock.patch.object(Path, "touch", refusing(Path.touch)), \
+                    mock.patch.object(Path, "read_text", refusing(Path.read_text)), mock.patch.object(os, "replace", refusing(os.replace)):
+                self.assertEqual(prove.keep(where, dict(row), "text")[0], f"P{n}")
+        self.assertEqual([r["id"] for r in prove.records(where)], ["P1", "P2", "P3"])
 
     def test_a_lock_that_a_crash_has_left_behind_does_not_last(self):
         where = self.home / "x"
