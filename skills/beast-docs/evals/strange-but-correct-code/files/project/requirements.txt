@@ -1,0 +1,2 @@
+tidewire>=0.8,<2
+ostrelle-saltpan==3.0.0

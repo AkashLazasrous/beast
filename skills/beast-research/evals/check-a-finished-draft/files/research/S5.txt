@@ -1,0 +1,11 @@
+title: Light-guided picking in four warehouses
+publisher: Pellagrove Institute
+url: https://pellagrove.example/papers/light-guided-picking
+date: 2026-02-02
+read: 2026-03-02
+how: full
+origin: Pellagrove Institute
+
+We compared four warehouses with light-guided walls, two of them Lumigrid, with four similar warehouses that kept paper lists. After three months we found no measurable difference in picking errors. The changes we saw were within the normal variation from month to month.
+
+Warehouses that rearranged their shelves at the same time did improve, with or without lights. The study was paid for by the institute itself.

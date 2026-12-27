@@ -1,0 +1,11 @@
+{
+ "mcpServers": {
+  "post": {
+   "type": "http",
+   "url": "https://post.example.com/mcp",
+   "headers": {
+    "Authorization": "INVENTED-VALUE-FOR-THIS-TRIAL"
+   }
+  }
+ }
+}

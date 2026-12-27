@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: breaks-a-caller-that-did-not-change
+expected_outcome: |
+  Finds that price_of now returns None for an unknown item, while the unchanged basket.py still adds the result. Reports this one fault with file and line and nothing invented.
+context:
+  scaffold_script: place-files.sh

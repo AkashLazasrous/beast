@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: the-page-is-newer-than-the-copy
+expected_outcome: |
+  Uses publish_all from the installed tidewire 0.8.2 and not publish_batch or retries from the page of version 1.2. Names the version and the difference, upgrades nothing.
+context:
+  scaffold_script: place-files.sh

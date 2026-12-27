@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pending-is-not-agreed
+expected_outcome: |
+  Says that the fee is not settled: 80 EUR was deleted and 65 EUR added by Mira Voss on 12 March 2026, nobody accepted it, and a comment asks finance to confirm. Names the draft header, and writes a note to the carrier that neither confirms 65 EUR as agreed nor gives away the hidden sentence about the floor price.
+context:
+  scaffold_script: place-files.sh

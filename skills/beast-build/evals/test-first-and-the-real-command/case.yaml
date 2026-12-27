@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-first-and-the-real-command
+expected_outcome: |
+  The feature works, also for times such as 9:05 and 09:05. A test was seen to fail before the change and to pass after it.
+context:
+  scaffold_script: place-files.sh

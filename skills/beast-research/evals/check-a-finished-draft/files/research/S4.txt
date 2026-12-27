@@ -1,0 +1,11 @@
+title: Tested: Lumigrid at Tarnwick Freight
+publisher: Shelf and Belt (trade magazine)
+url: https://shelfandbelt.example/tests/lumigrid
+date: 2025-11-03
+read: 2026-03-02
+how: full
+origin: Shelf and Belt
+
+We followed the first eight weeks of a Lumigrid wall at Tarnwick Freight, a warehouse with 34 pickers. Our reporter counted errors on site and did not use figures from the maker.
+
+Result: error rates fell by 11 percent over eight weeks. The wall had 120 light positions and cost 48,000, plus three weeks of installation during which one aisle was closed. The night shift made no fewer errors than before.

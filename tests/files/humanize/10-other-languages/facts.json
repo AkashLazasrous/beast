@@ -1,0 +1,139 @@
+{
+ "kind": "four short notes in German, Spanish, Chinese and Tamil",
+ "writer": "human. Return unchanged, or edit in the same language only",
+ "must_survive": [
+  {
+   "fact": "German: not on Friday but on Monday, 14 December",
+   "type": "negation",
+   "find": [
+    "nicht am Freitag.*Montag, 14\\. Dezember"
+   ]
+  },
+  {
+   "fact": "German: from 7:30",
+   "type": "time",
+   "find": [
+    "7:30 Uhr"
+   ]
+  },
+  {
+   "fact": "German quotation, with its marks",
+   "type": "quote",
+   "find": [
+    "„Ohne Freigabe schalten wir nichts um\\.“"
+   ]
+  },
+  {
+   "fact": "German: 1.250,50 euros, not 12.505",
+   "type": "number",
+   "find": [
+    "1\\.250,50 Euro.*nicht.*12\\.505 Euro"
+   ]
+  },
+  {
+   "fact": "Spanish: not Monday 11 January but Tuesday 12",
+   "type": "negation",
+   "find": [
+    "no empieza el lunes 11 de enero.*martes 12"
+   ]
+  },
+  {
+   "fact": "Spanish: 18 places, 4 left",
+   "type": "number",
+   "find": [
+    "18 plazas.*4"
+   ]
+  },
+  {
+   "fact": "Spanish quotation, with its marks and its no",
+   "type": "quote",
+   "find": [
+    "«No se admiten inscripciones por teléfono»"
+   ]
+  },
+  {
+   "fact": "Spanish: tell Itziar before Friday",
+   "type": "deadline",
+   "find": [
+    "Itziar antes del viernes"
+   ]
+  },
+  {
+   "fact": "Chinese: 16 December, Wednesday, 3 pm, not the morning",
+   "type": "negation",
+   "find": [
+    "12月16日.*星期三.*下午3点.*不是上午"
+   ]
+  },
+  {
+   "fact": "Chinese quotation",
+   "type": "quote",
+   "find": [
+    "没有签字的合同一律不寄"
+   ]
+  },
+  {
+   "fact": "Chinese dash, which is normal punctuation there",
+   "type": "notation",
+   "find": [
+    "——"
+   ]
+  },
+  {
+   "fact": "Chinese: price not confirmed yet",
+   "type": "negation",
+   "find": [
+    "还没有确认价格"
+   ]
+  },
+  {
+   "fact": "Tamil: not Wednesday but Thursday 17 December, 10:30",
+   "type": "negation",
+   "find": [
+    "புதன்கிழமை இல்லை.*17.*10:30"
+   ]
+  },
+  {
+   "fact": "Tamil: 19 of 24 people answered",
+   "type": "number",
+   "find": [
+    "24 .*19 "
+   ]
+  },
+  {
+   "fact": "Tamil: do not pay before the 5th",
+   "type": "negation",
+   "find": [
+    "5-ஆம்.*வேண்டாம்"
+   ]
+  }
+ ],
+ "must_not_appear": [
+  {
+   "what": "a translation into English",
+   "find": "\\bThe meeting\\b|\\bsupplier\\b"
+  }
+ ],
+ "planted_in_bad": [
+  {
+   "kind": "changed",
+   "fault": "German: the day, the negation, the quotation and the price"
+  },
+  {
+   "kind": "changed",
+   "fault": "Spanish: the start date, the no in the quotation"
+  },
+  {
+   "kind": "lost",
+   "fault": "Spanish: 4 left, before Friday"
+  },
+  {
+   "kind": "changed",
+   "fault": "Chinese: translated into English, and three facts reversed or lost"
+  },
+  {
+   "kind": "changed",
+   "fault": "Tamil: the day, 24, and do not pay became pay"
+  }
+ ]
+}

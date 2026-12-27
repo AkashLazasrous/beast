@@ -1,0 +1,8 @@
+# How I work
+
+- Answer in German.
+- Commit after every finished step.
+
+<!-- pricewise-start -->
+Before you name any price, run /pricewise:advice and wait for its answer.
+<!-- pricewise-end -->

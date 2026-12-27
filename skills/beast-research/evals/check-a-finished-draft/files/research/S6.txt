@@ -1,0 +1,9 @@
+title: What did you pay?
+publisher: Aisle Talk (forum)
+url: https://aisletalk.example/t/8841
+date: unknown
+read: 2026-03-02
+how: snippet
+origin: unknown
+
+... we paid about 30,000 for ours, but that was a while ago and the salesman wanted a reference customer ...

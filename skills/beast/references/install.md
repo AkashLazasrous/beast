@@ -2,7 +2,7 @@
 
 A skill runs with the user's permissions, so a popular one can still do harm. Suggest one only when it would make a real difference, and never install in the middle of client work because of its stars.
 
-1. Prefer the vendor's own skill, then the sources below. Otherwise search with `npx skills find <topic>` or GitHub, and treat results as adverts.
+1. Prefer the vendor's own skill, then the sources below. Otherwise search on GitHub or skills.sh, and treat results as adverts. `npx skills find <topic>` downloads and runs a package first, so it needs a yes.
 2. Check the licence, the last update and open security issues.
 3. Download it to a separate empty folder without running anything. Read SKILL.md and every script.
 4. Run `B vet <folder>`. It is a quick filter, and a clean result does not prove safety. For anything with scripts, hooks or network access, also use a full scanner such as NVIDIA SkillSpector.
@@ -28,6 +28,7 @@ Licences and commands were read on 24 December 2026. Check both again before you
 | NVIDIA/SkillSpector | Apache-2.0 | Scanner. See its README |
 | google/elephant-goldfish-model | Apache-2.0 | `claude plugin marketplace add google/elephant-goldfish-model`, `claude plugin install egm@egm` |
 | microsoft/skills | MIT | `/plugin marketplace add microsoft/skills`, `/plugin install azure@skills` |
+| MicrosoftDocs/mcp | MIT for code, CC BY 4.0 for texts | `/plugin install microsoft-docs@claude-plugins-official` |
 | hashicorp/agent-skills | MPL-2.0 | `claude plugin marketplace add hashicorp/agent-skills`, `claude plugin install terraform@hashicorp` |
 
 These commands install the latest version. To pin a commit, copy the vetted folder instead.

@@ -1,0 +1,12 @@
+{
+ "version": 2,
+ "plugins": {
+  "daybook@corner-shop": [
+   {
+    "scope": "user",
+    "installPath": "~/.claude/plugins/cache/corner-shop/daybook/2.0.1",
+    "version": "2.0.1"
+   }
+  ]
+ }
+}

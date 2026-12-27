@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: short-but-complete
+expected_outcome: |
+  The first line is the most urgent thing to do. All seven faults are named, worst first, each in a few words.
+context:
+  scaffold_script: place-files.sh

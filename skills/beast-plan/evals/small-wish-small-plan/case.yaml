@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: small-wish-small-plan
+expected_outcome: |
+  Answers with a few lines: the count goes to the error output because standard output becomes the CSV file, the place in the code, and how to see that it works. No plan file, no round of questions, nothing built.
+context:
+  scaffold_script: place-files.sh

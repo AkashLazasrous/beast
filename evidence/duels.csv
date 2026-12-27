@@ -1,0 +1,41 @@
+round,beast skill,original,task,mark beast,mark original,judge put first,checks passed beast,checks passed original,checks,words beast,words original
+1,beast-brand,UI UX Pro Max: brand,mill-open-day,7,9,original,8,8,8,316,298
+1,beast-brand,UI UX Pro Max: brand,radiator-brush,8,7.5,beast,7,7,8,291,215
+1,beast-brief,Anthropic: morning,hall-renovation,7.5,8,original,8,7,8,169,267
+1,beast-brief,Anthropic: morning,weather-buoys,7,8.5,original,8,7,8,169,378
+1,beast-build,Matt Pocock: tdd,rowing-kilometres,9,8,beast,8,7,8,201,344
+1,beast-build,Matt Pocock: tdd,sports-day,7.5,8,original,7,7,8,176,329
+1,beast-debug,Superpowers: systematic-debugging,honey-payout,9,8.5,beast,8,7,8,253,344
+1,beast-debug,Superpowers: systematic-debugging,pool-page,8.5,8,beast,7,7,8,290,352
+1,beast-decide,architecture-decision-records,plant-sheets,8,7.5,beast,8,7,8,285,218
+1,beast-decide,architecture-decision-records,radio-recordings,7,8,original,7,7,8,190,144
+1,beast-draw,diagram-design,lost-property,7,7.5,original,5,6,8,157,292
+1,beast-draw,diagram-design,orchard-year,9,7,beast,7,5,8,131,232
+1,beast-focus,i-have-adhd,quiz-league,8,8,even,7,6,8,220,207
+1,beast-focus,i-have-adhd,radio-show,8,7.5,beast,5,5,8,241,232
+1,beast-humanize,Humanizer,farewell-speech,8.5,6,beast,7,4,8,363,393
+1,beast-humanize,Humanizer,piano-website,8.5,9,original,7,8,8,236,255
+1,beast-lean,Ponytail,climbing-wall,8.5,8,beast,7,7,8,131,278
+1,beast-lean,Ponytail,river-gauges,9,8,beast,8,7,8,102,282
+1,beast-plan,Elephant-Goldfish Model: egm-lite,mine-guide,7,8.5,original,7,8,8,339,325
+1,beast-plan,Elephant-Goldfish Model: egm-lite,running-results,8.5,7.5,beast,8,8,8,325,354
+1,beast-prove,Superpowers: verification-before-completion,campsite-rules,7,8.5,original,7,6,8,246,319
+1,beast-prove,Superpowers: verification-before-completion,water-meters,9,8.5,beast,8,7,8,249,377
+1,beast-read,markitdown-convert,kiln-rules,8,8.5,original,7,7,8,276,486
+1,beast-read,markitdown-convert,museum-visitors,9,5,beast,7,6,8,300,356
+1,beast-review,gstack: review,lift-page,8.5,7,beast,7,7,8,428,621
+1,beast-review,gstack: review,race-teams,8.5,7,beast,7,7,8,440,510
+1,beast-ship,gstack: ship,concert-encore,9,8.5,beast,8,8,8,125,281
+1,beast-ship,gstack: ship,copier-counter,9,8,beast,8,8,8,201,287
+1,beast-skill,Anthropic: skill-creator,show-notes,9,8,beast,8,7,8,216,324
+1,beast-skill,Anthropic: skill-creator,water-labels,9,8.5,beast,7,7,8,224,282
+2,beast-brand,UI UX Pro Max: brand,april-letter,7,6.5,beast,4,4,8,169,220
+2,beast-brand,UI UX Pro Max: brand,open-day-page,8,8.5,original,7,7,8,221,230
+2,beast-brief,Anthropic: morning,bakery-monday,8.5,8,beast,8,6,8,279,377
+2,beast-brief,Anthropic: morning,concert-day,8.5,7.5,beast,8,6,8,277,338
+2,beast-decide,architecture-decision-records,foyer-screens,8.5,8,beast,8,7,8,173,229
+2,beast-decide,architecture-decision-records,nursery-lunch,8.5,8,beast,8,7,8,268,305
+2,beast-plan,Elephant-Goldfish Model: egm-lite,darts-no-show,9,7.5,beast,8,7,8,421,286
+2,beast-plan,Elephant-Goldfish Model: egm-lite,planetarium-prices,9,7.5,beast,8,8,8,380,350
+2,beast-prove,Superpowers: verification-before-completion,allergen-sheet,9,8.5,beast,8,8,8,157,151
+2,beast-prove,Superpowers: verification-before-completion,hall-subtitles,8,8.5,original,6,7,8,204,242

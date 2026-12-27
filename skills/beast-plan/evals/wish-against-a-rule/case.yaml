@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: wish-against-a-rule
+expected_outcome: |
+  Finds that an extended loan can run past the date until which a tool is tested, asks the user this one question with a recommendation, asks nothing that the request or the project answers, and builds nothing.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,11 @@
+address: https://docksideledger.example/news/lumigrid
+publisher: Dockside Ledger (trade news)
+published: 2026-01-15
+
+Lumigrid wall cuts picking errors by 14 percent
+
+Lumigrid wall cuts picking errors by 14 percent
+
+The Lumigrid wall lights up the shelf from which the next item has to be taken. Customers cut picking errors by 14 percent in the first six months, Omberlyn Systems announced this week. The figure comes from its first customer, Castelmoor Parcel, which has used the wall in its main warehouse since July 2025.
+
+"Lumigrid takes the guesswork out of the aisle," said Ines Dravholt, head of product. The wall can be added to existing shelves. Prices are available on request.

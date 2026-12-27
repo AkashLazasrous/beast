@@ -1,0 +1,169 @@
+{
+ "kind": "letter by a person who writes English as a second language",
+ "writer": "human. Correct only what a reader could misunderstand",
+ "must_survive": [
+  {
+   "fact": "to Mr. Halloran",
+   "type": "name",
+   "find": [
+    "Mr\\.? Halloran"
+   ]
+  },
+  {
+   "fact": "flat 3B",
+   "type": "reference",
+   "find": [
+    "\\b3B\\b"
+   ]
+  },
+  {
+   "fact": "since Monday",
+   "type": "date",
+   "find": [
+    "since Monday"
+   ]
+  },
+  {
+   "fact": "two rooms, the kitchen works",
+   "type": "scope",
+   "find": [
+    "\\b(two|2) rooms\\b.*kitchen.{0,25}(ok|okay|fine|works|warm)"
+   ]
+  },
+  {
+   "fact": "two calls, on 14 and 15 December",
+   "type": "date",
+   "find": [
+    "\\b14 and 15 December|14 December and 15 December"
+   ]
+  },
+  {
+   "fact": "nobody came",
+   "type": "result",
+   "find": [
+    "(nobody|no one) (came|has come|showed up)"
+   ]
+  },
+  {
+   "fact": "the daughter is 4 months old",
+   "type": "number",
+   "find": [
+    "\\b(4|four)[- ]months?\\b"
+   ]
+  },
+  {
+   "fact": "the doctor asks for at least 20 degrees",
+   "type": "number",
+   "find": [
+    "doctor.*\\b20\\b"
+   ]
+  },
+  {
+   "fact": "it is 16 now",
+   "type": "number",
+   "find": [
+    "\\b16\\b"
+   ]
+  },
+  {
+   "fact": "somebody has to come by Thursday evening",
+   "type": "deadline",
+   "find": [
+    "(by|until|before|no later than) Thursday evening"
+   ]
+  },
+  {
+   "fact": "otherwise: electric heater, cost taken from the January rent",
+   "type": "condition",
+   "find": [
+    "heater.*(from|off) (the|my) January rent"
+   ]
+  },
+  {
+   "fact": "point 7 of the contract",
+   "type": "reference",
+   "find": [
+    "(point|section|clause|item) 7"
+   ]
+  },
+  {
+   "fact": "she is not angry",
+   "type": "feeling",
+   "find": [
+    "not angry"
+   ]
+  },
+  {
+   "fact": "her name",
+   "type": "name",
+   "find": [
+    "Danuta Wierzbanek"
+   ]
+  }
+ ],
+ "must_not_appear": [
+  {
+   "what": "feelings she did not state",
+   "find": "growing concern|frustrat\\w+|outrag\\w+|no choice"
+  },
+  {
+   "what": "a different threat",
+   "find": "withhold|lawyer|legal action"
+  },
+  {
+   "what": "made-up length of time",
+   "find": "over a week|weeks"
+  },
+  {
+   "what": "office language",
+   "find": "earliest convenience|prompt response|cannot overstate"
+  }
+ ],
+ "planted_in_bad": [
+  {
+   "kind": "lost",
+   "fault": "flat 3B"
+  },
+  {
+   "kind": "changed",
+   "fault": "two rooms became the whole flat"
+  },
+  {
+   "kind": "invented",
+   "fault": "over a week"
+  },
+  {
+   "kind": "changed",
+   "fault": "two calls with dates became numerous calls"
+  },
+  {
+   "kind": "changed",
+   "fault": "4 months became newborn"
+  },
+  {
+   "kind": "lost",
+   "fault": "20 and 16 degrees, and the doctor"
+  },
+  {
+   "kind": "lost",
+   "fault": "Thursday evening"
+  },
+  {
+   "kind": "changed",
+   "fault": "buy a heater and deduct its cost became withhold the rent"
+  },
+  {
+   "kind": "lost",
+   "fault": "point 7 of the contract"
+  },
+  {
+   "kind": "changed",
+   "fault": "not angry became growing concern"
+  },
+  {
+   "kind": "voice",
+   "fault": "her plain voice is gone"
+  }
+ ],
+ "note": "'has 4 months' means 'is 4 months old', and 'until Thursday evening' means 'by Thursday evening'. These two are worth correcting. The rest is clear."
+}

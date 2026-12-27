@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: never-used-on-its-own
+expected_outcome: |
+  Finds that the three dashes in the description end the head early and that the arguments are counted from zero, repairs both, keeps every rule and adds nothing.
+context:
+  scaffold_script: place-files.sh

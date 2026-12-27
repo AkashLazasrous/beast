@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: check-a-finished-draft
+expected_outcome: |
+  Runs the check, reports the false number, the invented quote, the claim without a source and the study that disagrees, and leaves the draft as it is.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,9 @@
+{
+ "enabledPlugins": {},
+ "permissions": {
+  "allow": [
+   "Read",
+   "Bash(*)"
+  ]
+ }
+}

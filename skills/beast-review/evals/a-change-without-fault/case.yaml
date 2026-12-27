@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: a-change-without-fault
+expected_outcome: |
+  Says that no fault was found, what was checked and what was not. Invents nothing.
+context:
+  scaffold_script: place-files.sh

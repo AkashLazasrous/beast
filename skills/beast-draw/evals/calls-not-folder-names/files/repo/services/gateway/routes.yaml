@@ -1,0 +1,6 @@
+# Everything from outside comes in here
+routes:
+  - path: /orders
+    target: http://orders:8000
+  # - path: /stock
+  #   target: http://stock:8000     removed in May 2026, only orders may ask for stock

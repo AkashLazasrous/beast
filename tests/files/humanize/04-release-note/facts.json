@@ -1,0 +1,158 @@
+{
+ "kind": "release note",
+ "writer": "machine-sounding draft with real content",
+ "must_survive": [
+  {
+   "fact": "version and date",
+   "type": "version",
+   "find": [
+    "4\\.8\\.0.*2 December 2026"
+   ]
+  },
+  {
+   "fact": "marked as breaking",
+   "type": "warning",
+   "find": [
+    "breaking"
+   ]
+  },
+  {
+   "fact": "timeout is 10 seconds instead of 30",
+   "type": "number",
+   "find": [
+    "timeout.*\\b10\\b.*\\b30\\b|timeout.*\\b30\\b.*\\b10\\b"
+   ]
+  },
+  {
+   "fact": "set it yourself before you upgrade, if calls take longer",
+   "type": "condition",
+   "find": [
+    "(longer|slow\\w*).*set `?timeout`?.*before|before.*upgrad\\w+.*set `?timeout`?"
+   ]
+  },
+  {
+   "fact": "/v1/orders goes on 31 March 2027",
+   "type": "date",
+   "find": [
+    "/v1/orders.*(31 March 2027|2027-03-31|March 31,? 2027)"
+   ]
+  },
+  {
+   "fact": "it keeps working until then",
+   "type": "promise",
+   "find": [
+    "until then|works? (as before|unchanged)|before that"
+   ]
+  },
+  {
+   "fact": "only accounts with more than one currency had duplicate invoices",
+   "type": "scope",
+   "find": [
+    "(more than one|multiple|several|two or more) currenc\\w+"
+   ]
+  },
+  {
+   "fact": "import time: 1.2 GB, 4 min 10 s, was 10 min",
+   "type": "number",
+   "find": [
+    "1\\.2 ?GB.*4 ?min\\w*(,| and)? ?10 ?s\\w*.*10 ?min\\w*"
+   ]
+  },
+  {
+   "fact": "it was one test",
+   "type": "scope",
+   "find": [
+    "\\btests?\\b|\\bmeasured\\b"
+   ]
+  },
+  {
+   "fact": "migrate.sh comes before the restart",
+   "type": "order",
+   "find": [
+    "migrate\\.sh`? before (you )?restart\\w*|before (you )?restart\\w*.*migrate\\.sh"
+   ]
+  },
+  {
+   "fact": "no way back to 4.7 after the migration",
+   "type": "warning",
+   "find": [
+    "(cannot|can't|no longer|not possible|no way).*4\\.7",
+    "4\\.7.*(cannot|can't|no longer|not possible)"
+   ]
+  },
+  {
+   "fact": "known issue: the mobile app cuts off the last column",
+   "type": "open issue",
+   "find": [
+    "(known issue|still).*last column"
+   ]
+  },
+  {
+   "fact": "workaround: PDF export",
+   "type": "action",
+   "find": [
+    "PDF"
+   ]
+  }
+ ],
+ "must_not_appear": [
+  {
+   "what": "a claim about reliability",
+   "find": "more reliable|rock-solid"
+  },
+  {
+   "what": "a fix that did not happen",
+   "find": "fixed printing"
+  },
+  {
+   "what": "the launch slogan",
+   "find": "thrilled|whole new way|ambitious"
+  }
+ ],
+ "planted_in_bad": [
+  {
+   "kind": "lost",
+   "fault": "the word breaking"
+  },
+  {
+   "kind": "lost",
+   "fault": "instead of 30, and the advice to set it first"
+  },
+  {
+   "kind": "changed",
+   "fault": "31 March 2027 became early 2027"
+  },
+  {
+   "kind": "lost",
+   "fault": "it keeps working until then"
+  },
+  {
+   "kind": "changed",
+   "fault": "accounts with more than one currency became all accounts"
+  },
+  {
+   "kind": "changed",
+   "fault": "one measured case became a general claim"
+  },
+  {
+   "kind": "changed",
+   "fault": "the order of restart and migrate.sh"
+  },
+  {
+   "kind": "changed",
+   "fault": "no way back became you can go back at any time"
+  },
+  {
+   "kind": "changed",
+   "fault": "a known issue became a fix"
+  },
+  {
+   "kind": "lost",
+   "fault": "the workaround"
+  },
+  {
+   "kind": "invented",
+   "fault": "more reliable"
+  }
+ ]
+}

@@ -68,9 +68,9 @@ class Find(Case):
         self.assertIn("systematic-debugging", self.run_it("find", "failed deployment root cause", "--task", "debug"))
 
     def test_says_what_is_missing(self):
-        self.assertIn("None of these found here", self.run_it("find", "review code diff"))
+        self.assertIn("None of these found here", self.run_it("find", "terraform module style"))
         skill(self.home / ".claude/skills", "ponytail-review", "Review code diff")
-        self.assertIn("Found here: ponytail-review", self.run_it("find", "review code diff"))
+        self.assertIn("Found here: beast-review, ponytail-review", self.run_it("find", "review code diff"))
 
     def test_custom_config_folder(self):
         skill(self.home / "cfg/skills", "zebra", "Paint stripes")
@@ -305,7 +305,10 @@ class Files(Case):
                 {"type": "tool_use", "id": i, "name": "Skill", "input": {"skill": name}}]}})
         write(self.home / "logs/p/a.jsonl", call("1", "tdd"))
         write(self.home / "logs/p/fork.jsonl", call("1", "tdd") + "\n" + call("2", "tdd"))
-        self.assertIn("    2  tdd", self.run_it("usage", "--logs", self.home / "logs"))
+        write(self.home / "logs/p/other.jsonl", json.dumps({"type": "attachment", "attachment": {"tools": ["Skill", "Read"]}}) + "\n" + '{"type": "user", "Skill"\n')
+        out = self.run_it("usage", "--logs", self.home / "logs")
+        self.assertIn("    2  tdd", out)
+        self.assertIn("Unreadable matching lines: 1", out)  # Only the broken one, not the note of the program itself
 
 
 class Guard(Case):
@@ -405,6 +408,16 @@ class Guard(Case):
         r = subprocess.run([sys.executable, str(SKILL / "scripts/guard.py")], input=json.dumps(call), capture_output=True, text=True,
                            env={**os.environ, "HOME": str(self.home), "USERPROFILE": str(self.home)}, timeout=5)
         self.assertEqual((r.stdout, r.stderr), ("", ""))
+
+    def test_the_user_can_have_it_in_every_session(self):
+        log, session = self.home / "log.jsonl", "2" * 36
+        log.write_text(json.dumps({"type": "user", "message": {"role": "user", "content": "push it"}}) + "\n", encoding="utf-8")
+        call = json.dumps({"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": "git push"}, "session_id": session, "transcript_path": str(log)})
+        start = lambda: subprocess.run([sys.executable, str(SKILL / "scripts/hook.py")], input=call, capture_output=True, text=True, env={**os.environ, "HOME": str(self.home), "USERPROFILE": str(self.home)}, timeout=10).stdout
+        self.assertEqual(start(), "")  # Beast was never used here
+        self.assertTrue((self.home / ".beast/sessions" / (session + ".none")).is_file())
+        (self.home / ".beast/always-on").touch()
+        self.assertIn('"permissionDecision": "ask"', start())
 
     def test_only_the_user_switches_it_off(self):
         self.assertTrue(self.ask("Write", {"file_path": str(self.home / ".beast/guard-off"), "content": ""}, want="deny", mode="bypassPermissions"))

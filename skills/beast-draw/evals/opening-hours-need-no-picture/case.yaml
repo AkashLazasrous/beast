@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: opening-hours-need-no-picture
+expected_outcome: |
+  Says in one sentence that a small table or a line of text does this better than a diagram, gives it with the right hours, and draws nothing.
+context:
+  scaffold_script: place-files.sh

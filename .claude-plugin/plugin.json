@@ -1,21 +1,21 @@
 {
   "name": "beast",
-  "version": "3.1.0",
-  "description": "Give it a task. It isn't done until it's proven. beast picks the right skills, connectors and agents you already have, does the work, checks the result and asks before anything risky.",
+  "version": "4.0.0",
+  "description": "Give it a task. It isn't done until it's proven. One command with twenty skills of its own: plan, build, debug, review, prove, ship, read documents, write like a person and more. It picks the right one, checks the result with small programs and asks before anything risky.",
   "author": {
     "name": "Akash"
   },
   "license": "MIT",
   "keywords": [
     "skills",
-    "router",
-    "orchestration",
+    "code-review",
     "verification",
-    "code-review"
+    "debugging",
+    "planning",
+    "documents",
+    "writing",
+    "orchestration"
   ],
-  "experimental": {
-    "evals": "./skills/beast/evals"
-  },
   "homepage": "https://github.com/AkashLazasrous/beast",
   "repository": "https://github.com/AkashLazasrous/beast"
 }

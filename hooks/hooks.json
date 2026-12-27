@@ -1,15 +1,15 @@
 {
-  "description": "Notes when beast starts, then shows the permission prompt before risky actions in that session",
+  "description": "Notes when beast starts, shows the permission prompt before risky actions in that session, and sends a reply back once if it claims a result that nothing in the session shows",
   "hooks": {
     "UserPromptExpansion": [
       {
-        "matcher": "^/?(beast:)?beast$",
+        "matcher": "^/?(beast:)?beast(-[a-z]+)*$",
         "hooks": [
           {
             "type": "command",
             "command": "python3",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/beast/scripts/guard.py"
+              "${CLAUDE_PLUGIN_ROOT}/skills/beast/scripts/hook.py"
             ],
             "timeout": 10
           }
@@ -24,9 +24,23 @@
             "type": "command",
             "command": "python3",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/skills/beast/scripts/guard.py"
+              "${CLAUDE_PLUGIN_ROOT}/skills/beast/scripts/hook.py"
             ],
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/skills/beast/scripts/hook.py"
+            ],
+            "timeout": 20
           }
         ]
       }
