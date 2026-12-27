@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/header.svg" width="880" alt="beast, a horned animal with a fiery mane. Six steps click in one by one: understand, choose, work, prove, tell, learn. With each click a piece of golden armour snaps onto it and the yin yang medallion on its chest makes a half turn, and then it roars. Give it a task. It is not done until it is proven."></p>
+<p align="center"><img src="assets/header.svg" width="880" alt="BEAST, the adaptive agent skill system. A horned beast roars in a ruined city, the cracks in its hide mended with gold. Six steps light up one by one: understand, choose, work, prove, tell, learn. With each step one crack fills with gold and the yin yang medal on its chest turns one notch. Then the beast roars, and three red claw marks tear through the word BEAST. It isn't done until it's proven."></p>
 
 <p align="center">
   <a href="https://github.com/AkashLazasrous/beast/actions/workflows/tests.yml"><img src="https://github.com/AkashLazasrous/beast/actions/workflows/tests.yml/badge.svg" alt="Test status"></a>

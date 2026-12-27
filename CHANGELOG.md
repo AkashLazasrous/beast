@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.1
+
+- **New header.** The beast stands in a ruined city. With each of the six steps one crack in its hide fills with gold and its medal turns one notch, then it roars. The plugin icon and the picture for shared links show the same beast. If your system asks for less motion, the header stands still
+- **The update instructions were incomplete.** `claude plugin update beast@beast` alone says that you have the latest version, although there is a newer one. `claude plugin marketplace update beast` has to run first. In the Claude app, open Plugins and choose **Check for updates** in the menu of the marketplace
+- Skills, guard and hooks are the same as in 4.0.0
+
 ## 4.0.0
 
 beast now brings a family of twenty skills of its own: plan, build, debug, review, lean, prove, ship, docs, humanize, focus, draw, brand, decide, read, research, recall, brief, coach, skill and doctor. All were written from scratch, after reading 466 reported problems of well-known skills. [docs/why.md](docs/why.md) lists the 106 that shaped them.
