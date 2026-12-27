@@ -121,7 +121,14 @@ Yes, a little, and here is how much. For each skill a new task was written by a 
 <details>
 <summary><b>Other ways to install, update or remove it</b></summary>
 
-**Update:** run `claude plugin update beast@beast` in a terminal and start a new session. Plugins from outside Anthropic do not update by themselves unless you switch that on. Teams can pin a version with `AkashLazasrous/beast#TAG`.
+**Update.** In Claude Code, run these two in a terminal and start a new session. The first one fetches the new version, and without it the second one says that you are up to date:
+
+```bash
+claude plugin marketplace update beast
+claude plugin update beast@beast
+```
+
+In the Claude app, open Plugins, find the marketplace `beast` and choose **Check for updates** in its menu. New versions do not come by themselves unless you switch that on for the marketplace. Teams can pin a version with `AkashLazasrous/beast#TAG`.
 
 **Without the plugin.** Each [release](https://github.com/AkashLazasrous/beast/releases) has `beast.skill`, one file with the manager and the whole family inside, and a separate `.skill` file for most of the skills. The separate ones are ordinary skills: each adds its description, about 46 words, to every session, and Claude may start it by itself. Upload one where your Claude app manages skills, or unpack it (it is a zip file) into `~/.claude/skills`. In this form there is no guard and no second look, because those need the plugin, and Claude Code asks before each of their programs runs.
 
